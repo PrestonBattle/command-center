@@ -73,3 +73,15 @@ export const clientDetailsSchema = z.object({
   notes: optionalText(2000),
 });
 export type ClientDetailsFormValues = { clientId: string; name: string; website: string; signed_on: string; notes: string };
+
+/** Adding a tag by name: an existing tag is reused, a new name creates one. */
+export const addTagSchema = z.object({
+  clientId: clientIdSchema,
+  name: requiredText(40),
+});
+
+/** Removing one tag from one client. */
+export const removeTagSchema = z.object({
+  clientId: clientIdSchema,
+  tagId: z.uuid("Unknown tag"),
+});
