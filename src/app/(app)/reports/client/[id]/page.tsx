@@ -2,7 +2,7 @@ import { ReportLayout } from "@/global/components/report";
 import { SectionBoundary } from "@/global/components/section-boundary";
 import { formatShortDate } from "@/global/lib/dates";
 import { getClient } from "../../../clients/[id]/_server/queries";
-import { getReportHeader } from "../../monthly/_server/queries";
+import { getReportHeader } from "@/app/(app)/reports/_server/report-header";
 import { StatementRangeForm } from "../_components/statement-range-form";
 import { StatementSections } from "../_components/statement-sections";
 import { StatementSkeleton } from "../_components/statement-skeleton";

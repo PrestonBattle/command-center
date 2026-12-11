@@ -82,7 +82,7 @@ rows in that doc.
   "Download PDF" button that opens the print dialog (Save as PDF), and a
   CSV of the same rows. No new dependency.
 
-- [ ] **G19 · Reports: year summary** · `ready` · after G18
+- [x] **G19 · Reports: year summary** · `ready` · after G18
   Revenue by month and by client for a calendar year, totals, one-offs
   listed: for taxes and the accountant. Print + CSV.
 

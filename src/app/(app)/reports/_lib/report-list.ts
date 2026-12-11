@@ -15,10 +15,16 @@ export const REPORTS: ReportEntry[] = [
     description: "What came in, what was expected, who still owes, and how the month compares to your floor.",
   },
   {
+<<<<<<< HEAD
     // A statement is for one client, so it starts from that client's page.
     href: "/clients",
     title: "Client statement",
     description: "Services, payments received and anything outstanding for one client, to send them. Open a client and choose Statement.",
     actionLabel: "Choose a client",
+=======
+    href: "/reports/year",
+    title: "Year summary",
+    description: "Revenue by month and by client for a calendar year. For taxes and your accountant.",
+>>>>>>> origin/bot/dev
   },
 ];
