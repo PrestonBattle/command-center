@@ -4,6 +4,8 @@ import { SectionBoundary } from "@/global/components/section-boundary";
 import { Button } from "@mantine/core";
 import { SkeletonLine, SkeletonPanel } from "@/global/components/skeleton";
 import { AddLeadButton } from "./_components/add-lead-button";
+import { CloseStatsSection } from "./_components/close-stats-section";
+import { CloseStatsSkeleton } from "./_components/close-stats-skeleton";
 import { LeadsMatchCount } from "./_components/leads-match-count";
 import { LeadsSection } from "./_components/leads-section";
 import { LeadsSkeleton } from "./_components/leads-skeleton";
@@ -39,6 +41,9 @@ export default async function LeadsPage({ searchParams }: Props) {
           </Suspense>
         }
       />
+      <SectionBoundary skeleton={<CloseStatsSkeleton />} errorMessage="Couldn't load your win rate.">
+        <CloseStatsSection viewPromise={viewPromise} />
+      </SectionBoundary>
       <LeadsToolbar
         query={q}
         matches={
