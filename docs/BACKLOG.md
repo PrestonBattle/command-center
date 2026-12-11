@@ -90,10 +90,11 @@ Preston.
   password on one screen → signed in. Uses Supabase's reset email; its
   template must show `{{ .Token }}`.
 
-- [ ] **R9 · Confirm email at signup** · `decision`
-  Turn on email confirmation in the live Supabase project and add a "Check
-  your email" screen. Decide whether onboarding can start before the email
-  is confirmed.
+- [x] **R9 · Confirm email at signup** · `ready` (code, approved Dec 11)
+  After the signup form, "Check your email": enter the emailed code to
+  confirm the address, which signs you in and starts onboarding. Needs
+  "Confirm email" on in Supabase and `{{ .Token }}` in the "Confirm signup"
+  template. With confirmation off, signup goes straight in as before.
 
 - [ ] **R10 · Limit login attempts (Redis)** · `decision`
   25 wrong passwords in a row went through with no slowdown. The login
