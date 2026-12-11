@@ -25,47 +25,47 @@ rows in that doc.
 
 ### Bot can build
 
-- [ ] **G1 · Help link** · `ready`
+- [x] **G1 · Help link** · `ready`
   A "Help" item at the bottom of the sidebar and the phone tab bar's menu
   that opens a mail link to the support address (one constant in
   `APPCONFIG`). Story t10.
 
-- [ ] **G2 · Change a service's price or interval** · `ready`
+- [x] **G2 · Change a service's price or interval** · `ready`
   "Edit" on each active service on the client page: amount and interval in
   a dialog. Past payments keep their amounts; only future expected
   payments change. Story c7.
 
-- [ ] **G3 · Record a payment with its own amount and date; one-off payments** · `ready`
+- [x] **G3 · Record a payment with its own amount and date; one-off payments** · `ready`
   "Mark paid" gets a "Paid a different amount…" option (amount and date).
   A "Record payment" button on the client page and on Money for one-off
   payments with no service (`payments.service_id` is already nullable).
   Stories m6, m7.
 
-- [ ] **G4 · Lead sources** · `ready`
+- [x] **G4 · Lead sources** · `ready`
   Pick where a lead came from (the `sources` table; add a new source
   inline) in the lead form; source shown on the card; a small "Where leads
   come from" panel on Leads: count and won per source. Story l7.
 
-- [ ] **G5 · Client tags** · `ready`
+- [x] **G5 · Client tags** · `ready`
   Add and remove tags on a client (the `tags` / `client_tags` tables and
   data layer exist); tag chips on client cards; filter Clients by tag in
   the URL (`?tag=`). Story c10.
 
-- [ ] **G6 · Client timeline** · `ready`
+- [x] **G6 · Client timeline** · `ready`
   A timeline on the client page from the `activity` table, newest first:
   payments, status changes, services added or ended, notes. Write
   activity rows from the existing actions where they're missing. Story c11.
 
-- [ ] **G7 · Revenue and coverage over time** · `ready` · after G3
+- [x] **G7 · Revenue and coverage over time** · `ready` · after G3
   A 12-month chart of collected revenue against the floor on the Money
   page (no new dependency: `@mantine/charts` or hand-drawn SVG), with a
   data table fallback for screen readers. Stories m10, v8.
 
-- [ ] **G8 · Win rate and time to close** · `ready` · after G4
+- [x] **G8 · Win rate and time to close** · `ready` · after G4
   On Leads: win rate (won ÷ closed) and average days from created to won,
   over the last 90 days. Story l10.
 
-- [ ] **G9 · Change password and email while signed in** · `ready` (Preston OK'd Dec 11; he reviews)
+- [x] **G9 · Change password and email while signed in** · `ready` (Preston OK'd Dec 11; he reviews)
   Settings → Account: change password (current + new), change email
   (Supabase sends a confirmation to the new address). Stories a3, a4.
 

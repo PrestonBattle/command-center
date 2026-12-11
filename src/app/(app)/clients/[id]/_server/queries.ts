@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { getCurrentOrg, getDataLayer } from "@/global/data";
 import { todayIso } from "@/global/lib/dates";
-import type { ClientRow, ClientServiceRow, ContactRow, PaymentRow } from "@/global/types/supabase/types";
+import type { ActivityRow, ClientRow, ClientServiceRow, ContactRow, PaymentRow } from "@/global/types/supabase/types";
+import { tagsByClient, type TagChip } from "../../_lib/client-tags";
 import { clientIdSchema } from "../../_lib/schemas";
 
 /** One client's services, contacts and received payments. */
@@ -49,4 +50,24 @@ export async function getWonFromLeadOn(id: string): Promise<string | null> {
   const dl = await getDataLayer();
   const leads = await dl.leads.list();
   return leads.find((l) => l.converted_client_id === id)?.stage_changed_at.slice(0, 10) ?? null;
+}
+
+/** Notes and logged events for one client, for the timeline. */
+export async function getClientActivities(id: string): Promise<ActivityRow[]> {
+  const dl = await getDataLayer();
+  const activities = await dl.activities.list();
+  return activities.filter((a) => a.client_id === id);
+}
+
+/** The client's tags, plus every other tag name to suggest when adding one. */
+export type ClientTagsView = { tags: TagChip[]; suggestions: string[] };
+
+/** Tags for the client page: theirs, and the org's others as suggestions. */
+export async function getClientTags(id: string): Promise<ClientTagsView> {
+  const dl = await getDataLayer();
+  const [allTags, links] = await Promise.all([dl.tags.list(), dl.clientTags.listForClient(id)]);
+  const tags = tagsByClient(links, allTags).get(id) ?? [];
+  const have = new Set(tags.map((t) => t.id));
+  const suggestions = allTags.filter((t) => !have.has(t.id)).map((t) => t.name).sort((a, b) => a.localeCompare(b));
+  return { tags, suggestions };
 }

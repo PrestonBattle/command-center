@@ -32,6 +32,8 @@ html[data-theme="studio"]:root[data-mantine-color-scheme] {
   --surface-inset: #f4f4f5;
   --skeleton: rgb(17 17 19 / 0.06);
   --pill-shadow: 0 1px 2px rgb(17 17 19 / 0.08);
+  --chart-bar: #8a8a92;
+  --chart-floor: #18181b;
 
   /* White cards: solid, a hairline edge (the ring shows 1px around the
      card) and a wide, faint shadow so they lift without a visible border. */
