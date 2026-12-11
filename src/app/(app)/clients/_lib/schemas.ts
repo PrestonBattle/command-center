@@ -74,6 +74,12 @@ export const clientDetailsSchema = z.object({
 });
 export type ClientDetailsFormValues = { clientId: string; name: string; website: string; signed_on: string; notes: string };
 
+/** A note on a client's timeline. */
+export const noteSchema = z.object({
+  clientId: clientIdSchema,
+  body: requiredText(1000),
+});
+export type NoteFormValues = { clientId: string; body: string };
 /** Adding a tag by name: an existing tag is reused, a new name creates one. */
 export const addTagSchema = z.object({
   clientId: clientIdSchema,

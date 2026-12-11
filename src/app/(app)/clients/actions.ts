@@ -5,12 +5,14 @@ import { redirect } from "next/navigation";
 import { getCurrentOrg, getDataLayer } from "@/global/data";
 import { invalid, type ActionResult } from "@/global/lib/action-result";
 import { attempt } from "@/global/lib/attempt";
+import { clientStatusMeta } from "@/global/lib/client-status";
+import { logWarn } from "@/global/lib/log/log";
 import { createClientsWithServices } from "@/global/lib/create-clients";
 import { todayIso } from "@/global/lib/dates";
 import { saveOneOffPayment } from "@/global/lib/record-payment";
 import { recordPaymentSchema } from "@/global/lib/schemas/payment";
 import { clientRowSchema } from "@/global/lib/schemas/client";
-import { clientDetailsSchema, clientIdSchema, contactSchema, serviceChangeSchema, serviceSchema, statusSchema } from "./_lib/schemas";
+import { clientDetailsSchema, clientIdSchema, contactSchema, noteSchema, serviceChangeSchema, serviceSchema, statusSchema } from "./_lib/schemas";
 import { planServiceChange } from "./_lib/service-change";
 
 /** Re-renders the list and the client's page after a change. */
@@ -56,6 +58,7 @@ export async function updateClientStatus(input: unknown): Promise<ActionResult> 
     await (await getDataLayer()).clients.update(parsed.data.clientId, { status: parsed.data.status });
   });
   if (failed) return failed;
+  await logActivity(parsed.data.clientId, "stage_change", `Now ${clientStatusMeta(parsed.data.status).label.toLowerCase()}`);
   refresh(parsed.data.clientId);
   return { ok: true };
 }
@@ -157,6 +160,29 @@ export async function addContact(input: unknown): Promise<ActionResult> {
   return { ok: true };
 }
 
+/** Adds a note to a client's timeline. */
+export async function addClientNote(input: unknown): Promise<ActionResult> {
+  const parsed = noteSchema.safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const failed = await attempt("clients:note", async () => {
+    await (await getDataLayer()).activities.insert({ client_id: parsed.data.clientId, lead_id: null, kind: "note", body: parsed.data.body });
+  });
+  if (failed) return failed;
+  refresh(parsed.data.clientId);
+  return { ok: true };
+}
+
+/**
+ * Best-effort timeline entry after another change succeeded. Never fails
+ * the action it follows: the change is what matters, the log line is extra.
+ */
+async function logActivity(clientId: string, kind: "stage_change", body: string): Promise<void> {
+  try {
+    await (await getDataLayer()).activities.insert({ client_id: clientId, lead_id: null, kind, body });
+  } catch (error) {
+    logWarn("clients:activity", error instanceof Error ? error.message : String(error), { clientId, kind });
+  }
+}
 /** "Record payment" on a client's page: a one-off payment from that client. */
 export async function recordClientPayment(input: unknown): Promise<ActionResult> {
   const parsed = recordPaymentSchema.safeParse(input);
