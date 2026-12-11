@@ -4,6 +4,7 @@ import { getCurrentOrg, getDataLayer } from "@/global/data";
 import { todayIso } from "@/global/lib/dates";
 import { OPEN_STAGES } from "@/global/lib/lead-stages";
 import { boardColumns, type BoardColumn } from "../_lib/board";
+import { closeStats, type CloseStats } from "../_lib/close-stats";
 
 /** Everything the Leads page shows. Plain data, so it can go to the client board. */
 export type LeadsView = {
@@ -17,6 +18,8 @@ export type LeadsView = {
   matchCount: number;
   /** Today in the org's timezone, for days-in-stage and stale badges. */
   today: string;
+  /** Win rate and time to close, last 90 days, over every lead (not the search). */
+  closeStats: CloseStats;
 };
 
 /**
@@ -37,5 +40,6 @@ export async function getLeadsView({ q }: { q: string }): Promise<LeadsView> {
     columns,
     matchCount: columns.reduce((t, c) => t + c.leads.length, 0),
     today,
+    closeStats: closeStats(leads, today),
   };
 }

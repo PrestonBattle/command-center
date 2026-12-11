@@ -61,7 +61,7 @@ rows in that doc.
   page (no new dependency: `@mantine/charts` or hand-drawn SVG), with a
   data table fallback for screen readers. Stories m10, v8.
 
-- [ ] **G8 · Win rate and time to close** · `ready` · after G4
+- [x] **G8 · Win rate and time to close** · `ready` · after G4
   On Leads: win rate (won ÷ closed) and average days from created to won,
   over the last 90 days. Story l10.
 
