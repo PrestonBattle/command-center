@@ -85,10 +85,10 @@ Preston.
   `getDataLayer()` redirect instead: an action can redirect, but a 307 to a
   page can't be followed.
 
-- [ ] **R8 · Forgot password** · `decision`
-  "Forgot password?" on login → email link → a "Set a new password" page,
-  using Supabase's reset email (including its template wording). Auth is
-  Preston's, but the bot can build the pages and actions if he says so.
+- [x] **R8 · Forgot password** · `ready` (Preston OK'd Dec 11: a code, not a link)
+  "Forgot password?" on login → email a code → enter the code and a new
+  password on one screen → signed in. Uses Supabase's reset email; its
+  template must show `{{ .Token }}`.
 
 - [ ] **R9 · Confirm email at signup** · `decision`
   Turn on email confirmation in the live Supabase project and add a "Check
