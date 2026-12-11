@@ -3,9 +3,9 @@
 import { Button, PasswordInput, Stack, TextInput } from "@mantine/core";
 import { Callout } from "@/global/components/layout";
 import { useActionForm } from "@/global/hooks/use-action-form";
-import { resetPassword } from "../actions";
+import { requestResetCode, resetPassword } from "../actions";
 import { resetPasswordSchema, type ResetPasswordInput } from "../_lib/schemas";
-import { ResendCode } from "./resend-code";
+import { ResendCode } from "../../_components/resend-code";
 
 type ResetPasswordFormProps = {
   /** The address the code was sent to. */
@@ -59,7 +59,12 @@ export function ResetPasswordForm({ email, onStartOver }: ResetPasswordFormProps
         </Stack>
       </form>
 
-      <ResendCode email={email} onStartOver={onStartOver} />
+      <ResendCode
+        email={email}
+        action={requestResetCode}
+        onStartOver={onStartOver}
+        startOverLabel="Use a different email"
+      />
     </Stack>
   );
 }
