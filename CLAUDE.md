@@ -124,6 +124,10 @@ time, extract it instead. Known building blocks:
   save by `global/lib/custom-costs.ts` (`planCustomCostSync`).
 - `global/lib/save-floor.ts`, `create-clients.ts` — server-only writes
   shared by more than one action.
+- `global/components/payments` — `RecordPaymentButton` (one-off payment
+  dialog: Money passes a client list, a client page passes its id) and
+  `ReceivedFields` (amount + date paid). `global/lib/schemas/payment.ts`
+  and `global/lib/record-payment.ts` (`saveOneOffPayment`, server-only).
 - `global/lib/parse-csv.ts` — CSV file → headers + rows.
 - `global/components/button-link.tsx` — `ButtonLink`, `IconLink`: Mantine
   buttons that navigate. **Server components must use these, never

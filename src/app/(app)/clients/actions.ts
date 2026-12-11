@@ -7,6 +7,8 @@ import { invalid, type ActionResult } from "@/global/lib/action-result";
 import { attempt } from "@/global/lib/attempt";
 import { createClientsWithServices } from "@/global/lib/create-clients";
 import { todayIso } from "@/global/lib/dates";
+import { saveOneOffPayment } from "@/global/lib/record-payment";
+import { recordPaymentSchema } from "@/global/lib/schemas/payment";
 import { clientRowSchema } from "@/global/lib/schemas/client";
 import { clientDetailsSchema, clientIdSchema, contactSchema, serviceChangeSchema, serviceSchema, statusSchema } from "./_lib/schemas";
 import { planServiceChange } from "./_lib/service-change";
@@ -152,5 +154,20 @@ export async function addContact(input: unknown): Promise<ActionResult> {
   });
   if (failed) return failed;
   refresh(clientId);
+  return { ok: true };
+}
+
+/** "Record payment" on a client's page: a one-off payment from that client. */
+export async function recordClientPayment(input: unknown): Promise<ActionResult> {
+  const parsed = recordPaymentSchema.safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const failed = await attempt("clients:record-payment", async () => {
+    await saveOneOffPayment(await getDataLayer(), parsed.data);
+  });
+  if (failed) return failed;
+  refresh(parsed.data.clientId);
+  // Money and the dashboard count payments too.
+  revalidatePath("/money");
+  revalidatePath("/");
   return { ok: true };
 }
