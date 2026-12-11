@@ -86,7 +86,7 @@ rows in that doc.
   Revenue by month and by client for a calendar year, totals, one-offs
   listed: for taxes and the accountant. Print + CSV.
 
-- [ ] **G20 · Reports: client statement** · `ready` · after G18
+- [x] **G20 · Reports: client statement** · `ready` · after G18
   For one client and a date range: services, payments received, anything
   outstanding. Printable to send to the client. Linked from the client page.
 

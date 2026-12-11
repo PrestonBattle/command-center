@@ -12,8 +12,8 @@ export default function ReportsPage() {
         {REPORTS.map((r) => (
           <li key={r.href}>
             <GlassPanel title={r.title} description={r.description} className="h-full">
-              <ButtonLink href={r.href} className="self-start" aria-label={`Open ${r.title}`}>
-                Open
+              <ButtonLink href={r.href} className="self-start" aria-label={r.actionLabel ? undefined : `Open ${r.title}`}>
+                {r.actionLabel ?? "Open"}
               </ButtonLink>
             </GlassPanel>
           </li>
