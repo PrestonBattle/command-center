@@ -46,7 +46,7 @@ rows in that doc.
   inline) in the lead form; source shown on the card; a small "Where leads
   come from" panel on Leads: count and won per source. Story l7.
 
-- [ ] **G5 · Client tags** · `ready`
+- [x] **G5 · Client tags** · `ready`
   Add and remove tags on a client (the `tags` / `client_tags` tables and
   data layer exist); tag chips on client cards; filter Clients by tag in
   the URL (`?tag=`). Story c10.

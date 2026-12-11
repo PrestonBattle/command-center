@@ -2,16 +2,17 @@ import { Suspense } from "react";
 import { BackButton } from "@/global/components/back-button";
 import { PageHeader, StatusBadge } from "@/global/components/layout";
 import { SectionBoundary } from "@/global/components/section-boundary";
-import { SkeletonPanel } from "@/global/components/skeleton";
+import { SkeletonLine, SkeletonPanel, SkeletonRegion } from "@/global/components/skeleton";
 import { clientStatusMeta } from "@/global/lib/client-status";
 import { formatShortDate } from "@/global/lib/dates";
 import { ClientAbout } from "./_components/client-about";
 import { ClientActions } from "./_components/client-actions";
+import { ClientTagsSection } from "./_components/client-tags-section";
 import { ContactsSection } from "./_components/contacts-section";
 import { ReceivedSection } from "./_components/received-section";
 import { ServicesSection } from "./_components/services-section";
 import { WonFromLead } from "./_components/won-from-lead";
-import { getClient, getClientDetails, getWonFromLeadOn } from "./_server/queries";
+import { getClient, getClientDetails, getClientTags, getWonFromLeadOn } from "./_server/queries";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -25,6 +26,8 @@ export default async function ClientPage({ params }: Props) {
   // sections still see the rejection.
   detailsPromise.catch(() => {});
   const wonOnPromise = getWonFromLeadOn(id).catch(() => null);
+  const tagsPromise = getClientTags(id);
+  tagsPromise.catch(() => {});
   // The one awaited load: the name is the title, and a missing client is a
   // 404 (see getClient).
   const client = await getClient(id);
@@ -47,6 +50,9 @@ export default async function ClientPage({ params }: Props) {
         actions={<ClientActions client={client} />}
       />
       <ClientAbout client={client} />
+      <SectionBoundary skeleton={<SkeletonRegion label="tags"><SkeletonLine width="w-72" height="h-11" /></SkeletonRegion>} errorMessage="Couldn't load their tags.">
+        <ClientTagsSection clientId={client.id} tagsPromise={tagsPromise} />
+      </SectionBoundary>
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <SectionBoundary skeleton={<SkeletonPanel title="Services" label="services" />} errorMessage="Couldn't load their services.">
           <ServicesSection clientId={client.id} detailsPromise={detailsPromise} />
