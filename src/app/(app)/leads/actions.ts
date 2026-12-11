@@ -7,16 +7,35 @@ import { invalid, type ActionResult } from "@/global/lib/action-result";
 import { attempt } from "@/global/lib/attempt";
 import { createClientsWithServices } from "@/global/lib/create-clients";
 import { todayIso } from "@/global/lib/dates";
-import { leadIdSchema, leadSchema, leadUpdateSchema, moveSchema } from "./_lib/schemas";
+import { leadIdSchema, leadSchema, leadUpdateSchema, moveSchema, NEW_SOURCE } from "./_lib/schemas";
+import { findSourceByName } from "./_lib/sources";
+
+type DataLayer = Awaited<ReturnType<typeof getDataLayer>>;
+
+/**
+ * The source id to save on a lead: none, a saved source of this org's, or
+ * a new one created from its name (reusing a same-named source rather than
+ * adding a duplicate). An id from another org reads as not found: none.
+ */
+async function resolveSourceId(dl: DataLayer, sourceId: string, newSource: string | undefined): Promise<string | null> {
+  if (sourceId === "") return null;
+  if (sourceId !== NEW_SOURCE) return (await dl.sources.get(sourceId))?.id ?? null;
+  const name = newSource ?? "";
+  const existing = findSourceByName(await dl.sources.list(), name);
+  if (existing) return existing.id;
+  return (await dl.sources.insert({ name, channel: "other" })).id;
+}
 
 /** Adds a lead to the New column. */
 export async function createLead(input: unknown): Promise<ActionResult> {
   const parsed = leadSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
-  const { estimated_monthly, contact_name, email, phone, name } = parsed.data;
+  const { estimated_monthly, contact_name, email, phone, name, source_id, new_source } = parsed.data;
   const failed = await attempt("leads:create", async () => {
-    await (await getDataLayer()).leads.insert({
+    const dl = await getDataLayer();
+    await dl.leads.insert({
       name,
+      source_id: await resolveSourceId(dl, source_id, new_source),
       contact_name: contact_name ?? null,
       email: email ?? null,
       phone: phone ?? null,
@@ -35,10 +54,12 @@ export async function createLead(input: unknown): Promise<ActionResult> {
 export async function updateLead(input: unknown): Promise<ActionResult> {
   const parsed = leadUpdateSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
-  const { leadId, estimated_monthly, contact_name, email, phone, name } = parsed.data;
+  const { leadId, estimated_monthly, contact_name, email, phone, name, source_id, new_source } = parsed.data;
   const failed = await attempt("leads:update", async () => {
-    await (await getDataLayer()).leads.update(leadId, {
+    const dl = await getDataLayer();
+    await dl.leads.update(leadId, {
       name,
+      source_id: await resolveSourceId(dl, source_id, new_source),
       contact_name: contact_name ?? null,
       email: email ?? null,
       phone: phone ?? null,

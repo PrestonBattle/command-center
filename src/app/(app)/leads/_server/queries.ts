@@ -5,6 +5,7 @@ import { todayIso } from "@/global/lib/dates";
 import { OPEN_STAGES } from "@/global/lib/lead-stages";
 import { boardColumns, type BoardColumn } from "../_lib/board";
 import { closeStats, type CloseStats } from "../_lib/close-stats";
+import { sourceStats, type SourceOption, type SourceStat } from "../_lib/sources";
 
 /** Everything the Leads page shows. Plain data, so it can go to the client board. */
 export type LeadsView = {
@@ -20,6 +21,10 @@ export type LeadsView = {
   today: string;
   /** Win rate and time to close, last 90 days, over every lead (not the search). */
   closeStats: CloseStats;
+  /** The org's lead sources, A to Z, for the lead form and cards. */
+  sources: SourceOption[];
+  /** Leads and wins per source across the whole pipeline, best first. */
+  sourceStats: SourceStat[];
 };
 
 /**
@@ -28,7 +33,8 @@ export type LeadsView = {
  */
 export async function getLeadsView({ q }: { q: string }): Promise<LeadsView> {
   const [org, dl] = await Promise.all([getCurrentOrg(), getDataLayer()]);
-  const leads = await dl.leads.list();
+  const [leads, sourceRows] = await Promise.all([dl.leads.list(), dl.sources.list()]);
+  const sources = sourceRows.map((r) => ({ id: r.id, name: r.name })).sort((a, b) => a.name.localeCompare(b.name));
   const today = todayIso(org.timezone);
 
   const open = leads.filter((l) => OPEN_STAGES.includes(l.stage));
@@ -41,5 +47,7 @@ export async function getLeadsView({ q }: { q: string }): Promise<LeadsView> {
     matchCount: columns.reduce((t, c) => t + c.leads.length, 0),
     today,
     closeStats: closeStats(leads, today),
+    sources,
+    sourceStats: sourceStats(leads, sourceRows),
   };
 }
