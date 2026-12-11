@@ -56,7 +56,7 @@ rows in that doc.
   payments, status changes, services added or ended, notes. Write
   activity rows from the existing actions where they're missing. Story c11.
 
-- [ ] **G7 · Revenue and coverage over time** · `ready` · after G3
+- [x] **G7 · Revenue and coverage over time** · `ready` · after G3
   A 12-month chart of collected revenue against the floor on the Money
   page (no new dependency: `@mantine/charts` or hand-drawn SVG), with a
   data table fallback for screen readers. Stories m10, v8.
