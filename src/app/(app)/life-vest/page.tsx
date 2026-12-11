@@ -1,3 +1,5 @@
+import { IconFileText } from "@tabler/icons-react";
+import { ButtonLink } from "@/global/components/button-link";
 import { PageHeader } from "@/global/components/layout";
 import { CostsTab } from "./_components/costs-tab";
 import { DashboardTab } from "./_components/dashboard-tab";
@@ -14,7 +16,15 @@ export default async function LifeVestPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageHeader title="Life vest" description="Your floor, and what would sink it." />
+      <PageHeader
+        title="Life vest"
+        description="Your floor, and what would sink it."
+        actions={
+          <ButtonLink href="/reports/life-vest" variant="light" color="ink" leftSection={<IconFileText size={16} aria-hidden />}>
+            Download report
+          </ButtonLink>
+        }
+      />
       <LifeVestTabs current={tab} />
       {tab === "costs" ? <CostsTab viewPromise={viewPromise} /> : <DashboardTab viewPromise={viewPromise} />}
     </>

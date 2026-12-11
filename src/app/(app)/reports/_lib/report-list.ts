@@ -20,6 +20,11 @@ export const REPORTS: ReportEntry[] = [
     description: "Revenue by month and by client for a calendar year. For taxes and your accountant.",
   },
   {
+    href: "/reports/life-vest",
+    title: "Life vest",
+    description: "Your floor and what it's made of, how much your clients cover, and every monthly cost.",
+  },
+  {
     // A statement is for one client, so it starts from that client's page.
     href: "/clients",
     title: "Client statement",
