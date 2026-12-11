@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { csvResponse } from "@/global/lib/csv-response";
 import { isExportKey } from "../../_lib/export-tables";
 import { buildExport } from "../../_server/export";
 
@@ -17,14 +18,5 @@ export async function GET(_request: Request, { params }: Context) {
   const { table } = await params;
   if (!isExportKey(table)) notFound();
   const { filename, csv } = await buildExport(table);
-  // The byte-order mark makes Excel read the file as UTF-8, so names with
-  // accents survive. Sheets and Numbers ignore it.
-  return new Response(`﻿${csv}`, {
-    headers: {
-      "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="${filename}"`,
-      // Someone's client list: never cached by a browser or a proxy.
-      "Cache-Control": "private, no-store",
-    },
-  });
+  return csvResponse(filename, csv);
 }

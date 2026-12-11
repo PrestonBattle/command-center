@@ -1,5 +1,6 @@
 import { Button } from "@mantine/core";
 import { IconDownload } from "@tabler/icons-react";
+import { ButtonLink } from "@/global/components/button-link";
 import { GlassPanel } from "@/global/components/glass/glass-panel";
 import { EXPORTS } from "../_lib/export-tables";
 
@@ -27,6 +28,12 @@ export function ExportPanel() {
           </li>
         ))}
       </ul>
+      <p className="text-sm text-[var(--text-muted)]">
+        Want a summary instead of raw tables?{" "}
+        <ButtonLink href="/reports" variant="subtle" color="ink" size="compact-md">
+          Printable reports
+        </ButtonLink>
+      </p>
     </GlassPanel>
   );
 }

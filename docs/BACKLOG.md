@@ -74,7 +74,7 @@ rows in that doc.
   Settings. The bot drafts plain-language template wording marked for
   Preston to approve; nothing claims legal review. Story t9.
 
-- [ ] **G18 · Reports: monthly summary** · `ready` (Preston asked Dec 11)
+- [x] **G18 · Reports: monthly summary** · `ready` (Preston asked Dec 11)
   A Reports page (nav: Settings → Reports, or its own link) and the first
   report: a printable monthly summary (the dashboard as a document):
   collected vs expected, by client, one-offs, overdue, floor coverage,
