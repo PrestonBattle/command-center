@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { GlassPanel } from "@/global/components/glass/glass-panel";
 import { PageHeader } from "@/global/components/layout";
+import { HelpLink } from "@/global/components/nav/help-link";
 import { SignOutButton } from "@/global/components/nav/sign-out-button";
 import { SectionBoundary } from "@/global/components/section-boundary";
 import { THEME_COOKIE, toThemeId } from "@/global/lib/themes";
@@ -8,6 +9,7 @@ import { BusinessSettingsSection } from "./_components/business-settings-section
 import { ExportPanel } from "./_components/export-panel";
 import { ProfileSection } from "./_components/profile-section";
 import { SettingsFormSkeleton } from "./_components/settings-form-skeleton";
+import { SignInSection } from "./_components/sign-in-section";
 import { ThemePicker } from "./_components/theme-picker";
 import { getSettingsView } from "./_server/queries";
 
@@ -32,12 +34,17 @@ export default async function SettingsPage() {
           <ProfileSection viewPromise={viewPromise} />
         </SectionBoundary>
       </div>
+      <SectionBoundary skeleton={<SettingsFormSkeleton title="Sign-in" label="your sign-in" fields={4} />} errorMessage="Couldn't load your sign-in details.">
+        <SignInSection viewPromise={viewPromise} />
+      </SectionBoundary>
       <GlassPanel title="Appearance">
         <ThemePicker initial={theme} />
       </GlassPanel>
       <ExportPanel />
       <GlassPanel title="Account">
+        {/* Help lives here too: phones have no sidebar. */}
         <div className="max-w-xs">
+          <HelpLink />
           <SignOutButton />
         </div>
       </GlassPanel>

@@ -16,6 +16,8 @@ type Props = {
   limit?: number;
   /** Where "Show all" goes (the same month with ?all=1). */
   showAllHref?: string;
+  /** Today in the org's timezone: the default date for "Other amount". */
+  today: string;
 };
 
 /**
@@ -24,7 +26,7 @@ type Props = {
  * Amount cells, so the table fits a phone without sideways scrolling --
  * a swipe-to-see-who-paid table is easy to misread.
  */
-export function PaymentsTable({ title, rows, emptyText, limit, showAllHref }: Props) {
+export function PaymentsTable({ title, rows, emptyText, limit, showAllHref, today }: Props) {
   // A business with hundreds of clients has hundreds of rows a month; the
   // first ones (soonest due) are what you act on, the rest are a click away.
   const shown = limit ? rows.slice(0, limit) : rows;
@@ -67,7 +69,7 @@ export function PaymentsTable({ title, rows, emptyText, limit, showAllHref }: Pr
                       <div className="mt-1 sm:hidden">{badge}</div>
                     </td>
                     <td className="hidden py-3 pl-4 sm:table-cell">{badge}</td>
-                    <td className="py-3 pl-2 text-right"><PaymentAction row={r} /></td>
+                    <td className="py-3 pl-2 text-right"><PaymentAction row={r} today={today} /></td>
                   </tr>
                 );
               })}

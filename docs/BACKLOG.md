@@ -25,28 +25,28 @@ rows in that doc.
 
 ### Bot can build
 
-- [ ] **G1 · Help link** · `ready`
+- [x] **G1 · Help link** · `ready`
   A "Help" item at the bottom of the sidebar and the phone tab bar's menu
   that opens a mail link to the support address (one constant in
   `APPCONFIG`). Story t10.
 
-- [ ] **G2 · Change a service's price or interval** · `ready`
+- [x] **G2 · Change a service's price or interval** · `ready`
   "Edit" on each active service on the client page: amount and interval in
   a dialog. Past payments keep their amounts; only future expected
   payments change. Story c7.
 
-- [ ] **G3 · Record a payment with its own amount and date; one-off payments** · `ready`
+- [x] **G3 · Record a payment with its own amount and date; one-off payments** · `ready`
   "Mark paid" gets a "Paid a different amount…" option (amount and date).
   A "Record payment" button on the client page and on Money for one-off
   payments with no service (`payments.service_id` is already nullable).
   Stories m6, m7.
 
-- [ ] **G4 · Lead sources** · `ready`
+- [x] **G4 · Lead sources** · `ready`
   Pick where a lead came from (the `sources` table; add a new source
   inline) in the lead form; source shown on the card; a small "Where leads
   come from" panel on Leads: count and won per source. Story l7.
 
-- [ ] **G5 · Client tags** · `ready`
+- [x] **G5 · Client tags** · `ready`
   Add and remove tags on a client (the `tags` / `client_tags` tables and
   data layer exist); tag chips on client cards; filter Clients by tag in
   the URL (`?tag=`). Story c10.
@@ -65,7 +65,7 @@ rows in that doc.
   On Leads: win rate (won ÷ closed) and average days from created to won,
   over the last 90 days. Story l10.
 
-- [ ] **G9 · Change password and email while signed in** · `ready` (Preston OK'd Dec 11; he reviews)
+- [x] **G9 · Change password and email while signed in** · `ready` (Preston OK'd Dec 11; he reviews)
   Settings → Account: change password (current + new), change email
   (Supabase sends a confirmation to the new address). Stories a3, a4.
 
@@ -73,6 +73,26 @@ rows in that doc.
   `/terms` and `/privacy`, readable signed out, linked from signup and
   Settings. The bot drafts plain-language template wording marked for
   Preston to approve; nothing claims legal review. Story t9.
+
+- [ ] **G18 · Reports: monthly summary** · `ready` (Preston asked Dec 11)
+  A Reports page (nav: Settings → Reports, or its own link) and the first
+  report: a printable monthly summary (the dashboard as a document):
+  collected vs expected, by client, one-offs, overdue, floor coverage,
+  leads won. Print stylesheet (no nav, white page, page breaks), a
+  "Download PDF" button that opens the print dialog (Save as PDF), and a
+  CSV of the same rows. No new dependency.
+
+- [ ] **G19 · Reports: year summary** · `ready` · after G18
+  Revenue by month and by client for a calendar year, totals, one-offs
+  listed: for taxes and the accountant. Print + CSV.
+
+- [ ] **G20 · Reports: client statement** · `ready` · after G18
+  For one client and a date range: services, payments received, anything
+  outstanding. Printable to send to the client. Linked from the client page.
+
+- [ ] **G21 · Reports: Life vest** · `ready` · after G18
+  The floor, its breakdown, every monthly cost (custom ones too), coverage
+  and the biggest-client risk, on one page. Print + CSV.
 
 ### Needs a decision or Preston
 
