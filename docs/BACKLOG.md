@@ -17,6 +17,94 @@ Keep items small: one PR each, under ~400 changed lines.
 
 ---
 
+## Full product (from the user stories, Dec 11)
+
+The gaps from the "Command Center user stories" doc, in build order. Preston
+asked for them to be worked through on Dec 11. Story codes (c7, m6, …) are
+rows in that doc.
+
+### Bot can build
+
+- [ ] **G1 · Help link** · `ready`
+  A "Help" item at the bottom of the sidebar and the phone tab bar's menu
+  that opens a mail link to the support address (one constant in
+  `APPCONFIG`). Story t10.
+
+- [ ] **G2 · Change a service's price or interval** · `ready`
+  "Edit" on each active service on the client page: amount and interval in
+  a dialog. Past payments keep their amounts; only future expected
+  payments change. Story c7.
+
+- [ ] **G3 · Record a payment with its own amount and date; one-off payments** · `ready`
+  "Mark paid" gets a "Paid a different amount…" option (amount and date).
+  A "Record payment" button on the client page and on Money for one-off
+  payments with no service (`payments.service_id` is already nullable).
+  Stories m6, m7.
+
+- [ ] **G4 · Lead sources** · `ready`
+  Pick where a lead came from (the `sources` table; add a new source
+  inline) in the lead form; source shown on the card; a small "Where leads
+  come from" panel on Leads: count and won per source. Story l7.
+
+- [ ] **G5 · Client tags** · `ready`
+  Add and remove tags on a client (the `tags` / `client_tags` tables and
+  data layer exist); tag chips on client cards; filter Clients by tag in
+  the URL (`?tag=`). Story c10.
+
+- [ ] **G6 · Client timeline** · `ready`
+  A timeline on the client page from the `activity` table, newest first:
+  payments, status changes, services added or ended, notes. Write
+  activity rows from the existing actions where they're missing. Story c11.
+
+- [ ] **G7 · Revenue and coverage over time** · `ready` · after G3
+  A 12-month chart of collected revenue against the floor on the Money
+  page (no new dependency: `@mantine/charts` or hand-drawn SVG), with a
+  data table fallback for screen readers. Stories m10, v8.
+
+- [ ] **G8 · Win rate and time to close** · `ready` · after G4
+  On Leads: win rate (won ÷ closed) and average days from created to won,
+  over the last 90 days. Story l10.
+
+- [ ] **G9 · Change password and email while signed in** · `ready` (Preston OK'd Dec 11; he reviews)
+  Settings → Account: change password (current + new), change email
+  (Supabase sends a confirmation to the new address). Stories a3, a4.
+
+- [ ] **G10 · Terms and privacy pages** · `ready` (draft wording; Preston approves)
+  `/terms` and `/privacy`, readable signed out, linked from signup and
+  Settings. The bot drafts plain-language template wording marked for
+  Preston to approve; nothing claims legal review. Story t9.
+
+### Needs a decision or Preston
+
+- [ ] **G11 · Lead notes and follow-up dates** · `decision`
+  Notes and a "follow up on" date per lead, shown on the card and in Needs
+  attention when due. Needs `leads.notes` and `leads.follow_up_on`
+  columns (schema). Stories l8, l9.
+
+- [ ] **G12 · Payment reminders and weekly summary email** · `decision`
+  Email the owner when a payment is due or overdue, and a weekly summary.
+  Needs a scheduled job (Vercel Cron), an email-sending key (Resend API)
+  and an opt-out setting. Stories m9, d7.
+
+- [ ] **G13 · Merge and deploy** · `preston`
+  `bot/dev` → `dev` → `main`, then deploy. Story t2.
+
+- [ ] **G14 · Sign in with Google** · `later`
+  Supabase Google provider plus a button on login and signup. Story g9.
+
+- [ ] **G15 · Recover an abandoned signup** · `later`
+  Let someone who never entered their code sign up again (cleanup of
+  unconfirmed accounts and their empty orgs). Story g8.
+
+- [ ] **G16 · Invoices or payment links to clients** · `later` · after R11
+  Story m8.
+
+- [ ] **G17 · Yearly costs spread across months** · `later`
+  Enter a cost as yearly; the floor counts a twelfth. Story v7.
+
+Also from the stories, already listed below: billing (R11), delete account
+(R12), rate limiting (R10), the proxy fix (R7), production setup (R13).
+
 ## Launch
 
 These are the items between the app and charging for it, from the break-it
