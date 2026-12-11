@@ -10,6 +10,7 @@ import { BUSINESS_CATEGORIES, PERSONAL_CATEGORIES } from "@/global/lib/expense-c
 import { previewFloor } from "@/global/lib/floor-form";
 import { floorSchema, type FloorFormValues } from "@/global/lib/schemas/floor";
 import { ExpenseFields } from "./expense-fields";
+import { QuickExpenseFields } from "./quick-expense-fields";
 import { FloorSummary } from "./floor-summary";
 
 type FloorFormProps = {
@@ -22,6 +23,11 @@ type FloorFormProps = {
   onSuccess?: () => void;
   /** Rendered above the fields, e.g. the step's PageHeader. */
   header?: ReactNode;
+  /**
+   * Onboarding: one rough total per section with an optional breakdown,
+   * instead of all fifteen categories. Life vest keeps the full form.
+   */
+  quick?: boolean;
 };
 
 /**
@@ -29,7 +35,7 @@ type FloorFormProps = {
  * recalculated live beside them. Controlled mode, because the summary has
  * to re-render on every keystroke.
  */
-export function FloorForm({ initialValues, action, submitLabel, back, secondary, onSuccess, header }: FloorFormProps) {
+export function FloorForm({ initialValues, action, submitLabel, back, secondary, onSuccess, header, quick = false }: FloorFormProps) {
   const { form, onSubmit, pending, formError } = useActionForm<FloorFormValues>({
     schema: floorSchema,
     action,
@@ -46,8 +52,33 @@ export function FloorForm({ initialValues, action, submitLabel, back, secondary,
       <GlassPanel padding="lg">
         {header}
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
-          <ExpenseFields title="Personal" categories={PERSONAL_CATEGORIES} totalCents={breakdown.personalCents} form={form} />
-          <ExpenseFields title="Business" categories={BUSINESS_CATEGORIES} totalCents={breakdown.businessCents} form={form} />
+          {quick ? (
+            <>
+              <QuickExpenseFields
+                title="Personal"
+                scope="personal"
+                question="Roughly what does a month cost you personally?"
+                hint="Rent, food, bills, debt, savings: everything, as one number."
+                categories={PERSONAL_CATEGORIES}
+                totalCents={breakdown.personalCents}
+                form={form}
+              />
+              <QuickExpenseFields
+                title="Business"
+                scope="business"
+                question="Roughly what does it cost to run the business?"
+                hint="Software, help, marketing, workspace: everything, as one number."
+                categories={BUSINESS_CATEGORIES}
+                totalCents={breakdown.businessCents}
+                form={form}
+              />
+            </>
+          ) : (
+            <>
+              <ExpenseFields title="Personal" categories={PERSONAL_CATEGORIES} totalCents={breakdown.personalCents} form={form} />
+              <ExpenseFields title="Business" categories={BUSINESS_CATEGORIES} totalCents={breakdown.businessCents} form={form} />
+            </>
+          )}
           <FieldGrid cols={2}>
             <PercentInput
               label="Set aside for taxes"

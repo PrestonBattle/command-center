@@ -340,6 +340,12 @@ numbers stream in.
   step, preview rows into the manual table, 500-row limit, template
   download.
 
+- [x] **O8 · Quick floor in onboarding** · `ready` · after O4
+  Step 2 asks two rough totals (personal, business) plus taxes instead of
+  fifteen categories. "Break it down" opens a section's categories; the
+  total is stored as that section's "Other" category, so nothing is counted
+  twice. Life vest keeps the full form.
+
 - [x] **O7 · Done step** · `ready` · after O5
   Summary of what was set up, `finishOnboarding` button.
 
