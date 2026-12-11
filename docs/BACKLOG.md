@@ -41,7 +41,7 @@ rows in that doc.
   payments with no service (`payments.service_id` is already nullable).
   Stories m6, m7.
 
-- [ ] **G4 · Lead sources** · `ready`
+- [x] **G4 · Lead sources** · `ready`
   Pick where a lead came from (the `sources` table; add a new source
   inline) in the lead form; source shown on the card; a small "Where leads
   come from" panel on Leads: count and won per source. Story l7.
