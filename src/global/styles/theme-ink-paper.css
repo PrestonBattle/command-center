@@ -1,0 +1,111 @@
+/*
+ * Ink and Paper: the Harbor night blue page (themes.css) with flat, solid
+ * cards instead of glass. Ink cards are near-black with a hairline edge and
+ * white pill buttons, like Resend. Paper cards are white with black pill
+ * buttons; their dark-on-white palette is shared with Studio
+ * (theme-studio.css), so the two can't drift apart.
+ *
+ * Page text and page-level buttons (the title, "Download report") sit on the
+ * blue, so they use the light palette below in both themes. Inside a Paper
+ * card the Studio palette takes over.
+ *
+ * Contrast (flat colors): text 17:1+ and muted 12:1+ on black; faint 9:1 on
+ * black and 4.6:1+ on the brightest blue behind page text; status colors
+ * 9:1+ on black; field border 3.8:1 on black.
+ */
+html[data-theme="ink"]:root[data-mantine-color-scheme],
+html[data-theme="paper"]:root[data-mantine-color-scheme] {
+  --text: #f4f4f5;
+  --text-muted: #d4dbe0;
+  --text-faint: #b8c3cb;
+
+  /* White buttons, links and icons; dark labels on them. */
+  --accent: #ffffff;
+  --on-accent: #0a0a0b;
+
+  --ok: #6ee7a8;
+  --warn: #f5c969;
+  --bad: #ff9a9a;
+
+  --field-bg: #121214;
+  --field-bg-hover: #1a1a1e;
+  --field-border: #6e6e78;
+
+  --divider: rgb(255 255 255 / 0.1);
+  --surface-inset: rgb(255 255 255 / 0.05);
+  --skeleton: rgb(255 255 255 / 0.09);
+  --pill-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+  --chart-bar: #8b9aa6;
+  --chart-floor: #ffffff;
+
+  --mantine-color-text: #f4f4f5;
+  --mantine-color-dimmed: #b8c3cb;
+  --mantine-color-placeholder: #b8c3cb;
+  --mantine-primary-color-filled: #ffffff;
+  --mantine-primary-color-filled-hover: #e4e4e7;
+  --mantine-primary-color-light: rgb(255 255 255 / 0.1);
+  --mantine-primary-color-light-hover: rgb(255 255 255 / 0.16);
+  --mantine-primary-color-light-color: #f4f4f5;
+  --mantine-color-harbor-filled: #ffffff;
+  --mantine-color-harbor-filled-hover: #e4e4e7;
+  --mantine-color-harbor-light: rgb(255 255 255 / 0.1);
+  --mantine-color-harbor-light-hover: rgb(255 255 255 / 0.16);
+  --mantine-color-harbor-light-color: #f4f4f5;
+  --mantine-color-harbor-text: #f4f4f5;
+  --mantine-color-ink-light: rgb(255 255 255 / 0.1);
+  --mantine-color-ink-light-color: #f4f4f5;
+  --mantine-color-ink-light-hover: rgb(255 255 255 / 0.16);
+  --mantine-color-ink-text: #f4f4f5;
+  --mantine-color-red-light-color: #ff9a9a;
+  --mantine-color-red-text: #ff9a9a;
+
+  color: var(--text);
+}
+
+/* ---------- Ink: black cards ---------- */
+html[data-theme="ink"]:root[data-mantine-color-scheme] {
+  --glass-tint: #0a0a0b;
+  --glass-tint-amount: 100%;
+  --glass-gloss: transparent;
+  --glass-saturate: 100%;
+  --glass-edge: transparent;
+  /* The ring shows 1px around the card: the hairline edge. */
+  --glass-ring: linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.12));
+  --glass-shadow: 0 14px 36px -14px rgb(0 0 0 / 0.6);
+
+  /* Menus and dialogs are black cards too. */
+  --mantine-color-body: #0a0a0b;
+  --mantine-color-default: #121214;
+  --mantine-color-default-hover: #1a1a1e;
+  --mantine-color-default-color: #f4f4f5;
+  --mantine-color-default-border: #3a3a42;
+  --mantine-color-gray-0: rgb(255 255 255 / 0.05);
+  --mantine-color-gray-1: rgb(255 255 255 / 0.1);
+  --mantine-color-gray-2: rgb(255 255 255 / 0.16);
+}
+
+html[data-theme="ink"] .mantine-Menu-dropdown,
+html[data-theme="ink"] .mantine-Popover-dropdown,
+html[data-theme="ink"] .mantine-Combobox-dropdown {
+  background: #0a0a0b;
+  border-color: #2a2a30;
+}
+
+/* ---------- Paper: white cards ---------- */
+html[data-theme="paper"]:root[data-mantine-color-scheme] {
+  --glass-tint: #ffffff;
+  --glass-tint-amount: 100%;
+  --glass-gloss: transparent;
+  --glass-saturate: 100%;
+  --glass-edge: transparent;
+  --glass-ring: linear-gradient(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.6));
+  --glass-shadow: 0 14px 36px -14px rgb(0 0 0 / 0.5);
+}
+
+/* A tile inside a Paper card (Stat, snapshot figures): light grey with a hairline,
+   not white on white with a heavy shadow. */
+html[data-theme="paper"] .glass .glass {
+  --glass-tint: #f4f4f5;
+  --glass-ring: linear-gradient(#e4e4e8, #e4e4e8);
+  --glass-shadow: none;
+}

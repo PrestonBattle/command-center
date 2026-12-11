@@ -13,6 +13,8 @@
 @import "./themes.css";
 /* Studio: solid workspace surfaces instead of glass. */
 @import "./theme-studio.css";
+/* Ink and Paper: night-blue page, flat black or white cards. */
+@import "./theme-ink-paper.css";
 /* Print and Save as PDF: plain paper in every theme. Last, so it wins. */
 @import "./print.css";
 

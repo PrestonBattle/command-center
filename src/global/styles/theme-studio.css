@@ -11,7 +11,13 @@
  * on the sidebar), status colors 4.5:1+ on cards, page and sidebar, field
  * border 3.4:1 on white.
  */
-html[data-theme="studio"]:root[data-mantine-color-scheme] {
+html[data-theme="studio"]:root[data-mantine-color-scheme],
+html[data-theme="paper"] .glass,
+html[data-theme="paper"] .mantine-Modal-content,
+html[data-theme="paper"] .mantine-Notification-root,
+html[data-theme="paper"] .mantine-Menu-dropdown,
+html[data-theme="paper"] .mantine-Popover-dropdown,
+html[data-theme="paper"] .mantine-Combobox-dropdown {
   --text: #111113;
   --text-muted: #52525b;
   --text-faint: #63636b;
@@ -35,6 +41,36 @@ html[data-theme="studio"]:root[data-mantine-color-scheme] {
   --chart-bar: #8a8a92;
   --chart-floor: #18181b;
 
+  --mantine-primary-color-filled: #18181b;
+  --mantine-primary-color-filled-hover: #3f3f46;
+  --mantine-primary-color-light: rgb(17 17 19 / 0.06);
+  --mantine-primary-color-light-hover: rgb(17 17 19 / 0.1);
+  --mantine-primary-color-light-color: #111113;
+  --mantine-color-harbor-filled: #18181b;
+  --mantine-color-harbor-filled-hover: #3f3f46;
+  --mantine-color-harbor-light: rgb(17 17 19 / 0.06);
+  --mantine-color-harbor-light-hover: rgb(17 17 19 / 0.1);
+  --mantine-color-harbor-light-color: #111113;
+  --mantine-color-harbor-text: #111113;
+  --mantine-color-ink-light: rgb(17 17 19 / 0.05);
+  --mantine-color-ink-light-color: #111113;
+  --mantine-color-ink-light-hover: rgb(17 17 19 / 0.09);
+  --mantine-color-ink-text: #111113;
+
+  /* Mantine's greys re-read our variables here: the root copies resolved to
+     the page's light text, which is wrong inside a white card on a dark page. */
+  --mantine-color-text: var(--text);
+  --mantine-color-dimmed: var(--text-faint);
+  --mantine-color-placeholder: var(--text-faint);
+  --mantine-color-red-text: var(--bad);
+  --mantine-color-red-light-color: var(--bad);
+
+  color: var(--text);
+}
+
+/* Studio's page and surfaces: the white card itself, the grey sidebar, the
+   peach glow. Paper has its own (theme-ink-paper.css). */
+html[data-theme="studio"]:root[data-mantine-color-scheme] {
   /* White cards: solid, a hairline edge (the ring shows 1px around the
      card) and a wide, faint shadow so they lift without a visible border. */
   --glass-tint: #ffffff;
@@ -52,33 +88,23 @@ html[data-theme="studio"]:root[data-mantine-color-scheme] {
   --bg-bottom-right: #f8d6c4;
   --bg-shine: transparent;
   --bg-shine-soft: transparent;
-
-  --mantine-primary-color-filled: #18181b;
-  --mantine-primary-color-filled-hover: #3f3f46;
-  --mantine-primary-color-light: rgb(17 17 19 / 0.06);
-  --mantine-primary-color-light-hover: rgb(17 17 19 / 0.1);
-  --mantine-primary-color-light-color: #111113;
-  --mantine-color-harbor-filled: #18181b;
-  --mantine-color-harbor-filled-hover: #3f3f46;
-  --mantine-color-harbor-light: rgb(17 17 19 / 0.06);
-  --mantine-color-harbor-light-hover: rgb(17 17 19 / 0.1);
-  --mantine-color-harbor-light-color: #111113;
-  --mantine-color-harbor-text: #111113;
-  --mantine-color-ink-light: rgb(17 17 19 / 0.05);
-  --mantine-color-ink-light-color: #111113;
-  --mantine-color-ink-light-hover: rgb(17 17 19 / 0.09);
-  --mantine-color-ink-text: #111113;
 }
 
 /* No frosted blur: on solid white it costs GPU time and shows nothing. */
 html[data-theme="studio"] .glass__background,
-html[data-theme="studio"] .glass__foreground {
+html[data-theme="studio"] .glass__foreground,
+html[data-theme="ink"] .glass__background,
+html[data-theme="ink"] .glass__foreground,
+html[data-theme="paper"] .glass__background,
+html[data-theme="paper"] .glass__foreground {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
 /* Pill buttons. Unlayered, so it beats Mantine's radius. */
-html[data-theme="studio"] .mantine-Button-root {
+html[data-theme="studio"] .mantine-Button-root,
+html[data-theme="ink"] .mantine-Button-root,
+html[data-theme="paper"] .mantine-Button-root {
   border-radius: 9999px;
 }
 
