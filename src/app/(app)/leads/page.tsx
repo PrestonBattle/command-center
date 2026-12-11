@@ -1,13 +1,15 @@
 import { Suspense } from "react";
 import { PageHeader } from "@/global/components/layout";
 import { SectionBoundary } from "@/global/components/section-boundary";
-import { SkeletonLine } from "@/global/components/skeleton";
+import { Button } from "@mantine/core";
+import { SkeletonLine, SkeletonPanel } from "@/global/components/skeleton";
 import { AddLeadButton } from "./_components/add-lead-button";
 import { LeadsMatchCount } from "./_components/leads-match-count";
 import { LeadsSection } from "./_components/leads-section";
 import { LeadsSkeleton } from "./_components/leads-skeleton";
 import { LeadsSummary } from "./_components/leads-summary";
 import { LeadsToolbar } from "./_components/leads-toolbar";
+import { SourcesSection } from "./_components/sources-section";
 import { getLeadsView } from "./_server/queries";
 
 type Props = { searchParams: Promise<{ q?: string }> };
@@ -19,6 +21,8 @@ export default async function LeadsPage({ searchParams }: Props) {
   const { q = "" } = await searchParams;
   const viewPromise = getLeadsView({ q });
   const numbersPromise = viewPromise.catch(() => null);
+  // A failed load shows on the board; Add lead still works, with no sources.
+  const sourcesPromise = viewPromise.then((v) => v.sources).catch(() => []);
 
   return (
     <>
@@ -29,7 +33,11 @@ export default async function LeadsPage({ searchParams }: Props) {
             <LeadsSummary viewPromise={numbersPromise} />
           </Suspense>
         }
-        actions={<AddLeadButton />}
+        actions={
+          <Suspense fallback={<Button disabled>Add lead</Button>}>
+            <AddLeadButton sourcesPromise={sourcesPromise} />
+          </Suspense>
+        }
       />
       <LeadsToolbar
         query={q}
@@ -41,6 +49,12 @@ export default async function LeadsPage({ searchParams }: Props) {
       />
       <SectionBoundary skeleton={<LeadsSkeleton />} errorMessage="Couldn't load your leads.">
         <LeadsSection viewPromise={viewPromise} query={q} />
+      </SectionBoundary>
+      <SectionBoundary
+        skeleton={<SkeletonPanel title="Where leads come from" label="where leads come from" lines={3} />}
+        errorMessage="Couldn't load where your leads come from."
+      >
+        <SourcesSection viewPromise={viewPromise} />
       </SectionBoundary>
     </>
   );
