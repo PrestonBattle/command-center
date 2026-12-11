@@ -81,6 +81,17 @@ export function formatShortDate(date: string): string {
   });
 }
 
+/** "December 11, 2026", for dates people read in full (e.g. "Last updated"). */
+export function formatLongDate(date: string): string {
+  const { year, month, day } = parseIso(date);
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 /** Whole days from `from` to `to` ("YYYY-MM-DD"); negative if `to` is earlier. */
 export function daysBetween(from: string, to: string): number {
   const a = parseIso(from);

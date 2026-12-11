@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { GlassPanel } from "@/global/components/glass/glass-panel";
 import { PageHeader } from "@/global/components/layout";
@@ -40,6 +41,10 @@ export default async function SettingsPage() {
         <div className="max-w-xs">
           <SignOutButton />
         </div>
+        <p className="flex gap-4 text-sm">
+          <Link href="/terms" className="underline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">Terms</Link>
+          <Link href="/privacy" className="underline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">Privacy</Link>
+        </p>
       </GlassPanel>
     </>
   );
