@@ -1,6 +1,6 @@
 import { ReportLayout } from "@/global/components/report";
 import { SectionBoundary } from "@/global/components/section-boundary";
-import { getReportHeader } from "../monthly/_server/queries";
+import { getReportHeader } from "@/app/(app)/reports/_server/report-header";
 import { LifeVestReportSections } from "./_components/life-vest-report-sections";
 import { LifeVestReportSkeleton } from "./_components/life-vest-report-skeleton";
 import { getLifeVestReport } from "./_server/queries";

@@ -67,4 +67,8 @@
   h2 {
     break-after: avoid;
   }
+  /* Long tables may cross a page; the heading still stays with its first rows. */
+  .report-section.report-section--breakable {
+    break-inside: auto;
+  }
 }
