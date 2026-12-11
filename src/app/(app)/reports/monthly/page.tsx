@@ -5,7 +5,8 @@ import { MonthNav } from "../../money/_components/month-nav";
 import { getMoneyMonth } from "../../money/_server/queries";
 import { MonthlyReportSections } from "./_components/monthly-report-sections";
 import { MonthlyReportSkeleton } from "./_components/monthly-report-skeleton";
-import { getMonthlyReport, getReportHeader } from "./_server/queries";
+import { getReportHeader } from "../_server/report-header";
+import { getMonthlyReport } from "./_server/queries";
 
 type Props = { searchParams: Promise<{ month?: string }> };
 
