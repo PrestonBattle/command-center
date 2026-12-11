@@ -13,4 +13,9 @@ export const REPORTS: ReportEntry[] = [
     title: "Year summary",
     description: "Revenue by month and by client for a calendar year. For taxes and your accountant.",
   },
+  {
+    href: "/reports/life-vest",
+    title: "Life vest",
+    description: "Your floor and what it's made of, how much your clients cover, and every monthly cost.",
+  },
 ];

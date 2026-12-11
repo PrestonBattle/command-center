@@ -90,7 +90,7 @@ rows in that doc.
   For one client and a date range: services, payments received, anything
   outstanding. Printable to send to the client. Linked from the client page.
 
-- [ ] **G21 · Reports: Life vest** · `ready` · after G18
+- [x] **G21 · Reports: Life vest** · `ready` · after G18
   The floor, its breakdown, every monthly cost (custom ones too), coverage
   and the biggest-client risk, on one page. Print + CSV.
 
