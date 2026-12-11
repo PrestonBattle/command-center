@@ -91,6 +91,9 @@ html[data-theme="harbor-deep"] .mantine-Combobox-dropdown {
   --mantine-color-harbor-light-hover: rgb(205 183 142 / 0.22);
   --mantine-color-harbor-light-color: #e3d3b3;
   --mantine-color-harbor-text: #e3d3b3;
+  /* Mantine's default ink-light background is pale; with light text on
+     it the label vanished (Settings → Your data). */
+  --mantine-color-ink-light: rgb(238 243 246 / 0.1);
   --mantine-color-ink-light-color: #dce6ec;
   --mantine-color-ink-light-hover: rgb(238 243 246 / 0.08);
   --mantine-color-ink-text: #dce6ec;

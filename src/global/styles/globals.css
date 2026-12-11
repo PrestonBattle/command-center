@@ -82,15 +82,16 @@
 
 html {
   width: 100%;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns html/body into scroll containers that
+     never scroll, which silently breaks position: sticky (the sidebar). */
+  overflow-x: clip;
   scrollbar-gutter: stable;
   background: transparent !important;
 }
 
 body {
   width: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow-x: clip;
   position: relative;
   /* Not var(--font-sans): with `@theme inline` that name only exists inside
      Tailwind's utilities, and here it would be Tailwind's default stack. */
