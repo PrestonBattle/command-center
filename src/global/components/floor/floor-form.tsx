@@ -39,7 +39,9 @@ export function FloorForm({ initialValues, action, submitLabel, back, secondary,
   const { form, onSubmit, pending, formError } = useActionForm<FloorFormValues>({
     schema: floorSchema,
     action,
-    initialValues,
+    // The full form always has a custom list, so Add a cost has somewhere to
+    // go. Quick mode leaves it as given: no list means "don't touch them".
+    initialValues: quick ? initialValues : { ...initialValues, custom: initialValues.custom ?? [] },
     mode: "controlled",
     onSuccess,
   });
@@ -75,8 +77,8 @@ export function FloorForm({ initialValues, action, submitLabel, back, secondary,
             </>
           ) : (
             <>
-              <ExpenseFields title="Personal" categories={PERSONAL_CATEGORIES} totalCents={breakdown.personalCents} form={form} />
-              <ExpenseFields title="Business" categories={BUSINESS_CATEGORIES} totalCents={breakdown.businessCents} form={form} />
+              <ExpenseFields title="Personal" scope="personal" categories={PERSONAL_CATEGORIES} totalCents={breakdown.personalCents} form={form} />
+              <ExpenseFields title="Business" scope="business" categories={BUSINESS_CATEGORIES} totalCents={breakdown.businessCents} form={form} />
             </>
           )}
           <FieldGrid cols={2}>
@@ -97,7 +99,10 @@ export function FloorForm({ initialValues, action, submitLabel, back, secondary,
           <FormActions submitLabel={submitLabel} pending={pending} back={back} secondary={secondary} />
         </form>
       </GlassPanel>
-      <FloorSummary breakdown={breakdown} taxPercent={Number.isFinite(taxPercent) ? taxPercent : 25} />
+      {/* Sticky on wide screens: the total stays in view while you scroll the costs. */}
+      <div className="lg:sticky lg:top-4">
+        <FloorSummary breakdown={breakdown} taxPercent={Number.isFinite(taxPercent) ? taxPercent : 25} />
+      </div>
     </div>
   );
 }

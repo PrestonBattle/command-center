@@ -3,20 +3,24 @@ import { FormSection } from "@/global/components/layout";
 import type { ExpenseCategory } from "@/global/lib/expense-categories";
 import { formatCents } from "@/global/lib/money";
 import type { FloorFormValues } from "@/global/lib/schemas/floor";
-import { CategoryInputs } from "./category-inputs";
+import type { ExpenseScope } from "@/global/types/supabase/types";
+import { CostRows } from "./cost-rows";
+import { CustomCostRows } from "./custom-cost-rows";
 
 type ExpenseFieldsProps = {
   title: string;
+  scope: ExpenseScope;
   categories: readonly ExpenseCategory[];
   totalCents: number;
   form: UseFormReturnType<FloorFormValues>;
 };
 
-/** One section of expense inputs (Personal or Business) with its running total. */
-export function ExpenseFields({ title, categories, totalCents, form }: ExpenseFieldsProps) {
+/** One section of costs (Personal or Business): presets, custom costs and the running total. */
+export function ExpenseFields({ title, scope, categories, totalCents, form }: ExpenseFieldsProps) {
   return (
     <FormSection title={title} aside={`${formatCents(totalCents)}/mo`}>
-      <CategoryInputs categories={categories} form={form} />
+      <CostRows categories={categories} form={form} />
+      <CustomCostRows scope={scope} form={form} />
     </FormSection>
   );
 }

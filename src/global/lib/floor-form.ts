@@ -15,7 +15,7 @@ import type { ExpenseRow, OrgRow } from "@/global/types/supabase/types";
 
 /** Form values from saved expense rows and the org. Missing categories start blank. */
 export function toFloorFormValues(
-  expenses: Pick<ExpenseRow, "category" | "amount_cents">[],
+  expenses: Pick<ExpenseRow, "id" | "scope" | "label" | "category" | "amount_cents">[],
   org: Pick<OrgRow, "tax_reserve_rate" | "estimated_revenue_cents">,
 ): FloorFormValues {
   const byCategory = new Map(expenses.map((e) => [e.category, e.amount_cents]));
@@ -30,6 +30,10 @@ export function toFloorFormValues(
     expenses: values,
     tax_rate: Math.round(org.tax_reserve_rate * 1000) / 10,
     estimated_revenue: org.estimated_revenue_cents ? centsToDollars(org.estimated_revenue_cents) : "",
+    // Rows with no category are the person's own costs (Life vest).
+    custom: expenses
+      .filter((e) => e.category === null)
+      .map((e) => ({ id: e.id, scope: e.scope, label: e.label, amount: centsToDollars(e.amount_cents) })),
   };
 }
 
@@ -45,6 +49,12 @@ export function previewFloor(values: FloorFormValues): FloorBreakdown {
   let businessCents = 0;
   for (const c of EXPENSE_CATEGORIES) {
     const cents = dollarsToCents(asDollars(values.expenses[c.key]));
+    if (c.scope === "personal") personalCents += cents;
+    else businessCents += cents;
+  }
+  // Custom costs count like any other row, as the saved floor already does.
+  for (const c of values.custom ?? []) {
+    const cents = dollarsToCents(asDollars(c.amount));
     if (c.scope === "personal") personalCents += cents;
     else businessCents += cents;
   }
