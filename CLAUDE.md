@@ -153,7 +153,9 @@ time, extract it instead. Known building blocks:
   segmented filter, applied through the theme. Secondary buttons use
   `color="ink"` (warm brown), never Mantine's `"dark"`.
 - `global/lib/themes.ts` + `global/styles/themes.css` + `theme-studio.css`
-  — color themes (Studio, the default; Harbor, Harbor deep, Harbor night). A
+  + `theme-ink-paper.css` — color themes (Studio, the default; Harbor, Harbor
+  deep, Harbor night; Ink and Paper: the night-blue page with solid black or
+  white cards, Paper sharing Studio's white-card palette). A
   theme is one `[data-theme]` block of the same CSS variables; components
   never check which theme is on. New colors go in every theme block. Check
   contrast in each theme (on the glass, for the Harbor ones). Studio styles
