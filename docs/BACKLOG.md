@@ -25,7 +25,7 @@ rows in that doc.
 
 ### Bot can build
 
-- [ ] **G1 · Help link** · `ready`
+- [x] **G1 · Help link** · `ready`
   A "Help" item at the bottom of the sidebar and the phone tab bar's menu
   that opens a mail link to the support address (one constant in
   `APPCONFIG`). Story t10.

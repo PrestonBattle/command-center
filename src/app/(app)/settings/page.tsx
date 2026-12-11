@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { GlassPanel } from "@/global/components/glass/glass-panel";
 import { PageHeader } from "@/global/components/layout";
+import { HelpLink } from "@/global/components/nav/help-link";
 import { SignOutButton } from "@/global/components/nav/sign-out-button";
 import { SectionBoundary } from "@/global/components/section-boundary";
 import { THEME_COOKIE, toThemeId } from "@/global/lib/themes";
@@ -41,7 +42,9 @@ export default async function SettingsPage() {
       </GlassPanel>
       <ExportPanel />
       <GlassPanel title="Account">
+        {/* Help lives here too: phones have no sidebar. */}
         <div className="max-w-xs">
+          <HelpLink />
           <SignOutButton />
         </div>
       </GlassPanel>
