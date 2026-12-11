@@ -30,7 +30,7 @@ rows in that doc.
   that opens a mail link to the support address (one constant in
   `APPCONFIG`). Story t10.
 
-- [ ] **G2 · Change a service's price or interval** · `ready`
+- [x] **G2 · Change a service's price or interval** · `ready`
   "Edit" on each active service on the client page: amount and interval in
   a dialog. Past payments keep their amounts; only future expected
   payments change. Story c7.

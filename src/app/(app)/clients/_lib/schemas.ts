@@ -25,6 +25,20 @@ export type ServiceFormValues = {
   started_on: string;
 };
 
+/** "Edit service": a new price and/or interval for one service. */
+export const serviceChangeSchema = z.object({
+  clientId: clientIdSchema,
+  serviceId: z.uuid("Unknown service"),
+  amount: positiveMoney,
+  interval_months: intervalMonths,
+});
+export type ServiceChangeFormValues = {
+  clientId: string;
+  serviceId: string;
+  amount: number | string;
+  interval_months: string;
+};
+
 /** A person at a client. */
 export const contactSchema = z.object({
   clientId: clientIdSchema,
