@@ -74,6 +74,26 @@ rows in that doc.
   Settings. The bot drafts plain-language template wording marked for
   Preston to approve; nothing claims legal review. Story t9.
 
+- [ ] **G18 · Reports: monthly summary** · `ready` (Preston asked Dec 11)
+  A Reports page (nav: Settings → Reports, or its own link) and the first
+  report: a printable monthly summary (the dashboard as a document):
+  collected vs expected, by client, one-offs, overdue, floor coverage,
+  leads won. Print stylesheet (no nav, white page, page breaks), a
+  "Download PDF" button that opens the print dialog (Save as PDF), and a
+  CSV of the same rows. No new dependency.
+
+- [ ] **G19 · Reports: year summary** · `ready` · after G18
+  Revenue by month and by client for a calendar year, totals, one-offs
+  listed: for taxes and the accountant. Print + CSV.
+
+- [ ] **G20 · Reports: client statement** · `ready` · after G18
+  For one client and a date range: services, payments received, anything
+  outstanding. Printable to send to the client. Linked from the client page.
+
+- [ ] **G21 · Reports: Life vest** · `ready` · after G18
+  The floor, its breakdown, every monthly cost (custom ones too), coverage
+  and the biggest-client risk, on one page. Print + CSV.
+
 ### Needs a decision or Preston
 
 - [ ] **G11 · Lead notes and follow-up dates** · `decision`
