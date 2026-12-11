@@ -8,7 +8,8 @@ import { attempt } from "@/global/lib/attempt";
 import { createClientsWithServices } from "@/global/lib/create-clients";
 import { todayIso } from "@/global/lib/dates";
 import { clientRowSchema } from "@/global/lib/schemas/client";
-import { clientDetailsSchema, clientIdSchema, contactSchema, serviceSchema, statusSchema } from "./_lib/schemas";
+import { clientDetailsSchema, clientIdSchema, contactSchema, serviceChangeSchema, serviceSchema, statusSchema } from "./_lib/schemas";
+import { planServiceChange } from "./_lib/service-change";
 
 /** Re-renders the list and the client's page after a change. */
 function refresh(clientId?: string) {
@@ -93,6 +94,42 @@ export async function endService(serviceId: unknown, clientId: unknown): Promise
   });
   if (failed) return failed;
   refresh(client.data);
+  return { ok: true };
+}
+
+/**
+ * Changes a service's price or interval. With payments already recorded,
+ * the change starts next month (see planServiceChange) so past months keep
+ * their amounts and due dates.
+ */
+export async function updateService(input: unknown): Promise<ActionResult> {
+  const parsed = serviceChangeSchema.safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const { clientId, serviceId, amount, interval_months } = parsed.data;
+  let missing = false;
+  const failed = await attempt("clients:update-service", async () => {
+    const dl = await getDataLayer();
+    const org = await getCurrentOrg();
+    const today = todayIso(org.timezone);
+    const service = await dl.clientServices.get(serviceId);
+    // The data layer already limits this to the org; the client check stops
+    // a form from editing another client's service by swapping the id. A
+    // service with an end date set is history, or already being replaced.
+    if (!service || service.client_id !== clientId || service.ended_on) {
+      missing = true;
+      return;
+    }
+    const hasPayments = (await dl.payments.list()).some((p) => p.service_id === serviceId);
+    const plan = planServiceChange(service, { amountCents: amount, intervalMonths: interval_months }, { today, hasPayments });
+    if (plan.kind === "update") await dl.clientServices.update(serviceId, plan.changes);
+    if (plan.kind === "replace") {
+      await dl.clientServices.update(serviceId, { ended_on: plan.endOn });
+      await dl.clientServices.insert(plan.next);
+    }
+  });
+  if (failed) return failed;
+  if (missing) return { ok: false, formError: "That service can't be edited any more. Reload the page." };
+  refresh(clientId);
   return { ok: true };
 }
 
