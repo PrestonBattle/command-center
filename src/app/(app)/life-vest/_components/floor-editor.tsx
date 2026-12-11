@@ -9,7 +9,7 @@ import { updateFloor } from "../actions";
 export function FloorEditor({ initialValues }: { initialValues: FloorFormValues }) {
   return (
     <FloorForm
-      header={<h2 className="font-display text-2xl font-bold">Your monthly costs</h2>}
+      header={<h2 className="mb-2 font-display text-2xl font-bold">Monthly costs</h2>}
       initialValues={initialValues}
       action={updateFloor}
       submitLabel="Save changes"

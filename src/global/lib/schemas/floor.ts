@@ -4,13 +4,27 @@ import {
   EXPENSE_CATEGORIES,
   type ExpenseCategoryKey,
 } from "@/global/lib/expense-categories";
-import { blankToUndefined, money, optionalMoney } from "./fields";
+import { blankToUndefined, money, optionalMoney, requiredText } from "./fields";
 
 /** One money field per expense category, built from the category list. */
 const expenseShape = Object.fromEntries(EXPENSE_CATEGORIES.map((c) => [c.key, money])) as Record<
   ExpenseCategoryKey,
   typeof money
 >;
+
+/** Most custom costs one org can keep, so a runaway form can't fill the table. */
+export const MAX_CUSTOM_COSTS = 40;
+
+/**
+ * A cost the person named themselves (Life vest). Stored as an expense row
+ * with no category; `id` is set once it has been saved.
+ */
+const customCost = z.object({
+  id: z.string().uuid().optional(),
+  scope: z.enum(["personal", "business"]),
+  label: requiredText(60),
+  amount: money,
+});
 
 /**
  * The floor form: monthly expenses by category, the tax set-aside and an
@@ -32,6 +46,11 @@ export const floorSchema = z.object({
   ),
   /** What they bring in per month now, used until clients are added. */
   estimated_revenue: optionalMoney,
+  /**
+   * Custom costs. Optional: onboarding doesn't send them, and a save
+   * without the list leaves saved custom costs untouched.
+   */
+  custom: z.array(customCost).max(MAX_CUSTOM_COSTS, `Up to ${MAX_CUSTOM_COSTS} custom costs`).optional(),
 });
 
 export type FloorInput = z.input<typeof floorSchema>;
@@ -42,4 +61,13 @@ export type FloorFormValues = {
   expenses: Record<ExpenseCategoryKey, number | string>;
   tax_rate: number | string;
   estimated_revenue: number | string;
+  custom?: CustomCostValues[];
+};
+
+/** One custom cost as the form holds it. */
+export type CustomCostValues = {
+  id?: string;
+  scope: "personal" | "business";
+  label: string;
+  amount: number | string;
 };

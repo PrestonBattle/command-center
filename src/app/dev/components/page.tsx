@@ -23,6 +23,7 @@ const SAMPLE_FLOOR: FloorFormValues = {
   },
   tax_rate: 28,
   estimated_revenue: "",
+  custom: [{ scope: "personal", label: "Dog walker", amount: 120 }],
 };
 
 /** The quick floor starts empty, as a new person would see it. */
@@ -30,6 +31,7 @@ const BLANK_FLOOR: FloorFormValues = {
   ...SAMPLE_FLOOR,
   expenses: Object.fromEntries(Object.keys(SAMPLE_FLOOR.expenses).map((k) => [k, ""])) as FloorFormValues["expenses"],
   tax_rate: 25,
+  custom: undefined,
 };
 
 /** Stands in for a server action so the form can be tried without a database. */

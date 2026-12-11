@@ -435,6 +435,15 @@ schema changes.
   Only if a column passes ~50 leads: "Show more" and batched loading in the
   data layer.
 
+## Life vest
+
+- [x] **LV1 · Dashboard and Monthly costs tabs, custom costs** · `ready` (Preston asked Dec 11)
+  Life vest splits into two tabs (`?tab=costs`): Dashboard (coverage, What
+  if) and Monthly costs. Costs are a list (name and hint left, amount
+  right) with the floor summary sticky beside them. "Add a cost" in
+  Personal and Business adds a named custom cost (an expense row with no
+  category); remove with the bin. No schema change.
+
 ## Dashboard
 
 - [x] **D1 · Explain numbers with "?" tips** · `ready`
