@@ -55,7 +55,7 @@ export default async function ClientPage({ params }: Props) {
           <ContactsSection clientId={client.id} detailsPromise={detailsPromise} />
         </SectionBoundary>
         <SectionBoundary skeleton={<SkeletonPanel title="Payments received" label="payments" />} errorMessage="Couldn't load their payments.">
-          <ReceivedSection detailsPromise={detailsPromise} />
+          <ReceivedSection clientId={client.id} detailsPromise={detailsPromise} />
         </SectionBoundary>
       </div>
     </>

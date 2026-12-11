@@ -35,7 +35,7 @@ rows in that doc.
   a dialog. Past payments keep their amounts; only future expected
   payments change. Story c7.
 
-- [ ] **G3 · Record a payment with its own amount and date; one-off payments** · `ready`
+- [x] **G3 · Record a payment with its own amount and date; one-off payments** · `ready`
   "Mark paid" gets a "Paid a different amount…" option (amount and date).
   A "Record payment" button on the client page and on Money for one-off
   payments with no service (`payments.service_id` is already nullable).

@@ -5,6 +5,7 @@ import { scheduleForMonth, scheduleTotals, type ScheduledPayment } from "@/globa
 import { monthOf, monthParam, parseMonthParam, todayIso, type YearMonth } from "@/global/lib/dates";
 import { earlierOverdue } from "../../_lib/earlier-overdue";
 import { loadBusiness } from "../../_lib/load-business";
+import { oneOffsForMonth, type OneOffPayment } from "../_lib/one-offs";
 
 /** Which month the page shows, and whether it's this one. */
 export type MoneyMonth = { month: YearMonth; isCurrent: boolean };
@@ -17,6 +18,12 @@ export type MoneyView = {
   rows: ScheduledPayment[];
   /** Unpaid payments from recent months; only filled in for this month. */
   earlier: ScheduledPayment[];
+  /** Payments with no service, received this month. Not in `totals` (see the PR for G3). */
+  oneOffs: OneOffPayment[];
+  /** Who a one-off payment can be from, by name. */
+  clients: { id: string; name: string }[];
+  /** Today in the org's timezone: the default date for a recorded payment. */
+  today: string;
 };
 
 /**
@@ -43,5 +50,8 @@ export async function getMoneyView({ month, isCurrent }: MoneyMonth): Promise<Mo
     floorCents: data.floorCents,
     rows,
     earlier: isCurrent ? earlierOverdue(month, scheduleInput) : [],
+    oneOffs: oneOffsForMonth(data.payments, data.clients, month),
+    clients: data.clients.map((c) => ({ id: c.id, name: c.name })).sort((a, b) => a.name.localeCompare(b.name)),
+    today: data.today,
   };
 }
