@@ -13,7 +13,7 @@ export function MobileNav() {
   const isActive = useIsActive();
 
   return (
-    <Glass className="fixed inset-x-3 bottom-3 z-20 rounded-3xl sm:hidden">
+    <Glass className="app-nav fixed inset-x-3 bottom-3 z-20 rounded-3xl sm:hidden">
       <nav aria-label="Main">
         {/* One column per APPCONFIG.navbar item; update if the list changes. */}
         <ul className="grid grid-cols-6">

@@ -1,0 +1,100 @@
+/*
+ * Studio: a workspace rather than glass. Warm linen page, solid paper cards
+ * with a hairline edge, a deeper linen sidebar like a desk surface,
+ * espresso text and a walnut accent. No blur and no colored blobs.
+ *
+ * Same variables as every other theme, so components don't change. The
+ * blobs and glass layers still render; this theme makes them solid (blob
+ * colors = page color, glass tint 100%), and turns the blur off below.
+ *
+ * Contrast measured on flat colors (no glass to vary it): text 12:1+,
+ * muted 6.3:1+, faint 4.6:1+ (lowest on the sidebar), accent 6.2:1+,
+ * status colors 4.8:1+, field border 3.4:1 on white.
+ */
+html[data-theme="studio"]:root[data-mantine-color-scheme] {
+  --text: #2a241f; /* espresso ink */
+  --text-muted: #594f46;
+  --text-faint: #6e6358;
+
+  --accent: #6b4a31; /* walnut */
+  --on-accent: #fffdf9;
+
+  --ok: #2f6b3f;
+  --warn: #835a12;
+  --bad: #9e3328;
+
+  --field-bg: #ffffff;
+  --field-bg-hover: #fffdf9;
+  --field-border: #948878;
+
+  --divider: rgb(42 36 31 / 0.1);
+  --surface-inset: #f4f0e8;
+  --skeleton: rgb(42 36 31 / 0.07);
+  --pill-shadow: 0 1px 2px rgb(42 36 31 / 0.12);
+
+  /* Paper cards: fully opaque, a 1px warm edge (the ring shows 1px around
+     the card), and a short, soft shadow instead of a floating glow. */
+  --glass-tint: #fffdf9;
+  --glass-tint-amount: 100%;
+  --glass-gloss: transparent;
+  --glass-saturate: 100%;
+  --glass-edge: transparent;
+  --glass-ring: linear-gradient(#e3dacb, #e3dacb);
+  --glass-shadow: 0 1px 2px rgb(42 36 31 / 0.05), 0 4px 12px -6px rgb(42 36 31 / 0.08);
+
+  /* The sidebar: a desk surface one step deeper than the page. */
+  --sidebar-bg: #eae3d7;
+
+  /* Background blobs all match the page, so it reads as one flat linen. */
+  --bg-base: #f4f0e8;
+  --bg-top-left: #f4f0e8;
+  --bg-top-right: #f4f0e8;
+  --bg-center: #f4f0e8;
+  --bg-bottom-left: #f4f0e8;
+  --bg-bottom-right: #f4f0e8;
+  --bg-shine: transparent;
+  --bg-shine-soft: transparent;
+
+  --mantine-primary-color-filled: #6b4a31;
+  --mantine-primary-color-filled-hover: #573b26;
+  --mantine-primary-color-light: rgb(107 74 49 / 0.1);
+  --mantine-primary-color-light-hover: rgb(107 74 49 / 0.16);
+  --mantine-primary-color-light-color: #5c3f29;
+  --mantine-color-harbor-filled: #6b4a31;
+  --mantine-color-harbor-filled-hover: #573b26;
+  --mantine-color-harbor-light: rgb(107 74 49 / 0.1);
+  --mantine-color-harbor-light-hover: rgb(107 74 49 / 0.16);
+  --mantine-color-harbor-light-color: #5c3f29;
+  --mantine-color-harbor-text: #5c3f29;
+  --mantine-color-ink-light: rgb(42 36 31 / 0.06);
+  --mantine-color-ink-light-color: #2a241f;
+  --mantine-color-ink-light-hover: rgb(42 36 31 / 0.1);
+  --mantine-color-ink-text: #2a241f;
+}
+
+/* No frosted blur: on solid paper it costs GPU time and shows nothing. */
+html[data-theme="studio"] .glass__background,
+html[data-theme="studio"] .glass__foreground {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Tighter corners read as a work tool, not a floating card. Unlayered, so
+   it beats the rounded-3xl utility the components pass to Glass. */
+html[data-theme="studio"] .glass {
+  border-radius: 14px;
+}
+
+/* The sidebar and phone tab bar sit on the desk, not on top of it. */
+html[data-theme="studio"] .app-nav {
+  box-shadow: none;
+}
+html[data-theme="studio"] .app-nav > .glass__foreground {
+  background: var(--sidebar-bg);
+}
+
+/* Flat page: the blurred blobs would still leave faint rings even in the
+   page color, so they aren't drawn at all. */
+html[data-theme="studio"] .app-background > * {
+  display: none;
+}

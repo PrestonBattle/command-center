@@ -11,6 +11,8 @@
 @import "@mantine/notifications/styles.layer.css";
 /* Harbor deep and Harbor night: overrides of the variables below. */
 @import "./themes.css";
+/* Studio: solid workspace surfaces instead of glass. */
+@import "./theme-studio.css";
 
 
 :root {

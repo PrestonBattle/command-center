@@ -144,10 +144,13 @@ time, extract it instead. Known building blocks:
 - `global/styles/controls.module.css` — button touch targets and the
   segmented filter, applied through the theme. Secondary buttons use
   `color="ink"` (warm brown), never Mantine's `"dark"`.
-- `global/lib/themes.ts` + `global/styles/themes.css` — color themes
-  (Harbor, Harbor deep, Harbor night). A theme is one `[data-theme]` block of the
-  same CSS variables; components never check which theme is on. New colors
-  go in every theme block. Check contrast on the glass in each theme.
+- `global/lib/themes.ts` + `global/styles/themes.css` + `theme-studio.css`
+  — color themes (Studio, the default; Harbor, Harbor deep, Harbor night). A
+  theme is one `[data-theme]` block of the same CSS variables; components
+  never check which theme is on. New colors go in every theme block. Check
+  contrast in each theme (on the glass, for the Harbor ones). Studio styles
+  the sidebar and tab bar through their `app-nav` class and hides the
+  background blobs through `app-background`.
 - `global/lib/client-status.ts` — client status labels and badge tones.
 - `app/(app)/_lib/load-business.ts` — loads org, clients, services,
   payments, expenses, floor and revenue for the money views.
@@ -197,9 +200,12 @@ time, extract it instead. Known building blocks:
 
 ## Styling
 
-- Harbor themes: glass on a blurred mist / powder / champagne background.
-  Harbor is the default; Harbor deep (dark cards) and Harbor night (dark
-  everything) are in Settings.
+- Studio is the default: a workspace look with solid paper cards on a warm
+  linen page, a deeper linen sidebar, espresso text and a walnut accent. No
+  blur. The Harbor themes (glass on a blurred mist / powder / champagne
+  background; Harbor deep has dark cards, Harbor night is dark everywhere)
+  are in Settings. `Glass` / `GlassPanel` are still every card: the theme
+  decides whether a card is glass or paper.
 - Colors come from CSS variables only (`var(--text)`, `--text-muted`,
   `--text-faint`, `--accent`, `--ok`, `--warn`, `--bad`, `--field-*`,
   `--glass-*`). No hex codes in components; add a variable instead.
