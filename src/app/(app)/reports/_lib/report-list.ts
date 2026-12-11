@@ -8,4 +8,9 @@ export const REPORTS: ReportEntry[] = [
     title: "Monthly summary",
     description: "What came in, what was expected, who still owes, and how the month compares to your floor.",
   },
+  {
+    href: "/reports/year",
+    title: "Year summary",
+    description: "Revenue by month and by client for a calendar year. For taxes and your accountant.",
+  },
 ];
