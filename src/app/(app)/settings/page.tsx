@@ -8,6 +8,7 @@ import { BusinessSettingsSection } from "./_components/business-settings-section
 import { ExportPanel } from "./_components/export-panel";
 import { ProfileSection } from "./_components/profile-section";
 import { SettingsFormSkeleton } from "./_components/settings-form-skeleton";
+import { SignInSection } from "./_components/sign-in-section";
 import { ThemePicker } from "./_components/theme-picker";
 import { getSettingsView } from "./_server/queries";
 
@@ -32,6 +33,9 @@ export default async function SettingsPage() {
           <ProfileSection viewPromise={viewPromise} />
         </SectionBoundary>
       </div>
+      <SectionBoundary skeleton={<SettingsFormSkeleton title="Sign-in" label="your sign-in" fields={4} />} errorMessage="Couldn't load your sign-in details.">
+        <SignInSection viewPromise={viewPromise} />
+      </SectionBoundary>
       <GlassPanel title="Appearance">
         <ThemePicker initial={theme} />
       </GlassPanel>

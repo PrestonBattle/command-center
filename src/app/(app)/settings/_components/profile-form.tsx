@@ -13,7 +13,7 @@ type Props = { initialValues: Values; email: string };
 
 /**
  * Your name and phone. The email is shown but locked: it's how you sign in,
- * and changing a login belongs with the account security settings.
+ * so it changes in the Sign-in panel, through Supabase's confirmation email.
  */
 export function ProfileForm({ initialValues, email }: Props) {
   const { form, onSubmit, pending, formError } = useActionForm<Values>({
@@ -32,7 +32,7 @@ export function ProfileForm({ initialValues, email }: Props) {
       <TextInput label="Phone" type="tel" autoComplete="tel" key={form.key("phone")} {...form.getInputProps("phone")} />
       <TextInput
         label="Email"
-        description="This is how you sign in. Changing it will come with account security settings."
+        description="This is how you sign in. Change it under Sign-in below."
         value={email}
         readOnly
         rightSection={<IconLock size={16} aria-hidden />}
