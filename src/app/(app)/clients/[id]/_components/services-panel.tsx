@@ -1,12 +1,13 @@
 import { GlassPanel } from "@/global/components/glass/glass-panel";
-import { EmptyState, StatusBadge } from "@/global/components/layout";
+import { EmptyState } from "@/global/components/layout";
 import { isServiceActive, monthlyCents } from "@/global/lib/billing";
 import { formatShortDate } from "@/global/lib/dates";
 import { intervalLabel } from "@/global/lib/intervals";
 import { formatCents } from "@/global/lib/money";
 import type { ClientServiceRow } from "@/global/types/supabase/types";
 import { AddServiceForm } from "./add-service-form";
-import { EndServiceButton } from "./end-service-button";
+import { EditServiceButton } from "./edit-service-button";
+import { ServiceState } from "./service-state";
 
 type Props = { clientId: string; services: ClientServiceRow[]; today: string };
 
@@ -31,11 +32,10 @@ export function ServicesPanel({ clientId, services, today }: Props) {
                     {formatCents(s.amount_cents)} · {intervalLabel(s.interval_months)} · since {formatShortDate(s.started_on)}
                   </p>
                 </div>
-                {running ? (
-                  <EndServiceButton serviceId={s.id} clientId={clientId} serviceName={s.name} />
-                ) : (
-                  <StatusBadge tone="neutral">{s.ended_on ? `Ended ${formatShortDate(s.ended_on)}` : "Not started"}</StatusBadge>
-                )}
+                {/* Only a service with no end date can be edited: one already
+                    ending (an earlier change starts next month) would be copied twice. */}
+                {!s.ended_on && <EditServiceButton clientId={clientId} service={s} />}
+                <ServiceState service={s} running={running} clientId={clientId} today={today} />
               </li>
             );
           })}

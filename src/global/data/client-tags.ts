@@ -17,6 +17,13 @@ export function createClientTags(orgId: string, supabase: SupabaseClient) {
   }
 
   return {
+    /** Every tag link in the org, for the client list (one query, not one per client). */
+    async listAll(): Promise<ClientTagRow[]> {
+      const { data, error } = await query();
+      if (error) throw toDbError(error, "list all client tags");
+      return data as ClientTagRow[];
+    },
+
     /** The tag links for one client. */
     async listForClient(clientId: string): Promise<ClientTagRow[]> {
       const { data, error } = await query().eq("client_id", clientId);
