@@ -1,0 +1,105 @@
+/*
+ * Studio: clean and quiet. A cool white-grey page with one soft peach glow
+ * in the corner, pure white cards with a faint edge and a diffuse shadow, a
+ * light grey sidebar where the current page is a white pill, near-black
+ * text and black pill buttons. No frosted blur.
+ *
+ * Same variables as every other theme, so components don't change. The
+ * glass layers render solid white here (tint 100%, blur off below).
+ *
+ * Contrast on flat colors: text 16:1+, muted 6.6:1+, faint 5.1:1+ (lowest
+ * on the sidebar), status colors 4.5:1+ on cards, page and sidebar, field
+ * border 3.4:1 on white.
+ */
+html[data-theme="studio"]:root[data-mantine-color-scheme] {
+  --text: #111113;
+  --text-muted: #52525b;
+  --text-faint: #63636b;
+
+  /* Near-black: buttons, focus rings, links and icons. */
+  --accent: #18181b;
+  --on-accent: #ffffff;
+
+  --ok: #1f7a4d;
+  --warn: #8a5a00;
+  --bad: #b42318;
+
+  --field-bg: #ffffff;
+  --field-bg-hover: #fafafa;
+  --field-border: #8a8a92;
+
+  --divider: rgb(17 17 19 / 0.08);
+  --surface-inset: #f4f4f5;
+  --skeleton: rgb(17 17 19 / 0.06);
+  --pill-shadow: 0 1px 2px rgb(17 17 19 / 0.08);
+
+  /* White cards: solid, a hairline edge (the ring shows 1px around the
+     card) and a wide, faint shadow so they lift without a visible border. */
+  --glass-tint: #ffffff;
+  --glass-tint-amount: 100%;
+  --glass-gloss: transparent;
+  --glass-saturate: 100%;
+  --glass-edge: transparent;
+  --glass-ring: linear-gradient(#ececee, #ececee);
+  --glass-shadow: 0 1px 2px rgb(17 17 19 / 0.03), 0 12px 32px -16px rgb(17 17 19 / 0.12);
+
+  --sidebar-bg: #ededef;
+
+  /* One warm glow, bottom right; the other blobs are hidden below. */
+  --bg-base: #f4f4f5;
+  --bg-bottom-right: #f8d6c4;
+  --bg-shine: transparent;
+  --bg-shine-soft: transparent;
+
+  --mantine-primary-color-filled: #18181b;
+  --mantine-primary-color-filled-hover: #3f3f46;
+  --mantine-primary-color-light: rgb(17 17 19 / 0.06);
+  --mantine-primary-color-light-hover: rgb(17 17 19 / 0.1);
+  --mantine-primary-color-light-color: #111113;
+  --mantine-color-harbor-filled: #18181b;
+  --mantine-color-harbor-filled-hover: #3f3f46;
+  --mantine-color-harbor-light: rgb(17 17 19 / 0.06);
+  --mantine-color-harbor-light-hover: rgb(17 17 19 / 0.1);
+  --mantine-color-harbor-light-color: #111113;
+  --mantine-color-harbor-text: #111113;
+  --mantine-color-ink-light: rgb(17 17 19 / 0.05);
+  --mantine-color-ink-light-color: #111113;
+  --mantine-color-ink-light-hover: rgb(17 17 19 / 0.09);
+  --mantine-color-ink-text: #111113;
+}
+
+/* No frosted blur: on solid white it costs GPU time and shows nothing. */
+html[data-theme="studio"] .glass__background,
+html[data-theme="studio"] .glass__foreground {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Pill buttons. Unlayered, so it beats Mantine's radius. */
+html[data-theme="studio"] .mantine-Button-root {
+  border-radius: 9999px;
+}
+
+/* Sidebar and phone tab bar: light grey, flat. */
+html[data-theme="studio"] .app-nav {
+  box-shadow: none;
+}
+html[data-theme="studio"] .app-nav > .glass__foreground {
+  background: var(--sidebar-bg);
+}
+html[data-theme="studio"] .app-nav > .glass__background {
+  background: transparent;
+}
+
+/* The current page is a white pill that lifts off the grey. */
+html[data-theme="studio"] .app-nav a[data-active] {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(17 17 19 / 0.06), 0 4px 12px -6px rgb(17 17 19 / 0.12);
+  font-weight: 600;
+  border-radius: 14px;
+}
+
+/* Flat page plus the one glow: every other blob is hidden. */
+html[data-theme="studio"] .app-background > *:not(:nth-child(5)) {
+  display: none;
+}

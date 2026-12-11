@@ -1,9 +1,17 @@
 /**
  * The color themes. Each id matches a `[data-theme]` block in
- * global/styles/themes.css; Harbor is the plain `:root` values in globals.css.
+ * global/styles/themes.css or theme-studio.css; Harbor is the plain `:root`
+ * values in globals.css. Studio is the default (Dec 11: Preston wanted a
+ * workspace feel over glass); the Harbor themes stay selectable.
  * Swatches are only for the picker's preview chips.
  */
 export const THEMES = [
+  {
+    id: "studio",
+    label: "Studio",
+    description: "Clean white and soft grey, with black buttons. No glass.",
+    swatches: ["#FFFFFF", "#EDEDEF", "#18181B"],
+  },
   {
     id: "harbor",
     label: "Harbor",
@@ -28,7 +36,7 @@ export type ThemeId = (typeof THEMES)[number]["id"];
 
 export const THEME_IDS = THEMES.map((t) => t.id) as [ThemeId, ...ThemeId[]];
 
-export const DEFAULT_THEME: ThemeId = "harbor";
+export const DEFAULT_THEME: ThemeId = "studio";
 
 /** Name of the cookie that remembers the choice, per device. */
 export const THEME_COOKIE = "cc-theme";

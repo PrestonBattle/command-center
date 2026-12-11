@@ -2,7 +2,7 @@ export function Background() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[var(--bg-base)]"
+      className="app-background pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[var(--bg-base)]"
     >
       <div className="absolute -left-40 -top-52 size-[760px] rounded-full bg-[var(--bg-top-left)] opacity-85 blur-[110px]" />
       <div className="absolute -top-28 left-[68%] size-[560px] rounded-full bg-[var(--bg-top-right)] opacity-70 blur-[110px]" />
