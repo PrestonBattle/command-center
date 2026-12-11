@@ -89,6 +89,15 @@ export default function LoginPage() {
                 {...form.getInputProps("password")}
               />
 
+              <Anchor
+                component={Link}
+                href="/auth/forgot-password"
+                size="sm"
+                className="-mt-1 self-end text-[var(--text)] underline"
+              >
+                Forgot password?
+              </Anchor>
+
               <Button
                 type="submit"
                 size="lg"
