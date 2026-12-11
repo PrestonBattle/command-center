@@ -9,8 +9,8 @@ export const THEMES = [
   {
     id: "studio",
     label: "Studio",
-    description: "Warm linen and paper, with walnut buttons. No glass.",
-    swatches: ["#F4F0E8", "#EAE3D7", "#6B4A31"],
+    description: "Clean white and soft grey, with black buttons. No glass.",
+    swatches: ["#FFFFFF", "#EDEDEF", "#18181B"],
   },
   {
     id: "harbor",

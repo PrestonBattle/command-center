@@ -149,8 +149,8 @@ time, extract it instead. Known building blocks:
   theme is one `[data-theme]` block of the same CSS variables; components
   never check which theme is on. New colors go in every theme block. Check
   contrast in each theme (on the glass, for the Harbor ones). Studio styles
-  the sidebar and tab bar through their `app-nav` class and hides the
-  background blobs through `app-background`.
+  the sidebar and tab bar through their `app-nav` class and hides all
+  but one background blob through `app-background`.
 - `global/lib/client-status.ts` — client status labels and badge tones.
 - `app/(app)/_lib/load-business.ts` — loads org, clients, services,
   payments, expenses, floor and revenue for the money views.
@@ -200,12 +200,13 @@ time, extract it instead. Known building blocks:
 
 ## Styling
 
-- Studio is the default: a workspace look with solid paper cards on a warm
-  linen page, a deeper linen sidebar, espresso text and a walnut accent. No
-  blur. The Harbor themes (glass on a blurred mist / powder / champagne
-  background; Harbor deep has dark cards, Harbor night is dark everywhere)
-  are in Settings. `Glass` / `GlassPanel` are still every card: the theme
-  decides whether a card is glass or paper.
+- Studio is the default: clean and quiet. White cards with a faint edge and
+  a soft shadow on a cool grey page with one peach glow, a light grey
+  sidebar whose current page is a white pill, near-black text and black
+  pill buttons. No blur. The Harbor themes (glass on a blurred mist /
+  powder / champagne background; Harbor deep has dark cards, Harbor night
+  is dark everywhere) are in Settings. `Glass` / `GlassPanel` are still
+  every card: the theme decides whether a card is glass or solid.
 - Colors come from CSS variables only (`var(--text)`, `--text-muted`,
   `--text-faint`, `--accent`, `--ok`, `--warn`, `--bad`, `--field-*`,
   `--glass-*`). No hex codes in components; add a variable instead.
