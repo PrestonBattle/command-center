@@ -48,6 +48,10 @@
   --skeleton: rgb(28 49 66 / 0.09);
   --pill-shadow: 0 1px 3px rgb(28 49 66 / 0.15);
 
+  /* Charts: bars and a reference line. 3:1+ against the card in each theme. */
+  --chart-bar: #4f7690;
+  --chart-floor: #1c2b36;
+
   /* Glass. Consumed by global/components/glass/style.css. */
   --glass-tint: #ffffff;
   --glass-tint-amount: 8%;

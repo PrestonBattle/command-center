@@ -1,10 +1,16 @@
 import "server-only";
 
+import { cache } from "react";
 import { getCurrentOrg } from "@/global/data";
 import { scheduleForMonth, scheduleTotals, type ScheduledPayment } from "@/global/lib/billing";
-import { monthOf, monthParam, parseMonthParam, todayIso, type YearMonth } from "@/global/lib/dates";
+import { formatMonth, monthOf, monthParam, parseMonthParam, todayIso, type YearMonth } from "@/global/lib/dates";
 import { earlierOverdue } from "../../_lib/earlier-overdue";
 import { loadBusiness } from "../../_lib/load-business";
+import { collectedByMonth, monthsAtFloor } from "../_lib/revenue-history";
+
+// The month view and the 12-month history both need the same tables; one
+// load per request serves both sections.
+const loadMoney = cache(loadBusiness);
 
 /** Which month the page shows, and whether it's this one. */
 export type MoneyMonth = { month: YearMonth; isCurrent: boolean };
@@ -34,7 +40,7 @@ export async function getMoneyMonth(param: string | undefined): Promise<MoneyMon
 
 /** The month's schedule, its totals, the floor, and (for this month) older unpaid payments. */
 export async function getMoneyView({ month, isCurrent }: MoneyMonth): Promise<MoneyView> {
-  const data = await loadBusiness();
+  const data = await loadMoney();
   const scheduleInput = { today: data.today, clients: data.clients, services: data.services, payments: data.payments };
   const rows = scheduleForMonth({ ...scheduleInput, month });
 
@@ -43,5 +49,28 @@ export async function getMoneyView({ month, isCurrent }: MoneyMonth): Promise<Mo
     floorCents: data.floorCents,
     rows,
     earlier: isCurrent ? earlierOverdue(month, scheduleInput) : [],
+  };
+}
+
+/** The last 12 months of money actually received, against today's floor. */
+export type RevenueHistoryView = {
+  months: { label: string; shortLabel: string; cents: number }[];
+  floorCents: number;
+  /** Months that collected at least the floor. */
+  atFloor: number;
+};
+
+/** Collected per month for the year ending this month (not the month being viewed). */
+export async function getRevenueHistory(): Promise<RevenueHistoryView> {
+  const data = await loadMoney();
+  const months = collectedByMonth(data.payments, data.thisMonth);
+  return {
+    months: months.map((m) => ({
+      label: formatMonth(m.month),
+      shortLabel: formatMonth(m.month).slice(0, 3),
+      cents: m.cents,
+    })),
+    floorCents: data.floorCents,
+    atFloor: monthsAtFloor(months, data.floorCents),
   };
 }
