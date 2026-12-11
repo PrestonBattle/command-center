@@ -65,7 +65,7 @@ rows in that doc.
   On Leads: win rate (won ÷ closed) and average days from created to won,
   over the last 90 days. Story l10.
 
-- [ ] **G9 · Change password and email while signed in** · `ready` (Preston OK'd Dec 11; he reviews)
+- [x] **G9 · Change password and email while signed in** · `ready` (Preston OK'd Dec 11; he reviews)
   Settings → Account: change password (current + new), change email
   (Supabase sends a confirmation to the new address). Stories a3, a4.
 
