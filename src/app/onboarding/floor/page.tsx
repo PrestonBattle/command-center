@@ -17,9 +17,10 @@ export default async function FloorStepPage() {
       header={
         <PageHeader
           title="What does a month cost you?"
-          description="Rough numbers are fine. Leave anything blank that doesn't apply."
+          description="Rough numbers are fine. You can break them down now, or later on the Life vest page."
         />
       }
+      quick
       initialValues={toFloorFormValues(expenses, org)}
       action={saveFloor}
       submitLabel="Continue to clients"

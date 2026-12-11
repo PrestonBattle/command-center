@@ -117,7 +117,9 @@ time, extract it instead. Known building blocks:
 - `global/lib/timezones.ts` — `timezoneOptions()` (every zone, grouped by
   region, with its GMT offset; build it on the server) and `utcOffsetLabel`.
 - `global/components/floor/` — `FloorForm` (expenses + live floor summary),
-  used by onboarding and Life vest.
+  used by onboarding and Life vest. `quick` (onboarding) asks one rough
+  total per section with "Break it down"; `global/lib/quick-floor.ts` says
+  where that total is stored.
 - `global/lib/save-floor.ts`, `create-clients.ts` — server-only writes
   shared by more than one action.
 - `global/lib/parse-csv.ts` — CSV file → headers + rows.

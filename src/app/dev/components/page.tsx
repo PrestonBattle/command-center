@@ -25,6 +25,13 @@ const SAMPLE_FLOOR: FloorFormValues = {
   estimated_revenue: "",
 };
 
+/** The quick floor starts empty, as a new person would see it. */
+const BLANK_FLOOR: FloorFormValues = {
+  ...SAMPLE_FLOOR,
+  expenses: Object.fromEntries(Object.keys(SAMPLE_FLOOR.expenses).map((k) => [k, ""])) as FloorFormValues["expenses"],
+  tax_rate: 25,
+};
+
 /** Stands in for a server action so the form can be tried without a database. */
 async function fakeSave(): Promise<ActionResult> {
   await new Promise((r) => setTimeout(r, 600));
@@ -92,6 +99,14 @@ export default function ComponentsShowcase() {
         initialValues={SAMPLE_FLOOR}
         action={fakeSave}
         submitLabel="Save (does nothing here)"
+      />
+
+      <FloorForm
+        header={<h2 className="font-display text-2xl font-bold">FloorForm quick (onboarding step 2)</h2>}
+        initialValues={BLANK_FLOOR}
+        action={fakeSave}
+        submitLabel="Save (does nothing here)"
+        quick
       />
     </div>
   );
