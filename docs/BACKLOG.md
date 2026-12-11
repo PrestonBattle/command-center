@@ -51,7 +51,7 @@ rows in that doc.
   data layer exist); tag chips on client cards; filter Clients by tag in
   the URL (`?tag=`). Story c10.
 
-- [ ] **G6 · Client timeline** · `ready`
+- [x] **G6 · Client timeline** · `ready`
   A timeline on the client page from the `activity` table, newest first:
   payments, status changes, services added or ended, notes. Write
   activity rows from the existing actions where they're missing. Story c11.

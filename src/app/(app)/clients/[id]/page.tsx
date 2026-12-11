@@ -10,8 +10,9 @@ import { ClientActions } from "./_components/client-actions";
 import { ContactsSection } from "./_components/contacts-section";
 import { ReceivedSection } from "./_components/received-section";
 import { ServicesSection } from "./_components/services-section";
+import { TimelineSection } from "./_components/timeline-section";
 import { WonFromLead } from "./_components/won-from-lead";
-import { getClient, getClientDetails, getWonFromLeadOn } from "./_server/queries";
+import { getClient, getClientActivities, getClientDetails, getWonFromLeadOn } from "./_server/queries";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -25,6 +26,8 @@ export default async function ClientPage({ params }: Props) {
   // sections still see the rejection.
   detailsPromise.catch(() => {});
   const wonOnPromise = getWonFromLeadOn(id).catch(() => null);
+  const activitiesPromise = getClientActivities(id);
+  activitiesPromise.catch(() => {});
   // The one awaited load: the name is the title, and a missing client is a
   // 404 (see getClient).
   const client = await getClient(id);
@@ -56,6 +59,9 @@ export default async function ClientPage({ params }: Props) {
         </SectionBoundary>
         <SectionBoundary skeleton={<SkeletonPanel title="Payments received" label="payments" />} errorMessage="Couldn't load their payments.">
           <ReceivedSection detailsPromise={detailsPromise} />
+        </SectionBoundary>
+        <SectionBoundary skeleton={<SkeletonPanel title="Timeline" label="timeline" lines={5} />} errorMessage="Couldn't load the timeline.">
+          <TimelineSection clientId={client.id} signedOn={client.signed_on} detailsPromise={detailsPromise} activitiesPromise={activitiesPromise} />
         </SectionBoundary>
       </div>
     </>

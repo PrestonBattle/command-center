@@ -59,3 +59,10 @@ export const clientDetailsSchema = z.object({
   notes: optionalText(2000),
 });
 export type ClientDetailsFormValues = { clientId: string; name: string; website: string; signed_on: string; notes: string };
+
+/** A note on a client's timeline. */
+export const noteSchema = z.object({
+  clientId: clientIdSchema,
+  body: requiredText(1000),
+});
+export type NoteFormValues = { clientId: string; body: string };
