@@ -5,6 +5,7 @@ import { APPCONFIG } from "@/global/config/config";
 import { useIsActive } from "@/global/hooks/use-is-active";
 import Glass from "../glass/glass";
 import { NavbarLink } from "./link";
+import { HelpLink } from "./help-link";
 import { SignOutButton } from "./sign-out-button";
 
 /** Desktop sidebar. Hidden below `sm`, where MobileNav takes over. */
@@ -30,6 +31,7 @@ export function Navbar() {
         ))}
 
         <div className="mt-auto border-t border-[var(--divider)] pt-2">
+          <HelpLink />
           <SignOutButton />
         </div>
       </nav>
