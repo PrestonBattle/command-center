@@ -1,0 +1,70 @@
+/*
+ * Printing (and "Save as PDF"): the page becomes a plain document whatever
+ * the theme. Built for reports, but harmless anywhere: the app chrome goes,
+ * cards become white paper, text goes black.
+ *
+ * The variable block matches the themes' selector weight and comes after
+ * them (imported last), so it wins in every theme.
+ */
+@media print {
+  /* Same weight as the theme blocks, including Harbor deep's dark cards
+     (html[data-theme="harbor-deep"] .glass), and later, so print wins. */
+  html[data-theme]:root[data-mantine-color-scheme],
+  html[data-theme] .glass {
+    --text: #000000;
+    --text-muted: #333333;
+    --text-faint: #444444;
+    --divider: #cccccc;
+    --accent: #000000;
+    --ok: #1f5f3a;
+    --warn: #6b4a00;
+    --bad: #8f1d1d;
+    --surface-inset: #f4f4f5;
+    --glass-shadow: none;
+    --bg-base: #ffffff;
+  }
+
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000;
+  }
+
+  /* App chrome and screen-only controls. */
+  .app-nav,
+  .app-background,
+  .no-print,
+  nextjs-portal {
+    display: none !important;
+  }
+
+  /* The main column loses the sidebar's gutter and the phone tab bar's padding. */
+  main {
+    padding: 0 !important;
+  }
+
+  /* Cards become paper: no glass layers, no shadow, no rounded edge. */
+  .glass {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+  .glass__background,
+  .glass__foreground {
+    display: none !important;
+  }
+
+  /* Keep things whole across pages. */
+  .report-section,
+  tr {
+    break-inside: avoid;
+  }
+  h1,
+  h2 {
+    break-after: avoid;
+  }
+}

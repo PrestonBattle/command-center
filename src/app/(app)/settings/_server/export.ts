@@ -3,7 +3,7 @@ import "server-only";
 import { getCurrentOrg, getDataLayer } from "@/global/data";
 import { todayIso } from "@/global/lib/dates";
 import { exportTable, type ExportKey } from "../_lib/export-tables";
-import { toCsv } from "../_lib/to-csv";
+import { toCsv } from "@/global/lib/to-csv";
 
 /** One export file, ready to send: its name and its CSV text. */
 export type ExportFile = { filename: string; csv: string };

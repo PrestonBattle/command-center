@@ -13,6 +13,7 @@ import { Stepper } from "@/global/components/stepper/stepper";
 import type { ActionResult } from "@/global/lib/action-result";
 import type { FloorFormValues } from "@/global/lib/schemas/floor";
 import { LoadingShowcase } from "./_components/loading-showcase";
+import { ReportShowcase } from "./_components/report-showcase";
 
 /* Sample data only: /dev never touches the database. */
 const SAMPLE_FLOOR: FloorFormValues = {
@@ -95,6 +96,8 @@ export default function ComponentsShowcase() {
       </div>
 
       <LoadingShowcase />
+
+      <ReportShowcase />
 
       <FloorForm
         header={<h2 className="font-display text-2xl font-bold">FloorForm (onboarding and Life vest)</h2>}

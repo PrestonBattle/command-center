@@ -3,7 +3,7 @@ import { intervalLabel } from "@/global/lib/intervals";
 import { LEAD_STAGES } from "@/global/lib/lead-stages";
 import { centsToDollars } from "@/global/lib/money";
 import type { ClientRow, ClientServiceRow, ContactRow, LeadRow, PaymentRow } from "@/global/types/supabase/types";
-import type { CsvCell } from "./to-csv";
+import type { CsvCell } from "@/global/lib/to-csv";
 
 /*
  * What "Export my data" writes, one table per file. Amounts are dollars

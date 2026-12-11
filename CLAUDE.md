@@ -159,6 +159,17 @@ time, extract it instead. Known building blocks:
   contrast in each theme (on the glass, for the Harbor ones). Studio styles
   the sidebar and tab bar through their `app-nav` class and hides all
   but one background blob through `app-background`.
+- `global/components/report/` — `ReportLayout` (title, businessName,
+  period, generatedOn, csvHref?, controls?: the toolbar never prints),
+  `ReportSection` (title, description?), `ReportTable` (caption, columns
+  `{label, align?}`, rows, totals?, emptyText?) and `PrintButton` ("Download
+  PDF" = the print window's Save as PDF; no PDF library). Every report lives
+  under `app/(app)/reports/<name>/` and is listed in
+  `reports/_lib/report-list.ts`. `global/styles/print.css` makes any page
+  plain paper in print, in every theme (`.no-print` hides an element).
+- `global/lib/to-csv.ts` (`toCsv`) and `global/lib/csv-response.ts`
+  (`csvResponse(filename, csv)`) — every CSV download (Settings export,
+  report CSVs, each a read-only GET route handler).
 - `global/lib/client-status.ts` — client status labels and badge tones.
 - `app/(app)/_lib/load-business.ts` — loads org, clients, services,
   payments, expenses, floor and revenue for the money views.

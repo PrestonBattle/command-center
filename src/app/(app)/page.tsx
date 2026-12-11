@@ -1,3 +1,4 @@
+import { ButtonLink } from "@/global/components/button-link";
 import { PageHeader } from "@/global/components/layout";
 import { SectionBoundary } from "@/global/components/section-boundary";
 import { AttentionSection } from "./_components/attention-section";
@@ -21,7 +22,12 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageHeader title={title} description="Here's where things stand this month." />
+      <PageHeader
+        title={title}
+        description="Here's where things stand this month."
+        // Reports isn't in the nav (the phone tab bar is full), so it's linked here and in Settings.
+        actions={<ButtonLink href="/reports" variant="light" color="ink">Reports</ButtonLink>}
+      />
       <SectionBoundary skeleton={<StatsSkeleton />} errorMessage="Couldn't load this month's numbers.">
         <DashboardStats businessPromise={businessPromise} pipelinePromise={pipelinePromise} />
       </SectionBoundary>

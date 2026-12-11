@@ -1,0 +1,11 @@
+/** One entry on the Reports page. G19–G21 add theirs here. */
+export type ReportEntry = { href: string; title: string; description: string };
+
+/** Every report, in the order the Reports page lists them. */
+export const REPORTS: ReportEntry[] = [
+  {
+    href: "/reports/monthly",
+    title: "Monthly summary",
+    description: "What came in, what was expected, who still owes, and how the month compares to your floor.",
+  },
+];
