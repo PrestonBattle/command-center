@@ -9,6 +9,8 @@ export const EMPTY_LEAD: LeadFormValues = {
   email: "",
   phone: "",
   estimated_monthly: "",
+  source_id: "",
+  new_source: "",
 };
 
 /**
@@ -23,5 +25,7 @@ export function toLeadFormValues(lead: LeadRow): LeadFormValues {
     email: lead.email ?? "",
     phone: lead.phone ?? "",
     estimated_monthly: lead.estimated_monthly_cents == null ? "" : centsToDollars(lead.estimated_monthly_cents),
+    source_id: lead.source_id ?? "",
+    new_source: "",
   };
 }

@@ -25,6 +25,20 @@ export type ServiceFormValues = {
   started_on: string;
 };
 
+/** "Edit service": a new price and/or interval for one service. */
+export const serviceChangeSchema = z.object({
+  clientId: clientIdSchema,
+  serviceId: z.uuid("Unknown service"),
+  amount: positiveMoney,
+  interval_months: intervalMonths,
+});
+export type ServiceChangeFormValues = {
+  clientId: string;
+  serviceId: string;
+  amount: number | string;
+  interval_months: string;
+};
+
 /** A person at a client. */
 export const contactSchema = z.object({
   clientId: clientIdSchema,
@@ -66,3 +80,14 @@ export const noteSchema = z.object({
   body: requiredText(1000),
 });
 export type NoteFormValues = { clientId: string; body: string };
+/** Adding a tag by name: an existing tag is reused, a new name creates one. */
+export const addTagSchema = z.object({
+  clientId: clientIdSchema,
+  name: requiredText(40),
+});
+
+/** Removing one tag from one client. */
+export const removeTagSchema = z.object({
+  clientId: clientIdSchema,
+  tagId: z.uuid("Unknown tag"),
+});
