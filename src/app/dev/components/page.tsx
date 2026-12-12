@@ -12,6 +12,8 @@ import { Callout, EmptyState, FieldGrid, FormSection, PageHeader, Stat, StatusBa
 import { Pager } from "@/global/components/pager";
 import { PageTabs } from "@/global/components/page-tabs";
 import { Stepper } from "@/global/components/stepper/stepper";
+import { TourButton } from "@/global/components/tour/tour-button";
+import { TourProvider } from "@/global/components/tour/tour-provider";
 import type { ActionResult } from "@/global/lib/action-result";
 import type { FloorFormValues } from "@/global/lib/schemas/floor";
 import { LoadingShowcase } from "./_components/loading-showcase";
@@ -99,6 +101,10 @@ export default function ComponentsShowcase() {
             current="two"
             hrefFor={() => "/dev/components"}
           />
+          {/* The tour opens from this button (in the app it also opens by itself on a first visit). */}
+          <TourProvider autoOpen={false} onSeen={async () => ({ ok: true })}>
+            <div className="w-56"><TourButton /></div>
+          </TourProvider>
           <Pager page={2} pageCount={9} summary="51–100 of 403 clients" prevHref="/dev/components" nextHref="/dev/components" />
         </GlassPanel>
       </div>

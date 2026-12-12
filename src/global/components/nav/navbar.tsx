@@ -5,6 +5,7 @@ import { APPCONFIG } from "@/global/config/config";
 import { useIsActive } from "@/global/hooks/use-is-active";
 import Glass from "../glass/glass";
 import { NavbarLink } from "./link";
+import { TourButton } from "@/global/components/tour/tour-button";
 import { HelpLink } from "./help-link";
 import { SignOutButton } from "./sign-out-button";
 
@@ -47,6 +48,7 @@ export function Navbar() {
           ))}
 
           <div className="mt-auto border-t border-[var(--divider)] pt-2">
+            <TourButton />
             <HelpLink />
             <SignOutButton />
           </div>
