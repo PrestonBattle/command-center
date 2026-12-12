@@ -17,7 +17,7 @@ type PageTabsProps<T extends string> = {
  */
 export function PageTabs<T extends string>({ label, tabs, current, hrefFor }: PageTabsProps<T>) {
   return (
-    <nav aria-label={label} className="max-w-full overflow-x-auto self-start">
+    <nav aria-label={label} data-tour="page-tabs" className="max-w-full overflow-x-auto self-start">
       <ul className="inline-flex gap-0.5 rounded-full sm:gap-1 bg-[var(--surface-inset)] p-1">
         {tabs.map((t) => {
           const active = t.id === current;

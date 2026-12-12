@@ -31,7 +31,7 @@ export default async function DashboardPage() {
         description="Here's where things stand this month."
         // Reports isn't in the nav (the phone tab bar is full), so it's linked here and in Settings.
         actions={(
-          <ButtonLink href="/reports" leftSection={<IconFileText size={16} aria-hidden />}>
+          <ButtonLink href="/reports" data-tour="reports" leftSection={<IconFileText size={16} aria-hidden />}>
             Reports
           </ButtonLink>
         )}

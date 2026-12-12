@@ -17,7 +17,7 @@ type PageHeaderProps = {
  */
 export function PageHeader({ title, description, icon, actions }: PageHeaderProps) {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-[var(--divider)] pb-5">
+    <header data-tour="page-header" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-[var(--divider)] pb-5">
       <div className="flex min-w-0 items-center gap-3.5">
         {icon && (
           <span

@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import type { ActionResult } from "@/global/lib/action-result";
 import { safeAction } from "@/global/lib/safe-action";
-import { TourDialog } from "./tour-dialog";
+import { TourOverlay } from "./tour-overlay";
 
 const TourContext = createContext<{ open: () => void } | null>(null);
 
@@ -27,7 +27,7 @@ export function TourProvider({ autoOpen, onSeen, children }: { autoOpen: boolean
   return (
     <TourContext.Provider value={value}>
       {children}
-      <TourDialog opened={opened} onClose={close} />
+      {opened && <TourOverlay onClose={close} />}
     </TourContext.Provider>
   );
 }

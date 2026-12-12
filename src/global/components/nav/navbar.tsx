@@ -24,7 +24,7 @@ export function Navbar() {
   return (
     <div className="hidden w-56 shrink-0 sm:block">
       <Glass className="app-nav fixed left-[max(1rem,calc((100%-1500px)/2+1rem))] top-4 h-[calc(100dvh-2rem)] w-56 rounded-3xl">
-        <nav aria-label="Main" className="flex h-full flex-col gap-1 px-3 py-4">
+        <nav aria-label="Main" data-tour="nav" className="flex h-full flex-col gap-1 px-3 py-4">
           <div className="mb-4 flex items-center gap-2.5 px-3">
             <IconBrain
               size={22}

@@ -16,6 +16,6 @@ describe("moveStep", () => {
 describe("TOUR_STEPS", () => {
   it("has unique ids and no empty text", () => {
     expect(new Set(TOUR_STEPS.map((s) => s.id)).size).toBe(TOUR_STEPS.length);
-    for (const s of TOUR_STEPS) expect(s.title && s.body).toBeTruthy();
+    for (const s of TOUR_STEPS) expect(s.title && s.body && s.href.startsWith("/")).toBeTruthy();
   });
 });
