@@ -41,6 +41,8 @@ export function dueDateInMonth(service: ClientServiceRow, month: YearMonth): str
 
   const day = Math.min(service.billing_day ?? start.day, daysInMonth(month));
   const due = isoDate(month.year, month.month, day);
+  // Billing on the 5th a service that started on the 12th: the 5th came before it started, so nothing is due that month.
+  if (due < service.started_on) return null;
   if (service.ended_on && due > service.ended_on) return null;
   return due;
 }

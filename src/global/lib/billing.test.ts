@@ -32,6 +32,13 @@ describe("dueDateInMonth", () => {
     expect(dueDateInMonth(service({ ended_on: "2026-03-10" }), { year: 2026, month: 3 })).toBeNull();
   });
 
+  it("is not due on a billing day that falls before the service started", () => {
+    const s = service({ started_on: "2026-12-12", billing_day: 5 });
+    expect(dueDateInMonth(s, { year: 2026, month: 12 })).toBeNull();
+    expect(dueDateInMonth(s, { year: 2027, month: 1 })).toBe("2027-01-05");
+    expect(dueDateInMonth(service({ started_on: "2026-12-12", billing_day: 20 }), { year: 2026, month: 12 })).toBe("2026-12-20");
+  });
+
   it("moves a billing day past month end to the last day", () => {
     expect(dueDateInMonth(service({ billing_day: 31 }), { year: 2026, month: 2 })).toBe("2026-02-28");
   });

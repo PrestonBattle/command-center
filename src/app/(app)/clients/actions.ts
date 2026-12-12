@@ -11,7 +11,7 @@ import { createClientsWithServices } from "@/global/lib/create-clients";
 import { todayIso } from "@/global/lib/dates";
 import { saveOneOffPayment } from "@/global/lib/record-payment";
 import { recordPaymentSchema } from "@/global/lib/schemas/payment";
-import { clientRowSchema } from "@/global/lib/schemas/client";
+import { newClientSchema } from "./_lib/new-client-schema";
 import { clientDetailsSchema, clientIdSchema, contactSchema, noteSchema, serviceChangeSchema, serviceSchema, statusSchema } from "./_lib/schemas";
 import { planServiceChange } from "./_lib/service-change";
 
@@ -21,15 +21,16 @@ function refresh(clientId?: string) {
   if (clientId) revalidatePath(`/clients/${clientId}`);
 }
 
-/** Adds a client with one recurring service, then opens their page. */
+/** Adds a client (with a retainer service if they have one), then opens their page. */
 export async function createClient(input: unknown): Promise<ActionResult> {
-  const parsed = clientRowSchema.safeParse(input);
+  const parsed = newClientSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
 
   let id = "";
   const failed = await attempt("clients:create", async () => {
     const [dl, org] = await Promise.all([getDataLayer(), getCurrentOrg()]);
-    [id] = await createClientsWithServices(dl, [parsed.data], todayIso(org.timezone));
+    const { retainer, amount, ...rest } = parsed.data;
+    [id] = await createClientsWithServices(dl, [{ ...rest, amount: retainer ? amount : undefined }], todayIso(org.timezone));
   });
   if (failed) return failed;
   refresh();

@@ -123,7 +123,7 @@ time, extract it instead. Known building blocks:
 - `global/hooks/use-action-button.ts` — `useActionButton` for one-click
   actions (Skip, Finish, Mark paid, Delete).
 - `global/lib/schemas/fields.ts` — shared zod fields (`money`,
-  `positiveMoney`, `requiredText`, `optionalEmail`, `intervalMonths`, …).
+  `positiveMoney`, `requiredText`, `optionalEmail`, `intervalMonths`, `billingDay`, …).
 - `global/lib/schemas/floor.ts`, `schemas/client.ts`, `schemas/business.ts`
   (`businessFields`, `timezoneField`) — schemas used by more than one feature.
   `fields.ts` also has `optionalPhone` (stored as digits, signup's rule).
