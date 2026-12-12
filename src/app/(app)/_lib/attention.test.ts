@@ -3,7 +3,7 @@ import type { ScheduledPayment } from "@/global/lib/billing";
 import { attentionItems } from "./attention";
 
 function owed(clientId: string, clientName: string, dueOn: string, amountCents: number): ScheduledPayment {
-  return { key: `${clientId}:${dueOn}`, clientId, clientName, serviceId: `${clientId}-s`, serviceName: "Retainer", amountCents, dueOn, status: "overdue", paymentId: null, paidOn: null };
+  return { key: `${clientId}:${dueOn}`, clientId, clientName, serviceId: `${clientId}-s`, serviceName: "Retainer", amountCents, dueOn, status: "overdue", paymentId: null, paidOn: null, assumed: false };
 }
 
 const FINE = { overdue: [], staleLeads: [], floorCents: 100, clientCount: 2 };

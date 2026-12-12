@@ -34,7 +34,7 @@ type Input = {
 };
 
 // Worst first: a client with anything overdue shows "Overdue".
-const STATUS_ORDER: PaymentStatus[] = ["overdue", "due", "upcoming", "paid"];
+const STATUS_ORDER: PaymentStatus[] = ["overdue", "upcoming", "paid"];
 
 const inMonth = (date: string | null, prefix: string) => !!date && date.startsWith(prefix);
 

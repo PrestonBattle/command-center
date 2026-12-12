@@ -49,9 +49,14 @@ describe("buildStatement", () => {
     expect(s.paidCents).toBe(115000);
   });
 
-  it("lists unpaid expected payments due in range up to today, not the future", () => {
-    const s = buildStatement({ client, range, today: "2026-03-15", services: [service()], payments: [payment()] });
-    // January is paid; Feb 5 and Mar 5 are owed; nothing after today.
+  it("lists payments marked as not arrived, in range up to today", () => {
+    // Payments are assumed paid; only the ones marked "didn't arrive" are owed.
+    const missed = [
+      payment({ id: "m1", due_on: "2026-02-05", paid_on: null }),
+      payment({ id: "m2", due_on: "2026-03-05", paid_on: null }),
+    ];
+    const s = buildStatement({ client, range, today: "2026-03-15", services: [service()], payments: [payment(), ...missed] });
+    // January is paid; Feb 5 and Mar 5 didn't arrive; nothing after today.
     expect(s.outstanding.map((o) => o.dueOn)).toEqual(["2026-02-05", "2026-03-05"]);
     expect(s.outstandingCents).toBe(200000);
   });
