@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { GlassPanel } from "@/global/components/glass/glass-panel";
 import { PageHeader } from "@/global/components/layout";
+import { navIconFor } from "@/global/config/config";
 import { HelpLink } from "@/global/components/nav/help-link";
 import { SignOutButton } from "@/global/components/nav/sign-out-button";
 import { SectionBoundary } from "@/global/components/section-boundary";
@@ -25,7 +26,7 @@ export default async function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="Settings" description="Your business, your profile, your data, and how Command Center looks." />
+      <PageHeader title="Settings" icon={navIconFor("/settings")} description="Your business, your profile, your data, and how Command Center looks." />
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <SectionBoundary skeleton={<SettingsFormSkeleton title="Business" label="your business" fields={3} />} errorMessage="Couldn't load your business details.">
           <BusinessSettingsSection viewPromise={viewPromise} />

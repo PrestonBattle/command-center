@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/global/components/button-link";
 import { GlassPanel } from "@/global/components/glass/glass-panel";
+import { IconFileText } from "@tabler/icons-react";
 import { PageHeader } from "@/global/components/layout";
 import { REPORTS } from "./_lib/report-list";
 
@@ -7,7 +8,7 @@ import { REPORTS } from "./_lib/report-list";
 export default function ReportsPage() {
   return (
     <>
-      <PageHeader title="Reports" description="Printable summaries to keep, share with your accountant, or save as a PDF." />
+      <PageHeader title="Reports" icon={<IconFileText size={20} stroke={1.6} />} description="Printable summaries to keep, share with your accountant, or save as a PDF." />
       <ul className="grid gap-4 md:grid-cols-2">
         {REPORTS.map((r) => (
           <li key={r.href}>
