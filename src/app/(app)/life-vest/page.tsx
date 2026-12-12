@@ -1,11 +1,11 @@
 import { IconFileText } from "@tabler/icons-react";
 import { ButtonLink } from "@/global/components/button-link";
 import { PageHeader } from "@/global/components/layout";
+import { PageTabs } from "@/global/components/page-tabs";
 import { navIconFor } from "@/global/config/config";
 import { CostsTab } from "./_components/costs-tab";
 import { DashboardTab } from "./_components/dashboard-tab";
-import { LifeVestTabs } from "./_components/life-vest-tabs";
-import { toLifeVestTab } from "./_lib/tabs";
+import { LIFE_VEST_TABS, lifeVestTabHref, toLifeVestTab } from "./_lib/tabs";
 import { getLifeVestView } from "./_server/queries";
 
 type Props = { searchParams: Promise<{ tab?: string }> };
@@ -27,7 +27,7 @@ export default async function LifeVestPage({ searchParams }: Props) {
           </ButtonLink>
         }
       />
-      <LifeVestTabs current={tab} />
+      <PageTabs label="Life vest sections" tabs={LIFE_VEST_TABS} current={tab} hrefFor={lifeVestTabHref} />
       {tab === "costs" ? <CostsTab viewPromise={viewPromise} /> : <DashboardTab viewPromise={viewPromise} />}
     </>
   );
