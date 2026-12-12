@@ -52,7 +52,7 @@ export function PaymentsTable({ title, rows, emptyText, limit, showAllHref, toda
               {shown.map((r) => {
                 const status = PAYMENT_STATUS[r.status];
                 const badge = (
-                  <StatusBadge tone={status.tone}>{r.paidOn ? `Paid ${formatShortDate(r.paidOn)}` : status.label}</StatusBadge>
+                  <StatusBadge tone={status.tone}>{r.assumed ? "Paid (auto)" : r.paidOn ? `Paid ${formatShortDate(r.paidOn)}` : status.label}</StatusBadge>
                 );
                 return (
                   <tr key={r.key} className="border-t border-[var(--divider)]">
