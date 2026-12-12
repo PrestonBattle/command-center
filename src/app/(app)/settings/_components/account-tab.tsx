@@ -1,5 +1,6 @@
 import { GlassPanel } from "@/global/components/glass/glass-panel";
 import { HelpLink } from "@/global/components/nav/help-link";
+import { TourButton } from "@/global/components/tour/tour-button";
 import { SignOutButton } from "@/global/components/nav/sign-out-button";
 import { SectionBoundary } from "@/global/components/section-boundary";
 import type { SettingsView } from "../_server/queries";
@@ -8,7 +9,7 @@ import { SettingsFormSkeleton } from "./settings-form-skeleton";
 import { SignInSection } from "./sign-in-section";
 
 /**
- * The Account tab: who you are, how you sign in, and (on phones only) Help
+ * The Account tab: who you are, how you sign in, and (on phones only) the tour, Help
  * and Sign out. The desktop sidebar already has those two; phones have no
  * room for them in the bottom tab bar, so they live here.
  */
@@ -24,6 +25,7 @@ export function AccountTab({ viewPromise }: { viewPromise: Promise<SettingsView>
         </SectionBoundary>
       </div>
       <GlassPanel title="Help and sign out" className="sm:hidden">
+        <TourButton />
         <HelpLink />
         <SignOutButton />
       </GlassPanel>
