@@ -5,7 +5,10 @@ import { APPCONFIG } from "@/global/config/config";
 import { useIsActive } from "@/global/hooks/use-is-active";
 import Glass from "../glass/glass";
 import { NavbarLink } from "./link";
+import { FeedbackButton } from "@/global/components/feedback/feedback-button";
 import { TourButton } from "@/global/components/tour/tour-button";
+import type { ActionResult } from "@/global/lib/action-result";
+import type { FeedbackFormValues } from "@/global/lib/schemas/feedback";
 import { HelpLink } from "./help-link";
 import { SignOutButton } from "./sign-out-button";
 
@@ -18,7 +21,7 @@ import { SignOutButton } from "./sign-out-button";
  * Fixed can't be broken that way. The empty `w-56` wrapper holds the sidebar's
  * place in the flex row, and `left` mirrors the centred 1500px column.
  */
-export function Navbar() {
+export function Navbar({ sendFeedback }: { sendFeedback: (values: FeedbackFormValues) => Promise<ActionResult> }) {
   const isActive = useIsActive();
 
   return (
@@ -49,6 +52,7 @@ export function Navbar() {
 
           <div className="mt-auto border-t border-[var(--divider)] pt-2">
             <TourButton />
+            {APPCONFIG.supportEmail && <FeedbackButton action={sendFeedback} />}
             <HelpLink />
             <SignOutButton />
           </div>
