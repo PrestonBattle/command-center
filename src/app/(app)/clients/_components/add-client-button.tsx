@@ -14,7 +14,7 @@ export function AddClientButton() {
   const [opened, { open, close }] = useDisclosure(false);
   return (
     <>
-      <Button leftSection={<IconPlus size={18} aria-hidden />} onClick={open}>
+      <Button data-tour="add-client" leftSection={<IconPlus size={18} aria-hidden />} onClick={open}>
         Add client
       </Button>
       <Modal opened={opened} onClose={close} title="Add a client" centered size="lg">

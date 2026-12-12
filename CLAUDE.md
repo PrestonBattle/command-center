@@ -92,11 +92,18 @@ time, extract it instead. Known building blocks:
 - `global/components/page-tabs.tsx` — `PageTabs` (label, tabs, current, hrefFor): tabs as
   links, one URL each (`?tab=`), `aria-current`, scrolls sideways on phones.
   Life vest and Settings use it; each page has `_lib/tabs.ts` + `toXTab`.
-- `global/components/tour/` — the app tour: `TourProvider` (wrap the signed-in
-  app; `autoOpen` for a browser that hasn't seen it, `onSeen` = a server action
-  that sets the `cc-tour-seen` cookie), `TourButton` (sidebar and Settings)
-  and `useTour().open()`. Steps live in `global/lib/tour.ts` (`TOUR_STEPS`):
-  edit them when a feature changes. Seen-state is a cookie, not a column.
+- `global/components/tour/` — the guided app tour: `TourProvider` (wrap the
+  signed-in app; `autoOpen` for a browser that hasn't seen it, `onSeen` = a
+  server action that sets the `cc-tour-seen` cookie), `TourButton` (sidebar
+  and Settings) and `useTour().open()`. It dims the page, rings a target and
+  navigates between pages. Steps live in `global/lib/tour.ts` (`TOUR_STEPS`:
+  page `href`, `targets`, text): edit them when a feature changes. A step
+  points at an element with a `data-tour="name"` attribute (sidebar `nav`,
+  `mobile-nav`, every `PageHeader` as `page-header`, `PageTabs` as
+  `page-tabs`, `add-client`, `reports`, `tour-button`). Only target things
+  that exist for a brand-new account (headers, buttons, tabs), never data
+  rows. Card placement is `global/lib/tour-layout.ts`. Seen-state is a
+  cookie, not a column.
 - `global/hooks/use-is-active.ts` — which nav link is current.
 - `global/hooks/use-set-search-param.ts` — `setParam(key, value)` for
   filters that live in the URL. Changing a filter drops `?page=`.

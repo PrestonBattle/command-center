@@ -8,7 +8,7 @@ import { useTour } from "./tour-provider";
 export function TourButton() {
   const { open } = useTour();
   return (
-    <button type="button" onClick={open} className={`${NAV_ACTION_CLASS} hover:text-[var(--text)]`}>
+    <button type="button" data-tour="tour-button" onClick={open} className={`${NAV_ACTION_CLASS} hover:text-[var(--text)]`}>
       <IconCompass size={18} stroke={1.6} aria-hidden className="shrink-0" />
       App tour
     </button>
