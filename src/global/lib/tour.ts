@@ -24,8 +24,8 @@ export const TOUR_STEPS: TourStep[] = [
   {
     id: "clients",
     icon: "clients",
-    title: "Clients and what they pay",
-    body: "Add a client with what they pay and how often. Each client has services (a retainer, a project), and every expected payment comes from them.",
+    title: "Clients and retainers",
+    body: "Add a client from the Clients page. If they pay you regularly, switch on a retainer: what they pay, how often, and the day of the month. Leave the day blank if they've already paid today. Project clients can skip it, and you can add services any time.",
   },
   {
     id: "money",
