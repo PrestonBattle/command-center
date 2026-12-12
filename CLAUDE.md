@@ -89,6 +89,9 @@ time, extract it instead. Known building blocks:
   top-level pages pass `icon={navIconFor("/path")}` so it wears their nav icon),
   `FormSection`, `FieldGrid`,
   `Callout`, `FormActions`, `StatusBadge`, `Stat`, `EmptyState`.
+- `global/components/page-tabs.tsx` — `PageTabs` (label, tabs, current, hrefFor): tabs as
+  links, one URL each (`?tab=`), `aria-current`, scrolls sideways on phones.
+  Life vest and Settings use it; each page has `_lib/tabs.ts` + `toXTab`.
 - `global/hooks/use-is-active.ts` — which nav link is current.
 - `global/hooks/use-set-search-param.ts` — `setParam(key, value)` for
   filters that live in the URL. Changing a filter drops `?page=`.

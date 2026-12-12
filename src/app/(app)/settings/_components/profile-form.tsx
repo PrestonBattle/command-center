@@ -1,7 +1,6 @@
 "use client";
 
 import { TextInput } from "@mantine/core";
-import { IconLock } from "@tabler/icons-react";
 import { Callout, FieldGrid, FormActions } from "@/global/components/layout";
 import { useActionForm } from "@/global/hooks/use-action-form";
 import { saveProfile } from "../actions";
@@ -9,13 +8,11 @@ import { notifySaved } from "../_lib/notify-saved";
 import { profileSchema } from "../_lib/schemas";
 
 type Values = { first_name: string; last_name: string; phone: string };
-type Props = { initialValues: Values; email: string };
-
 /**
- * Your name and phone. The email is shown but locked: it's how you sign in,
- * so it changes in the Sign-in panel, through Supabase's confirmation email.
+ * Your name and phone. The email isn't here: it's how you sign in, so it
+ * lives in the Sign-in panel next to it, which shows the current address.
  */
-export function ProfileForm({ initialValues, email }: Props) {
+export function ProfileForm({ initialValues }: { initialValues: Values }) {
   const { form, onSubmit, pending, formError } = useActionForm<Values>({
     schema: profileSchema,
     action: saveProfile,
@@ -30,14 +27,6 @@ export function ProfileForm({ initialValues, email }: Props) {
         <TextInput label="Last name" autoComplete="family-name" withAsterisk key={form.key("last_name")} {...form.getInputProps("last_name")} />
       </FieldGrid>
       <TextInput label="Phone" type="tel" autoComplete="tel" key={form.key("phone")} {...form.getInputProps("phone")} />
-      <TextInput
-        label="Email"
-        description="This is how you sign in. Change it under Sign-in below."
-        value={email}
-        readOnly
-        rightSection={<IconLock size={16} aria-hidden />}
-        classNames={{ input: "cursor-default text-[var(--text-muted)]" }}
-      />
       {formError && <Callout tone="bad" role="alert" title={formError} />}
       <FormActions submitLabel="Save profile" pending={pending} />
     </form>

@@ -10,6 +10,7 @@ import { InfoTip } from "@/global/components/info-tip";
 import { IntervalSelect, MoneyInput, PercentInput, SearchInput } from "@/global/components/inputs";
 import { Callout, EmptyState, FieldGrid, FormSection, PageHeader, Stat, StatusBadge } from "@/global/components/layout";
 import { Pager } from "@/global/components/pager";
+import { PageTabs } from "@/global/components/page-tabs";
 import { Stepper } from "@/global/components/stepper/stepper";
 import type { ActionResult } from "@/global/lib/action-result";
 import type { FloorFormValues } from "@/global/lib/schemas/floor";
@@ -92,6 +93,12 @@ export default function ComponentsShowcase() {
             <p className="text-sm text-[var(--text-muted)]">Sections group fields and can show a running total.</p>
           </FormSection>
           <EmptyState title="No clients yet" description="Add the people who pay you, and what they pay." action={<Button>Add client</Button>} />
+          <PageTabs
+            label="Example sections"
+            tabs={[{ id: "one", label: "Business" }, { id: "two", label: "Account" }, { id: "three", label: "Appearance" }, { id: "four", label: "Data" }]}
+            current="two"
+            hrefFor={() => "/dev/components"}
+          />
           <Pager page={2} pageCount={9} summary="51–100 of 403 clients" prevHref="/dev/components" nextHref="/dev/components" />
         </GlassPanel>
       </div>
