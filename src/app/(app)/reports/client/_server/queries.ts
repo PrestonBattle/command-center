@@ -20,5 +20,5 @@ export async function getClientStatement(clientId: string, range: StatementRange
   const data = await loadBusiness();
   const client = data.clients.find((c) => c.id === clientId);
   if (!client) return { services: [], payments: [], paidCents: 0, outstanding: [], outstandingCents: 0 };
-  return buildStatement({ client, services: data.services, payments: data.payments, range, today: data.today });
+  return buildStatement({ client, services: data.services, payments: data.received, range, today: data.today });
 }

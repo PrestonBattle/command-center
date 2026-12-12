@@ -2,6 +2,7 @@ import "server-only";
 
 import { getCurrentOrg, getDataLayer } from "@/global/data";
 import { monthlyRevenueCents } from "@/global/lib/billing";
+import { effectivePayments } from "@/global/lib/effective-payments";
 import { monthOf, todayIso } from "@/global/lib/dates";
 import { floorFromSaved } from "@/global/lib/floor-form";
 
@@ -34,6 +35,8 @@ export async function loadBusiness() {
     clients,
     services,
     payments,
+    /** Raw rows plus assumed-paid stand-ins: use this to add up money in. */
+    received: effectivePayments({ today, clients, services, payments }),
     expenses,
     today,
     thisMonth: monthOf(today),

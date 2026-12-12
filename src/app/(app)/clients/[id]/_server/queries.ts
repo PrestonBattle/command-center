@@ -3,6 +3,7 @@ import "server-only";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { getCurrentOrg, getDataLayer } from "@/global/data";
+import { effectivePayments } from "@/global/lib/effective-payments";
 import { todayIso } from "@/global/lib/dates";
 import type { ActivityRow, ClientRow, ClientServiceRow, ContactRow, PaymentRow } from "@/global/types/supabase/types";
 import { tagsByClient, type TagChip } from "../../_lib/client-tags";
@@ -33,12 +34,17 @@ export const getClient = cache(async (id: string): Promise<ClientRow> => {
 /** The client's services, contacts and payments, shared by the three panels. */
 export async function getClientDetails(id: string): Promise<ClientDetails> {
   const [org, dl] = await Promise.all([getCurrentOrg(), getDataLayer()]);
-  const [contacts, services, payments] = await Promise.all([dl.contacts.list(), dl.clientServices.list(), dl.payments.list()]);
+  const [contacts, services, payments, clients] = await Promise.all([
+    dl.contacts.list(), dl.clientServices.list(), dl.payments.list(), dl.clients.list(),
+  ]);
+  const today = todayIso(org.timezone);
+  // Assumed-paid payments count as received here too (see effectivePayments).
+  const received = effectivePayments({ today, clients, services, payments });
   return {
     services: services.filter((s) => s.client_id === id),
     contacts: contacts.filter((c) => c.client_id === id),
-    payments: payments.filter((p) => p.client_id === id && p.paid_on),
-    today: todayIso(org.timezone),
+    payments: received.filter((p) => p.client_id === id && p.paid_on),
+    today,
   };
 }
 

@@ -17,6 +17,11 @@ export async function MonthlyReportSections({ viewPromise }: { viewPromise: Prom
     <>
       <ReportSection title="Summary" description="Received is money actually paid this month, at the amount paid, one-off payments included.">
         <SummaryFigures report={report} />
+        {report.assumedCount > 0 && (
+          <p className="mt-3 text-sm text-[var(--text-muted)]">
+            {report.assumedCount} {report.assumedCount === 1 ? "payment is" : "payments are"} counted as received because the due date passed and no one marked {report.assumedCount === 1 ? "it" : "them"} as missed.
+          </p>
+        )}
       </ReportSection>
 
       <ReportSection title="Payments by client">
