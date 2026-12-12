@@ -76,7 +76,7 @@ function outstandingIn(
   for (let back = months; back >= 0; back--) {
     const month = addMonths(last, -back);
     for (const r of scheduleForMonth({ month, today, clients: [client], services, payments })) {
-      if (r.paidOn || r.dueOn < range.from || r.dueOn > until) continue;
+      if (r.status !== "overdue" || r.dueOn < range.from || r.dueOn > until) continue;
       rows.push({ dueOn: r.dueOn, description: r.serviceName, amountCents: r.amountCents });
     }
   }

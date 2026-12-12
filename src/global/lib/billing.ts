@@ -6,10 +6,21 @@ import { daysInMonth, isoDate, monthOf, monthsBetween, parseIso, type YearMonth 
  *
  * A service bills every `interval_months`, counting from the month it
  * started, on `billing_day` (or the start date's day). Expected payments are
- * never stored: only a payment someone marks as received becomes a
- * `payments` row. That keeps the schedule correct when a service's amount or
- * interval changes, with nothing to regenerate.
+ * never stored. A payment is ASSUMED paid once its due date arrives (most
+ * payments do arrive, so the owner only acts on the ones that don't):
+ *  - no row, due today or earlier  → paid, `assumed: true`
+ *  - row with `paid_on`            → paid (confirmed, or a custom amount/date)
+ *  - row with `paid_on` null       → "didn't arrive" (status "overdue")
+ *  - due later than today          → upcoming (a stray marker row is ignored)
+ * That keeps the schedule correct when a service's amount or interval
+ * changes, with nothing to regenerate and no schema change.
  */
+
+/** Days after the due date before we ask "did this come in?" (payments typically land by then). */
+export const PAYMENT_CHECK_DELAY_DAYS = 3;
+
+/** Days after the due date when an unanswered question stops and the payment counts as confirmed. */
+export const PAYMENT_AUTO_CONFIRM_DAYS = 14;
 
 /** Client statuses that count toward revenue. Paused and ended don't. */
 export const BILLABLE_STATUSES: ClientRow["status"][] = ["active", "onboarding"];
@@ -71,7 +82,7 @@ export function revenueByClient(
 }
 
 /** Where a payment stands. */
-export type PaymentStatus = "paid" | "overdue" | "due" | "upcoming";
+export type PaymentStatus = "paid" | "overdue" | "upcoming";
 
 /** One line on the Money page: an expected payment and what happened to it. */
 export type ScheduledPayment = {
@@ -83,10 +94,19 @@ export type ScheduledPayment = {
   amountCents: number;
   dueOn: string;
   status: PaymentStatus;
-  /** The payments row, once it's been marked paid. */
+  /** The payments row, if one exists (a confirmation or a "didn't arrive" marker). */
   paymentId: string | null;
   paidOn: string | null;
+  /** True when no one has confirmed it: it counts as paid because its date passed. */
+  assumed: boolean;
 };
+
+/** "YYYY-MM-DD" plus whole days (UTC maths, so no daylight-saving drift). */
+export function addDaysIso(iso: string, days: number): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
 
 /**
  * Every payment expected in a month from billable clients, matched against
@@ -112,17 +132,23 @@ export function scheduleForMonth(input: {
 
     const key = `${service.id}:${dueOn}`;
     const payment = paid.get(key);
+    const passed = dueOn <= today;
+    // A marker row ("didn't arrive") for a future date is ignored: nothing has happened yet.
+    const real = payment && (payment.paid_on || passed) ? payment : undefined;
+    const status: PaymentStatus = real?.paid_on ? "paid" : real ? "overdue" : passed ? "paid" : "upcoming";
     rows.push({
       key,
       clientId: client.id,
       clientName: client.name,
       serviceId: service.id,
       serviceName: service.name,
-      amountCents: service.amount_cents,
+      // A confirmed payment can have its own amount ("Other amount"); show what was received.
+      amountCents: real?.paid_on ? real.amount_cents : service.amount_cents,
       dueOn,
-      status: payment?.paid_on ? "paid" : dueOn < today ? "overdue" : dueOn === today ? "due" : "upcoming",
-      paymentId: payment?.id ?? null,
-      paidOn: payment?.paid_on ?? null,
+      status,
+      paymentId: real?.id ?? null,
+      paidOn: real?.paid_on ?? (status === "paid" ? dueOn : null),
+      assumed: status === "paid" && !real,
     });
   }
   return rows.sort((a, b) => a.dueOn.localeCompare(b.dueOn) || a.clientName.localeCompare(b.clientName));
@@ -136,6 +162,15 @@ export function scheduleTotals(rows: ScheduledPayment[]) {
     expectedCents: sum(),
     paidCents: sum("paid"),
     overdueCents: sum("overdue"),
-    remainingCents: sum("due") + sum("upcoming"),
+    remainingCents: sum("upcoming"),
   };
+}
+
+/** Payments whose due date was `PAYMENT_CHECK_DELAY_DAYS`+ ago, still unconfirmed, newest window only. */
+export function paymentsToCheck(rows: ScheduledPayment[], today: string): ScheduledPayment[] {
+  const askFrom = addDaysIso(today, -PAYMENT_CHECK_DELAY_DAYS);
+  const stopAfter = addDaysIso(today, -PAYMENT_AUTO_CONFIRM_DAYS);
+  return rows
+    .filter((r) => r.assumed && r.dueOn <= askFrom && r.dueOn > stopAfter)
+    .sort((a, b) => a.dueOn.localeCompare(b.dueOn) || a.clientName.localeCompare(b.clientName));
 }

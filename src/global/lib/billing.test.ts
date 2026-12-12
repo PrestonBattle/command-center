@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { ClientServiceRow } from "@/global/types/supabase/types";
-import { dueDateInMonth, monthlyCents, monthlyRevenueCents, scheduleForMonth, scheduleTotals } from "./billing";
+import type { ClientServiceRow, PaymentRow } from "@/global/types/supabase/types";
+import { dueDateInMonth, monthlyCents, monthlyRevenueCents, paymentsToCheck, scheduleForMonth, scheduleTotals, type ScheduledPayment } from "./billing";
 
 const service = (over: Partial<ClientServiceRow> = {}): ClientServiceRow => ({
   id: "s1",
@@ -54,17 +54,53 @@ describe("monthlyCents and revenue", () => {
 
 describe("scheduleForMonth", () => {
   const clients = [{ id: "c1", name: "Harbor Dental", status: "active" as const }];
+  const month = { year: 2026, month: 3 };
+  const row = (over: Partial<PaymentRow>): PaymentRow => ({
+    id: "p1", org_id: "o", client_id: "c1", service_id: "s1", created_at: "",
+    amount_cents: 300_000, due_on: "2026-03-15", paid_on: null, ...over,
+  });
+  const run = (today: string, payments: PaymentRow[] = [], services = [service()]) =>
+    scheduleForMonth({ month, today, clients, services, payments });
 
-  it("marks paid, overdue and upcoming", () => {
+  it("assumes a payment is paid once its date has come", () => {
+    const [r] = run("2026-03-15");
+    expect(r).toMatchObject({ status: "paid", assumed: true, paymentId: null, paidOn: "2026-03-15" });
+  });
+
+  it("keeps a future payment upcoming", () => {
+    expect(run("2026-03-14")[0]).toMatchObject({ status: "upcoming", assumed: false });
+  });
+
+  it("treats a row with no paid date as didn't arrive", () => {
+    expect(run("2026-03-20", [row({})])[0]).toMatchObject({ status: "overdue", assumed: false, paymentId: "p1" });
+  });
+
+  it("ignores a marker row for a date that hasn't come", () => {
+    expect(run("2026-03-10", [row({})])[0]).toMatchObject({ status: "upcoming", paymentId: null });
+  });
+
+  it("uses the confirmed row's own amount and date", () => {
+    const r = run("2026-03-20", [row({ amount_cents: 250_000, paid_on: "2026-03-17" })])[0];
+    expect(r).toMatchObject({ status: "paid", assumed: false, amountCents: 250_000, paidOn: "2026-03-17" });
+  });
+
+  it("totals paid, overdue and remaining", () => {
     const services = [service(), service({ id: "s2", billing_day: 28, amount_cents: 50_000 })];
-    const payments = [
-      { id: "p1", org_id: "o", client_id: "c1", service_id: "s1", created_at: "", amount_cents: 300_000, due_on: "2026-03-15", paid_on: "2026-03-16" },
-    ];
-    const rows = scheduleForMonth({ month: { year: 2026, month: 3 }, today: "2026-03-20", clients, services, payments });
-    expect(rows.map((r) => r.status)).toEqual(["paid", "upcoming"]);
-    expect(scheduleTotals(rows)).toEqual({ expectedCents: 350_000, paidCents: 300_000, overdueCents: 0, remainingCents: 50_000 });
+    const rows = run("2026-03-20", [row({})], services);
+    expect(scheduleTotals(rows)).toEqual({ expectedCents: 350_000, paidCents: 0, overdueCents: 300_000, remainingCents: 50_000 });
+  });
+});
 
-    const later = scheduleForMonth({ month: { year: 2026, month: 3 }, today: "2026-03-30", clients, services, payments: [] });
-    expect(later.map((r) => r.status)).toEqual(["overdue", "overdue"]);
+describe("paymentsToCheck", () => {
+  const rowAt = (dueOn: string, assumed = true) =>
+    ({ key: dueOn, dueOn, assumed, clientName: "A" }) as ScheduledPayment;
+
+  it("asks 3 days after the due date and stops after 14", () => {
+    const rows = [rowAt("2026-03-18"), rowAt("2026-03-17"), rowAt("2026-03-07"), rowAt("2026-03-06")];
+    expect(paymentsToCheck(rows, "2026-03-20").map((r) => r.dueOn)).toEqual(["2026-03-07", "2026-03-17"]);
+  });
+
+  it("skips payments someone already answered", () => {
+    expect(paymentsToCheck([rowAt("2026-03-10", false)], "2026-03-20")).toEqual([]);
   });
 });

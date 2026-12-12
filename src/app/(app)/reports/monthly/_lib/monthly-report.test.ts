@@ -4,7 +4,7 @@ import { buildMonthlyReport } from "./monthly-report";
 
 const row = (clientId: string, amountCents: number, status: ScheduledPayment["status"]): ScheduledPayment => ({
   key: `${clientId}-${status}`, clientId, clientName: clientId, serviceId: "s", serviceName: "Retainer",
-  amountCents, dueOn: "2026-12-05", status, paymentId: null, paidOn: null,
+  amountCents, dueOn: "2026-12-05", status, paymentId: null, paidOn: null, assumed: false,
 });
 
 const base = {
@@ -31,7 +31,7 @@ describe("buildMonthlyReport", () => {
     expect(r.vsFloorCents).toBe(40000);
     expect(r.oneOffs).toEqual([{ paidOn: "2026-12-20", clientName: "Bright", amountCents: 250000 }]);
     const bright = r.clients.find((c) => c.clientName === "Bright");
-    expect(bright).toMatchObject({ expectedCents: 50000, receivedCents: 250000, status: "Overdue" });
+    expect(bright).toMatchObject({ expectedCents: 50000, receivedCents: 250000, status: "Didn't arrive" });
   });
 
   it("has no percent when nothing was expected", () => {
