@@ -12,6 +12,7 @@ import { Callout, EmptyState, FieldGrid, FormSection, PageHeader, Stat, StatusBa
 import { Pager } from "@/global/components/pager";
 import { PageTabs } from "@/global/components/page-tabs";
 import { Stepper } from "@/global/components/stepper/stepper";
+import { FeedbackButton } from "@/global/components/feedback/feedback-button";
 import { TourButton } from "@/global/components/tour/tour-button";
 import { TourProvider } from "@/global/components/tour/tour-provider";
 import type { ActionResult } from "@/global/lib/action-result";
@@ -104,6 +105,8 @@ export default function ComponentsShowcase() {
           {/* The tour opens from this button (in the app it also opens by itself on a first visit). */}
           <TourProvider autoOpen={false} onSeen={async () => ({ ok: true })}>
             <div className="w-56"><TourButton /></div>
+            {/* The feedback dialog; this sample action pretends the email went. */}
+            <div className="w-64"><FeedbackButton action={async () => ({ ok: true })} /></div>
           </TourProvider>
           <Pager page={2} pageCount={9} summary="51–100 of 403 clients" prevHref="/dev/components" nextHref="/dev/components" />
         </GlassPanel>

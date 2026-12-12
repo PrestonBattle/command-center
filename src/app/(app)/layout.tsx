@@ -6,7 +6,7 @@ import { Navbar } from "@/global/components/nav/navbar";
 import { SkipLink } from "@/global/components/nav/skip-link";
 import { TourProvider } from "@/global/components/tour/tour-provider";
 import { TOUR_COOKIE } from "@/global/lib/tour";
-import { markTourSeen } from "./actions";
+import { markTourSeen, sendFeedback } from "./actions";
 
 /**
  * The signed-in app. Signed-out users never get here (proxy.ts and
@@ -23,7 +23,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <TourProvider autoOpen={!tourSeen} onSeen={markTourSeen}>
       <SkipLink />
       <div className="relative z-10 mx-auto flex max-w-[1500px] gap-4 p-3 sm:p-4">
-        <Navbar />
+        <Navbar sendFeedback={sendFeedback} />
         {/* Bottom padding on phones keeps content clear of the tab bar. */}
         <main id="main" tabIndex={-1} className="flex min-w-0 flex-1 flex-col gap-6 pb-28 outline-none sm:pb-4">
           {children}
