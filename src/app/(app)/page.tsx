@@ -1,5 +1,7 @@
+import { IconFileText } from "@tabler/icons-react";
 import { ButtonLink } from "@/global/components/button-link";
 import { PageHeader } from "@/global/components/layout";
+import { navIconFor } from "@/global/config/config";
 import { SectionBoundary } from "@/global/components/section-boundary";
 import { AttentionSection } from "./_components/attention-section";
 import { AttentionSkeleton } from "./_components/attention-skeleton";
@@ -24,9 +26,14 @@ export default async function DashboardPage() {
     <>
       <PageHeader
         title={title}
+        icon={navIconFor("/")}
         description="Here's where things stand this month."
         // Reports isn't in the nav (the phone tab bar is full), so it's linked here and in Settings.
-        actions={<ButtonLink href="/reports" variant="light" color="ink">Reports</ButtonLink>}
+        actions={(
+          <ButtonLink href="/reports" leftSection={<IconFileText size={16} aria-hidden />}>
+            Reports
+          </ButtonLink>
+        )}
       />
       <SectionBoundary skeleton={<StatsSkeleton />} errorMessage="Couldn't load this month's numbers.">
         <DashboardStats businessPromise={businessPromise} pipelinePromise={pipelinePromise} />

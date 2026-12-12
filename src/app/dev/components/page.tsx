@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, TextInput } from "@mantine/core";
+import { IconComponents } from "@tabler/icons-react";
 import { useState } from "react";
 import { BackButton } from "@/global/components/back-button";
 import { FloorForm } from "@/global/components/floor/floor-form";
@@ -48,7 +49,7 @@ export default function ComponentsShowcase() {
   return (
     <div className="flex flex-col gap-8">
       <BackButton href="/dev" text="Dev" className="self-start" />
-      <PageHeader title="Components" description="Shared building blocks, with sample data." actions={<Button>Primary action</Button>} />
+      <PageHeader title="Components" icon={<IconComponents size={20} stroke={1.6} />} description="Shared building blocks, with sample data." actions={<Button>Primary action</Button>} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Stat label="Collected this month" value="$3,500" hint="of $5,250 expected" />

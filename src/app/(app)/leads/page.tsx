@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { PageHeader } from "@/global/components/layout";
+import { navIconFor } from "@/global/config/config";
 import { SectionBoundary } from "@/global/components/section-boundary";
 import { Button } from "@mantine/core";
 import { SkeletonLine, SkeletonPanel } from "@/global/components/skeleton";
@@ -30,6 +31,7 @@ export default async function LeadsPage({ searchParams }: Props) {
     <>
       <PageHeader
         title="Leads"
+        icon={navIconFor("/leads")}
         description={
           <Suspense fallback={<SkeletonLine width="w-64" height="h-4" className="my-1" />}>
             <LeadsSummary viewPromise={numbersPromise} />

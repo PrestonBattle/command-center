@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { PageHeader } from "@/global/components/layout";
+import { navIconFor } from "@/global/config/config";
 import { SectionBoundary } from "@/global/components/section-boundary";
 import { SkeletonLine } from "@/global/components/skeleton";
 import { parsePage } from "@/global/lib/paging";
@@ -24,6 +25,7 @@ export default async function ClientsPage({ searchParams }: Props) {
     <>
       <PageHeader
         title="Clients"
+        icon={navIconFor("/clients")}
         description={
           <Suspense fallback={<SkeletonLine width="w-56" height="h-4" className="my-1" />}>
             <ClientsSummary viewPromise={summaryPromise} />

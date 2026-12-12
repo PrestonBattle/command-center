@@ -1,4 +1,5 @@
 import { PageHeader } from "@/global/components/layout";
+import { navIconFor } from "@/global/config/config";
 import { SectionBoundary } from "@/global/components/section-boundary";
 import { SkeletonLine, SkeletonPanel } from "@/global/components/skeleton";
 import { formatMonth } from "@/global/lib/dates";
@@ -23,6 +24,7 @@ export default async function MoneyPage({ searchParams }: Props) {
     <>
       <PageHeader
         title="Money"
+        icon={navIconFor("/money")}
         description={`Cash in, ${formatMonth(selected.month)}`}
         actions={<MonthNav month={selected.month} isCurrent={selected.isCurrent} />}
       />

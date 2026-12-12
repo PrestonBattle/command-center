@@ -85,7 +85,9 @@ time, extract it instead. Known building blocks:
 - `global/components/inputs` — `MoneyInput`, `PercentInput`,
   `IntervalSelect`, `SearchInput` (writes `?q=` to the URL as you type). Plain text fields are Mantine `TextInput`; the theme
   styles every Mantine input, so never style a raw `<input>`.
-- `global/components/layout` — `PageHeader`, `FormSection`, `FieldGrid`,
+- `global/components/layout` — `PageHeader` (quiet: 24px title, hairline under it;
+  top-level pages pass `icon={navIconFor("/path")}` so it wears their nav icon),
+  `FormSection`, `FieldGrid`,
   `Callout`, `FormActions`, `StatusBadge`, `Stat`, `EmptyState`.
 - `global/hooks/use-is-active.ts` — which nav link is current.
 - `global/hooks/use-set-search-param.ts` — `setParam(key, value)` for

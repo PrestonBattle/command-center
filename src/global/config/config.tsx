@@ -33,3 +33,11 @@ export const APPCONFIG = {
    */
   supportEmail: "" as string,
 };
+
+/**
+ * The nav icon for a top-level page, so its header can wear the same icon as
+ * its sidebar link. Looked up by href so the two can't drift apart.
+ */
+export function navIconFor(href: (typeof APPCONFIG.navbar)[number]["href"]): ReactNode {
+  return APPCONFIG.navbar.find((item) => item.href === href)?.icon;
+}
