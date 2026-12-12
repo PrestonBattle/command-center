@@ -6,6 +6,7 @@ import { SectionBoundary } from "@/global/components/section-boundary";
 import { AttentionSection } from "./_components/attention-section";
 import { AttentionSkeleton } from "./_components/attention-skeleton";
 import { DashboardStats } from "./_components/dashboard-stats";
+import { PaymentChecksSection } from "./_components/payment-checks-section";
 import { PaymentsSection } from "./_components/payments-section";
 import { PaymentsSkeleton } from "./_components/payments-skeleton";
 import { SnapshotSection } from "./_components/snapshot-section";
@@ -35,6 +36,10 @@ export default async function DashboardPage() {
           </ButtonLink>
         )}
       />
+      {/* No skeleton: it's usually empty, and a placeholder that vanishes would make the page jump. */}
+      <SectionBoundary skeleton={null} errorMessage="Couldn't load payments to check.">
+        <PaymentChecksSection businessPromise={businessPromise} />
+      </SectionBoundary>
       <SectionBoundary skeleton={<StatsSkeleton />} errorMessage="Couldn't load this month's numbers.">
         <DashboardStats businessPromise={businessPromise} pipelinePromise={pipelinePromise} />
       </SectionBoundary>

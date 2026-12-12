@@ -4,7 +4,7 @@ import { Button } from "@mantine/core";
 import { useActionButton } from "@/global/hooks/use-action-button";
 import { undoPayment } from "../actions";
 
-/** "Undo" on a recorded payment: deletes it. `label` names it for screen readers. */
+/** "Undo" on a one-off payment: deletes it. `label` names it for screen readers. */
 export function UndoPaymentButton({ paymentId, label }: { paymentId: string; label: string }) {
   const undo = useActionButton(undoPayment);
   return (

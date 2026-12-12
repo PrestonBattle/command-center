@@ -24,7 +24,7 @@ function refresh() {
  */
 async function savePaid(
   dl: DataLayer,
-  p: { serviceId: string; dueOn: string; paidOn: string; amountCents?: number },
+  p: { serviceId: string; dueOn: string; paidOn: string | null; amountCents?: number },
 ): Promise<void> {
   const service = await dl.clientServices.get(p.serviceId);
   if (!service) throw new Error("Service not found");
@@ -50,6 +50,37 @@ export async function markPaid(input: unknown): Promise<ActionResult> {
   const failed = await attempt("money:mark-paid", async () => {
     const [dl, org] = await Promise.all([getDataLayer(), getCurrentOrg()]);
     await savePaid(dl, { ...parsed.data, paidOn: todayIso(org.timezone) });
+  });
+  if (failed) return failed;
+  refresh();
+  return { ok: true };
+}
+
+/**
+ * "Yes, it came in": confirms an assumed payment as received on its due date.
+ * Same row as "Mark paid", so a later "Didn't arrive" can flip it back.
+ */
+export async function confirmPayment(input: unknown): Promise<ActionResult> {
+  const parsed = markPaidSchema.safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const failed = await attempt("money:confirm-payment", async () => {
+    await savePaid(await getDataLayer(), { ...parsed.data, paidOn: parsed.data.dueOn });
+  });
+  if (failed) return failed;
+  refresh();
+  return { ok: true };
+}
+
+/**
+ * "No, it didn't arrive": saves a payment row with no paid date. Payments
+ * are assumed paid when no row exists, so this row is what marks it missed
+ * (deleting a row would put the assumption back).
+ */
+export async function markNotReceived(input: unknown): Promise<ActionResult> {
+  const parsed = markPaidSchema.safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const failed = await attempt("money:not-received", async () => {
+    await savePaid(await getDataLayer(), { ...parsed.data, paidOn: null });
   });
   if (failed) return failed;
   refresh();
@@ -82,7 +113,7 @@ export async function recordPayment(input: unknown): Promise<ActionResult> {
   return { ok: true };
 }
 
-/** Undoes "Mark paid": deletes the payment, so it's expected again. */
+/** Undoes a one-off payment: deletes it. (Regular payments use markNotReceived instead.) */
 export async function undoPayment(paymentId: unknown): Promise<ActionResult> {
   const parsed = paymentIdSchema.safeParse(paymentId);
   if (!parsed.success) return { ok: false, formError: "Unknown payment." };

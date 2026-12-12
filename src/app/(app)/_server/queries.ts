@@ -2,8 +2,8 @@ import "server-only";
 
 import { getCurrentOrg, getDataLayer } from "@/global/data";
 import { getCurrentMember } from "@/global/data/user";
-import { revenueByClient, scheduleForMonth, scheduleTotals, type ScheduledPayment } from "@/global/lib/billing";
-import { todayIso } from "@/global/lib/dates";
+import { paymentsToCheck, revenueByClient, scheduleForMonth, scheduleTotals, type ScheduledPayment } from "@/global/lib/billing";
+import { addMonths, todayIso } from "@/global/lib/dates";
 import { sumExpenses } from "@/global/lib/floor";
 import { daysInStage, isStale, OPEN_STAGES } from "@/global/lib/lead-stages";
 import { earlierOverdue } from "../_lib/earlier-overdue";
@@ -17,6 +17,8 @@ export type BusinessView = {
   overdue: ScheduledPayment[];
   /** This month's payments not yet paid. */
   upcoming: ScheduledPayment[];
+  /** Assumed-paid payments old enough to ask "did this come in?" about. */
+  toCheck: ScheduledPayment[];
   floorCents: number;
   clientCount: number;
   /** The Snapshot's inputs, in dollars (the panel works in dollars). */
@@ -60,6 +62,11 @@ export async function getBusinessView(): Promise<BusinessView> {
     totals: scheduleTotals(rows),
     overdue: [...earlierOverdue(data.thisMonth, scheduleInput), ...rows.filter((r) => r.status === "overdue")],
     upcoming: rows.filter((r) => r.status !== "paid"),
+    // The ask window can reach back into last month (14 days).
+    toCheck: paymentsToCheck(
+      [...scheduleForMonth({ ...scheduleInput, month: addMonths(data.thisMonth, -1) }), ...rows],
+      data.today,
+    ),
     floorCents: data.floorCents,
     clientCount: data.clients.length,
     snapshot: {
