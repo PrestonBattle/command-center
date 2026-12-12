@@ -19,6 +19,8 @@ export type MonthlyReport = {
   /** Received minus the floor: above (positive) or below (negative). */
   vsFloorCents: number;
   clients: ClientLine[];
+  /** Payments counted as received because their date passed, not confirmed by anyone. */
+  assumedCount: number;
   oneOffs: OneOffLine[];
   leadsWon: { name: string; monthlyCents: number | null }[];
   leadsNew: number;
@@ -77,6 +79,7 @@ export function buildMonthlyReport({ month, rows, payments, clients, leads, floo
   return {
     expectedCents,
     receivedCents,
+    assumedCount: rows.filter((r) => r.assumed).length,
     collectedPercent: expectedCents > 0 ? Math.round((receivedCents / expectedCents) * 100) : null,
     floorCents,
     vsFloorCents: receivedCents - floorCents,

@@ -73,7 +73,7 @@ export type RevenueHistoryView = {
 /** Collected per month for the year ending this month (not the month being viewed). */
 export async function getRevenueHistory(): Promise<RevenueHistoryView> {
   const data = await loadMoney();
-  const months = collectedByMonth(data.payments, data.thisMonth);
+  const months = collectedByMonth(data.received, data.thisMonth);
   return {
     months: months.map((m) => ({
       label: formatMonth(m.month),

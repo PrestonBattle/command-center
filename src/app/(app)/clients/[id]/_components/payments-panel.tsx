@@ -23,7 +23,7 @@ export function PaymentsPanel({ clientId, payments, today }: Props) {
       actions={<RecordPaymentButton action={recordClientPayment} clientId={clientId} today={today} />}
     >
       {sorted.length === 0 ? (
-        <EmptyState title="Nothing recorded yet" description="Mark regular payments paid on the Money page, or record a one-off one here." />
+        <EmptyState title="Nothing recorded yet" description="Regular payments appear here once they are due. Record a one-off one here." />
       ) : (
         <table className="w-full text-sm">
           <caption className="sr-only">Payments received</caption>

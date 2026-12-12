@@ -25,6 +25,7 @@ describe("buildMonthlyReport", () => {
         { client_id: "a", service_id: "s", amount_cents: 100000, paid_on: "2026-11-30" },
       ],
     });
+    expect(r.assumedCount).toBe(0);
     expect(r.expectedCents).toBe(150000);
     expect(r.receivedCents).toBe(340000);
     expect(r.collectedPercent).toBe(227);

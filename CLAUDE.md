@@ -104,6 +104,11 @@ time, extract it instead. Known building blocks:
 - `global/lib/floor.ts` — `calculateFloorCents`, `floorBreakdown`, `sumExpenses`.
 - `global/lib/billing.ts` — `monthlyCents`, `dueDateInMonth`,
   `monthlyRevenueCents`, `revenueByClient`, `scheduleForMonth`, `scheduleTotals`.
+- `global/lib/effective-payments.ts` — `effectivePayments(...)`: real payment
+  rows plus a stand-in for every assumed-paid payment (payments count as paid
+  on their due date). Use it to add up money in (reports, history, a client's
+  payments); use raw rows for service changes and CSV export. `loadBusiness`
+  returns it as `received`.
 - `global/lib/payment-status.ts` — payment status labels and badge tones.
 - `global/lib/lead-stages.ts` — stages, open stages, `daysInStage`, `isStale`.
 - `app/(app)/_lib/earlier-overdue.ts` — unpaid payments from recent months.

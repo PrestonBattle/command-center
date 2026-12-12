@@ -20,7 +20,7 @@ export async function getMonthlyReport({ month, isCurrent }: MoneyMonth): Promis
   const rows = scheduleForMonth({ ...scheduleInput, month });
 
   return {
-    report: buildMonthlyReport({ month, rows, payments: data.payments, clients: data.clients, leads, floorCents: data.floorCents }),
+    report: buildMonthlyReport({ month, rows, payments: data.received, clients: data.clients, leads, floorCents: data.floorCents }),
     // Only "now" has a meaningful backlog, the same rule as the Money page.
     earlier: isCurrent
       ? earlierOverdue(month, scheduleInput).map((r) => ({

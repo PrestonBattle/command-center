@@ -18,7 +18,7 @@ export async function getYearReport(year: number): Promise<YearReport> {
   return buildYearReport({
     year,
     today: data.thisMonth,
-    payments: data.payments,
+    payments: data.received,
     clients: data.clients,
     floorCents: data.floorCents,
   });
