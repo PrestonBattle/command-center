@@ -28,9 +28,10 @@ export const APPCONFIG = {
     { href: "/settings", label: "Settings", icon: <IconSettings {...ICON} /> },
   ] satisfies NavbarItem[],
   /**
-   * Where "Help" emails go, where bug and feature reports are delivered, and
-   * the address they are sent from (it must be on a domain verified in
-   * Resend). Empty hides Help and the feedback button.
+   * Where "Help" emails go, where bug and feature reports are delivered, the
+   * address they are sent from (it must be on a domain verified in Resend),
+   * and the contact the Terms and Privacy pages give. Empty hides Help and the
+   * feedback button.
    */
   supportEmail: "support@theexceptionalbusinessco.com" as string,
 };

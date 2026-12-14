@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { APPCONFIG } from "@/global/config/config";
 import { GlassPanel } from "@/global/components/glass/glass-panel";
 import { HelpLink } from "@/global/components/nav/help-link";
@@ -12,8 +13,8 @@ import { SettingsFormSkeleton } from "./settings-form-skeleton";
 import { SignInSection } from "./sign-in-section";
 
 /**
- * The Account tab: who you are, how you sign in, and (on phones only) the tour, bug reports, Help
- * and Sign out. The desktop sidebar already has those two; phones have no
+ * The Account tab: who you are, how you sign in, (on phones only) the tour, bug reports, Help
+ * and Sign out, then the Terms and Privacy links. The desktop sidebar already has those; phones have no
  * room for them in the bottom tab bar, so they live here.
  */
 export function AccountTab({ viewPromise }: { viewPromise: Promise<SettingsView> }) {
@@ -33,6 +34,10 @@ export function AccountTab({ viewPromise }: { viewPromise: Promise<SettingsView>
         <HelpLink />
         <SignOutButton />
       </GlassPanel>
+      <nav aria-label="Legal" className="flex gap-4 text-sm">
+        <Link href="/terms" className="underline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">Terms</Link>
+        <Link href="/privacy" className="underline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">Privacy</Link>
+      </nav>
     </div>
   );
 }

@@ -69,7 +69,7 @@ rows in that doc.
   Settings → Account: change password (current + new), change email
   (Supabase sends a confirmation to the new address). Stories a3, a4.
 
-- [ ] **G10 · Terms and privacy pages** · `ready` (draft wording; Preston approves)
+- [x] **G10 · Terms and privacy pages** · `ready` (draft wording; Preston approves)
   `/terms` and `/privacy`, readable signed out, linked from signup and
   Settings. The bot drafts plain-language template wording marked for
   Preston to approve; nothing claims legal review. Story t9.
