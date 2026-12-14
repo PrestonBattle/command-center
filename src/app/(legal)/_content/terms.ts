@@ -9,7 +9,7 @@ export const TERMS: LegalDoc = {
     {
       heading: "Who we are",
       paragraphs: [
-        "Command Center is run by The Exceptional Business Co LLC, a Florida limited liability company, 373 Sargo Rd, Atlantic Beach, FL 32233 (\"we\", \"us\"). You can reach us at {{SUPPORT_EMAIL}}.",
+        "Command Center is run by The Exceptional Business Co LLC, a Florida limited liability company, 373 Sargo Rd, Atlantic Beach, FL 32233 (\"we\", \"us\"). You can reach us at support@theexceptionalbusinessco.com.",
         "By creating an account or using Command Center, you agree to these terms. If you don't agree, please don't use the service.",
       ],
     },
@@ -23,7 +23,7 @@ export const TERMS: LegalDoc = {
     {
       heading: "Your account",
       paragraphs: [
-        "You need an account to use Command Center. Give us accurate details, keep your password private, and tell us at {{SUPPORT_EMAIL}} if you think someone else has used your account.",
+        "You need an account to use Command Center. Give us accurate details, keep your password private, and tell us at support@theexceptionalbusinessco.com if you think someone else has used your account.",
         "You must be at least 18 and able to enter a contract to create an account. You're responsible for what happens under your account.",
       ],
     },
@@ -38,7 +38,7 @@ export const TERMS: LegalDoc = {
       heading: "Subscription and billing",
       paragraphs: [
         "Some or all of Command Center may require a paid subscription. The price, billing period and any free trial are shown before you subscribe, at checkout.",
-        "Subscriptions renew automatically until you cancel. You can cancel at any time; you keep access until the end of the period you've paid for. We don't refund the rest of a period after you cancel. If you have questions about a full refund, email us at {{SUPPORT_EMAIL}}.",
+        "Subscriptions renew automatically until you cancel. You can cancel at any time; you keep access until the end of the period you've paid for. We don't refund the rest of a period after you cancel. If you have questions about a full refund, email us at support@theexceptionalbusinessco.com.",
         "If we change prices, we'll tell you at least 30 days before the change applies to you.",
       ],
     },
@@ -46,7 +46,7 @@ export const TERMS: LegalDoc = {
       heading: "Your data",
       paragraphs: [
         "The information you put into Command Center, including your clients, payments and leads, belongs to you. We use it only to run the service for you, as described in our Privacy Policy.",
-        "You can download your data at any time from Settings → Your data. To close your account, email us at {{SUPPORT_EMAIL}}; we then delete your data as described in the Privacy Policy.",
+        "You can download your data at any time from Settings → Your data. To close your account, email us at support@theexceptionalbusinessco.com; we then delete your data as described in the Privacy Policy.",
         "You're responsible for having the right to store the information you add about your clients and leads.",
       ],
     },
@@ -65,7 +65,7 @@ export const TERMS: LegalDoc = {
     {
       heading: "Ending this agreement",
       paragraphs: [
-        "You can stop using Command Center at any time, and ask us to close your account by emailing {{SUPPORT_EMAIL}}. We may end this agreement if you seriously or repeatedly break these terms, with notice where we can give it.",
+        "You can stop using Command Center at any time, and ask us to close your account by emailing support@theexceptionalbusinessco.com. We may end this agreement if you seriously or repeatedly break these terms, with notice where we can give it.",
       ],
     },
     {
@@ -78,7 +78,7 @@ export const TERMS: LegalDoc = {
       heading: "Governing law and contact",
       paragraphs: [
         "These terms are governed by the laws of the State of Florida, United States.",
-        "Questions about these terms: {{SUPPORT_EMAIL}}.",
+        "Questions about these terms: support@theexceptionalbusinessco.com.",
       ],
     },
   ],

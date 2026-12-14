@@ -28,10 +28,10 @@ export const APPCONFIG = {
     { href: "/settings", label: "Settings", icon: <IconSettings {...ICON} /> },
   ] satisfies NavbarItem[],
   /**
-   * Where "Help" emails go. Empty hides the Help link. Preston: set this to
-   * the support address on your domain (Resend sends from it already).
+   * Where "Help" emails go, and the address the Terms and Privacy pages give.
+   * Empty hides the Help link.
    */
-  supportEmail: "" as string,
+  supportEmail: "support@theexceptionalbusinessco.com" as string,
 };
 
 /**

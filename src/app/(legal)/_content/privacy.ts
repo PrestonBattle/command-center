@@ -9,7 +9,7 @@ export const PRIVACY: LegalDoc = {
     {
       heading: "Who we are",
       paragraphs: [
-        "Command Center is run by The Exceptional Business Co LLC, 373 Sargo Rd, Atlantic Beach, FL 32233. For anything about your privacy, email {{PRIVACY_EMAIL}}.",
+        "Command Center is run by The Exceptional Business Co LLC, 373 Sargo Rd, Atlantic Beach, FL 32233. For anything about your privacy, email support@theexceptionalbusinessco.com.",
       ],
     },
     {
@@ -53,14 +53,14 @@ export const PRIVACY: LegalDoc = {
       heading: "How long we keep it",
       paragraphs: [
         "We keep your data while your account is open. When you ask us to close your account, we delete your data within 30 days, except where the law requires us to keep something (for example, billing records).",
-        "Backups are kept for up to {{BACKUP_DAYS}} days and then overwritten.",
+        "Backups are kept for up to 7 days and then overwritten.",
       ],
     },
     {
       heading: "Your choices and rights",
       paragraphs: [
         "You can see and change your information in the app, and download all of it from Settings → Your data.",
-        "You can ask us to correct or delete your data, or to close your account, by emailing {{PRIVACY_EMAIL}}. Depending on where you live, you may have further rights; we'll honor them.",
+        "You can ask us to correct or delete your data, or to close your account, by emailing support@theexceptionalbusinessco.com. Depending on where you live, you may have further rights; we'll honor them.",
       ],
     },
     {
