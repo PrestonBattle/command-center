@@ -15,9 +15,8 @@ describe("legal pages", () => {
     }
   });
 
-  it("keeps placeholders marked, so none ships looking like a real name", () => {
+  it("closes every placeholder left to fill, so none renders half-written", () => {
     const text = JSON.stringify([TERMS, PRIVACY]);
-    expect(text).toMatch(/\{\{COMPANY_NAME\}\}/);
     expect(text).not.toMatch(/\{\{[^}]*$/m);
   });
 });

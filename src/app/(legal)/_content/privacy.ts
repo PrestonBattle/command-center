@@ -4,12 +4,12 @@ import type { LegalDoc } from "./types";
 export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
   description: "What Command Center collects, why, and what you can do about it.",
-  updated: "2026-12-11",
+  updated: "2026-12-14",
   sections: [
     {
       heading: "Who we are",
       paragraphs: [
-        "Command Center is run by {{COMPANY_NAME}}, {{COMPANY_ADDRESS}}. For anything about your privacy, email {{PRIVACY_EMAIL}}.",
+        "Command Center is run by The Exceptional Business Co LLC, 373 Sargo Rd, Atlantic Beach, FL 32233. For anything about your privacy, email {{PRIVACY_EMAIL}}.",
       ],
     },
     {
@@ -18,7 +18,8 @@ export const PRIVACY: LegalDoc = {
         "Account details: your name, email address, phone number and password (stored only as a secure hash).",
         "Business details you enter: your business name, type and timezone; your monthly costs and tax set-aside; and your clients, their contacts, services, payments, leads, tags and notes.",
         "Technical details: basic logs such as error messages, the page involved and the time, so we can keep the service working.",
-        "If you subscribe, payment is handled by our payment provider. We don't see or store your full card number.",
+        "Feedback: if you report a bug or suggest a feature in the app, your message comes to us by email, with your account email address and the page you sent it from, so we can reply.",
+        "If you subscribe, payment is handled by Stripe. We don't see or store your full card number.",
       ],
     },
     {
@@ -32,8 +33,8 @@ export const PRIVACY: LegalDoc = {
     {
       heading: "Who processes it for us",
       paragraphs: [
-        "We use a few service providers to run Command Center, for example: Supabase (database and sign-in), Vercel (hosting) and Resend (email). {{PAYMENT_PROVIDER}} handles payments if you subscribe.",
-        "They process your data only to provide their service to us, under their own security and privacy commitments. {{DATA_LOCATION_NOTE}}",
+        "We use a few service providers to run Command Center, for example: Supabase (database and sign-in), Vercel (hosting) and Resend (email). Stripe handles payments if you subscribe.",
+        "They process your data only to provide their service to us, under their own security and privacy commitments. Your data is stored in the United States.",
       ],
     },
     {
@@ -45,13 +46,13 @@ export const PRIVACY: LegalDoc = {
     {
       heading: "Cookies",
       paragraphs: [
-        "We use only the cookies Command Center needs: one to keep you signed in, and one to remember the color theme you picked on that device. There are no advertising or tracking cookies.",
+        "We use only the cookies Command Center needs: one to keep you signed in, one to remember the color theme you picked on that device, and one to remember that you've seen the app tour, so it doesn't open again. There are no advertising or tracking cookies.",
       ],
     },
     {
       heading: "How long we keep it",
       paragraphs: [
-        "We keep your data while your account is open. When you close your account, we delete your data within {{DELETION_DAYS}} days, except where the law requires us to keep something (for example, billing records).",
+        "We keep your data while your account is open. When you ask us to close your account, we delete your data within 30 days, except where the law requires us to keep something (for example, billing records).",
         "Backups are kept for up to {{BACKUP_DAYS}} days and then overwritten.",
       ],
     },

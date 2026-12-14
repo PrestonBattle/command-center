@@ -3,13 +3,13 @@ import type { LegalDoc } from "./types";
 /** Terms of service. DRAFT template wording, not reviewed by a lawyer. */
 export const TERMS: LegalDoc = {
   title: "Terms of Service",
-  description: "The agreement between you and {{COMPANY_NAME}} for using Command Center.",
-  updated: "2026-12-11",
+  description: "The agreement between you and The Exceptional Business Co LLC for using Command Center.",
+  updated: "2026-12-14",
   sections: [
     {
       heading: "Who we are",
       paragraphs: [
-        "Command Center is run by {{COMPANY_NAME}}, {{COMPANY_ADDRESS}} (\"we\", \"us\"). You can reach us at {{SUPPORT_EMAIL}}.",
+        "Command Center is run by The Exceptional Business Co LLC, a Florida limited liability company, 373 Sargo Rd, Atlantic Beach, FL 32233 (\"we\", \"us\"). You can reach us at {{SUPPORT_EMAIL}}.",
         "By creating an account or using Command Center, you agree to these terms. If you don't agree, please don't use the service.",
       ],
     },
@@ -38,15 +38,15 @@ export const TERMS: LegalDoc = {
       heading: "Subscription and billing",
       paragraphs: [
         "Some or all of Command Center may require a paid subscription. The price, billing period and any free trial are shown before you subscribe, at checkout.",
-        "Subscriptions renew automatically until you cancel. You can cancel at any time; you keep access until the end of the period you've paid for. {{REFUND_POLICY}}",
-        "If we change prices, we'll tell you at least {{PRICE_NOTICE_DAYS}} days before the change applies to you.",
+        "Subscriptions renew automatically until you cancel. You can cancel at any time; you keep access until the end of the period you've paid for. We don't refund the rest of a period after you cancel. If you have questions about a full refund, email us at {{SUPPORT_EMAIL}}.",
+        "If we change prices, we'll tell you at least 30 days before the change applies to you.",
       ],
     },
     {
       heading: "Your data",
       paragraphs: [
         "The information you put into Command Center, including your clients, payments and leads, belongs to you. We use it only to run the service for you, as described in our Privacy Policy.",
-        "You can download your data at any time from Settings → Your data. If you close your account, we delete your data as described in the Privacy Policy.",
+        "You can download your data at any time from Settings → Your data. To close your account, email us at {{SUPPORT_EMAIL}}; we then delete your data as described in the Privacy Policy.",
         "You're responsible for having the right to store the information you add about your clients and leads.",
       ],
     },
@@ -65,7 +65,7 @@ export const TERMS: LegalDoc = {
     {
       heading: "Ending this agreement",
       paragraphs: [
-        "You can stop using Command Center and close your account at any time. We may end this agreement if you seriously or repeatedly break these terms, with notice where we can give it.",
+        "You can stop using Command Center at any time, and ask us to close your account by emailing {{SUPPORT_EMAIL}}. We may end this agreement if you seriously or repeatedly break these terms, with notice where we can give it.",
       ],
     },
     {
@@ -77,7 +77,7 @@ export const TERMS: LegalDoc = {
     {
       heading: "Governing law and contact",
       paragraphs: [
-        "These terms are governed by the laws of {{GOVERNING_STATE}}, United States.",
+        "These terms are governed by the laws of the State of Florida, United States.",
         "Questions about these terms: {{SUPPORT_EMAIL}}.",
       ],
     },
