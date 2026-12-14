@@ -104,6 +104,13 @@ time, extract it instead. Known building blocks:
   that exist for a brand-new account (headers, buttons, tabs), never data
   rows. Card placement is `global/lib/tour-layout.ts`. Seen-state is a
   cookie, not a column.
+- `global/components/feedback/` — `FeedbackButton` (sidebar + Settings → Account on
+  phones) opens a Bug / Feature idea dialog. The app's `sendFeedback` action
+  (`app/(app)/actions.ts`) is passed in as `action`. It emails
+  `APPCONFIG.supportEmail` through Resend (`global/lib/send-email.ts`, a plain
+  `fetch`, needs `RESEND_API_KEY`), message built by `global/lib/feedback-email.ts`,
+  form schema `global/lib/schemas/feedback.ts`, state in `use-feedback-form.ts`.
+  Nothing is stored; the support inbox is the record.
 - `global/hooks/use-is-active.ts` — which nav link is current.
 - `global/hooks/use-set-search-param.ts` — `setParam(key, value)` for
   filters that live in the URL. Changing a filter drops `?page=`.

@@ -83,7 +83,7 @@ export const TOUR_STEPS: TourStep[] = [
     href: "/",
     targets: ["tour-button"],
     title: "That's the tour",
-    body: "Want it again? Choose App tour in the sidebar (on a phone, it's under Settings → Account). Now go add your first client.",
+    body: "Want it again? Choose App tour in the sidebar (on a phone, it's under Settings → Account). Found a bug, or want something added? Report a bug or idea sits right below it. Now go add your first client.",
   },
 ];
 
