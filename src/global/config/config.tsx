@@ -27,4 +27,17 @@ export const APPCONFIG = {
     { href: "/life-vest", label: "Life vest", icon: <IconLifebuoy {...ICON} /> },
     { href: "/settings", label: "Settings", icon: <IconSettings {...ICON} /> },
   ] satisfies NavbarItem[],
+  /**
+   * Where "Help" emails go. Empty hides the Help link. Preston: set this to
+   * the support address on your domain (Resend sends from it already).
+   */
+  supportEmail: "" as string,
 };
+
+/**
+ * The nav icon for a top-level page, so its header can wear the same icon as
+ * its sidebar link. Looked up by href so the two can't drift apart.
+ */
+export function navIconFor(href: (typeof APPCONFIG.navbar)[number]["href"]): ReactNode {
+  return APPCONFIG.navbar.find((item) => item.href === href)?.icon;
+}

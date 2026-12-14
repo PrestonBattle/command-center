@@ -85,8 +85,25 @@ time, extract it instead. Known building blocks:
 - `global/components/inputs` — `MoneyInput`, `PercentInput`,
   `IntervalSelect`, `SearchInput` (writes `?q=` to the URL as you type). Plain text fields are Mantine `TextInput`; the theme
   styles every Mantine input, so never style a raw `<input>`.
-- `global/components/layout` — `PageHeader`, `FormSection`, `FieldGrid`,
+- `global/components/layout` — `PageHeader` (quiet: 24px title, hairline under it;
+  top-level pages pass `icon={navIconFor("/path")}` so it wears their nav icon),
+  `FormSection`, `FieldGrid`,
   `Callout`, `FormActions`, `StatusBadge`, `Stat`, `EmptyState`.
+- `global/components/page-tabs.tsx` — `PageTabs` (label, tabs, current, hrefFor): tabs as
+  links, one URL each (`?tab=`), `aria-current`, scrolls sideways on phones.
+  Life vest and Settings use it; each page has `_lib/tabs.ts` + `toXTab`.
+- `global/components/tour/` — the guided app tour: `TourProvider` (wrap the
+  signed-in app; `autoOpen` for a browser that hasn't seen it, `onSeen` = a
+  server action that sets the `cc-tour-seen` cookie), `TourButton` (sidebar
+  and Settings) and `useTour().open()`. It dims the page, rings a target and
+  navigates between pages. Steps live in `global/lib/tour.ts` (`TOUR_STEPS`:
+  page `href`, `targets`, text): edit them when a feature changes. A step
+  points at an element with a `data-tour="name"` attribute (sidebar `nav`,
+  `mobile-nav`, every `PageHeader` as `page-header`, `PageTabs` as
+  `page-tabs`, `add-client`, `reports`, `tour-button`). Only target things
+  that exist for a brand-new account (headers, buttons, tabs), never data
+  rows. Card placement is `global/lib/tour-layout.ts`. Seen-state is a
+  cookie, not a column.
 - `global/hooks/use-is-active.ts` — which nav link is current.
 - `global/hooks/use-set-search-param.ts` — `setParam(key, value)` for
   filters that live in the URL. Changing a filter drops `?page=`.
@@ -99,6 +116,11 @@ time, extract it instead. Known building blocks:
 - `global/lib/floor.ts` — `calculateFloorCents`, `floorBreakdown`, `sumExpenses`.
 - `global/lib/billing.ts` — `monthlyCents`, `dueDateInMonth`,
   `monthlyRevenueCents`, `revenueByClient`, `scheduleForMonth`, `scheduleTotals`.
+- `global/lib/effective-payments.ts` — `effectivePayments(...)`: real payment
+  rows plus a stand-in for every assumed-paid payment (payments count as paid
+  on their due date). Use it to add up money in (reports, history, a client's
+  payments); use raw rows for service changes and CSV export. `loadBusiness`
+  returns it as `received`.
 - `global/lib/payment-status.ts` — payment status labels and badge tones.
 - `global/lib/lead-stages.ts` — stages, open stages, `daysInStage`, `isStale`.
 - `app/(app)/_lib/earlier-overdue.ts` — unpaid payments from recent months.
@@ -108,7 +130,7 @@ time, extract it instead. Known building blocks:
 - `global/hooks/use-action-button.ts` — `useActionButton` for one-click
   actions (Skip, Finish, Mark paid, Delete).
 - `global/lib/schemas/fields.ts` — shared zod fields (`money`,
-  `positiveMoney`, `requiredText`, `optionalEmail`, `intervalMonths`, …).
+  `positiveMoney`, `requiredText`, `optionalEmail`, `intervalMonths`, `billingDay`, …).
 - `global/lib/schemas/floor.ts`, `schemas/client.ts`, `schemas/business.ts`
   (`businessFields`, `timezoneField`) — schemas used by more than one feature.
   `fields.ts` also has `optionalPhone` (stored as digits, signup's rule).
@@ -124,6 +146,10 @@ time, extract it instead. Known building blocks:
   save by `global/lib/custom-costs.ts` (`planCustomCostSync`).
 - `global/lib/save-floor.ts`, `create-clients.ts` — server-only writes
   shared by more than one action.
+- `global/components/payments` — `RecordPaymentButton` (one-off payment
+  dialog: Money passes a client list, a client page passes its id) and
+  `ReceivedFields` (amount + date paid). `global/lib/schemas/payment.ts`
+  and `global/lib/record-payment.ts` (`saveOneOffPayment`, server-only).
 - `global/lib/parse-csv.ts` — CSV file → headers + rows.
 - `global/components/button-link.tsx` — `ButtonLink`, `IconLink`: Mantine
   buttons that navigate. **Server components must use these, never
@@ -149,12 +175,25 @@ time, extract it instead. Known building blocks:
   segmented filter, applied through the theme. Secondary buttons use
   `color="ink"` (warm brown), never Mantine's `"dark"`.
 - `global/lib/themes.ts` + `global/styles/themes.css` + `theme-studio.css`
-  — color themes (Studio, the default; Harbor, Harbor deep, Harbor night). A
+  + `theme-ink-paper.css` — color themes (Studio, the default; Harbor, Harbor
+  deep, Harbor night; Ink and Paper: the night-blue page with solid black or
+  white cards, Paper sharing Studio's white-card palette). A
   theme is one `[data-theme]` block of the same CSS variables; components
   never check which theme is on. New colors go in every theme block. Check
   contrast in each theme (on the glass, for the Harbor ones). Studio styles
   the sidebar and tab bar through their `app-nav` class and hides all
   but one background blob through `app-background`.
+- `global/components/report/` — `ReportLayout` (title, businessName,
+  period, generatedOn, csvHref?, controls?: the toolbar never prints),
+  `ReportSection` (title, description?), `ReportTable` (caption, columns
+  `{label, align?}`, rows, totals?, emptyText?) and `PrintButton` ("Download
+  PDF" = the print window's Save as PDF; no PDF library). Every report lives
+  under `app/(app)/reports/<name>/` and is listed in
+  `reports/_lib/report-list.ts`. `global/styles/print.css` makes any page
+  plain paper in print, in every theme (`.no-print` hides an element).
+- `global/lib/to-csv.ts` (`toCsv`) and `global/lib/csv-response.ts`
+  (`csvResponse(filename, csv)`) — every CSV download (Settings export,
+  report CSVs, each a read-only GET route handler).
 - `global/lib/client-status.ts` — client status labels and badge tones.
 - `app/(app)/_lib/load-business.ts` — loads org, clients, services,
   payments, expenses, floor and revenue for the money views.

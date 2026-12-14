@@ -7,10 +7,10 @@ import { ProfileForm } from "./profile-form";
 
 /** The Your profile panel once loaded. A client section: it's a form. */
 export function ProfileSection({ viewPromise }: { viewPromise: Promise<SettingsView> }) {
-  const { profile, email } = use(viewPromise);
+  const { profile } = use(viewPromise);
   return (
     <GlassPanel title="Your profile" description="Just for you; clients never see this.">
-      <ProfileForm initialValues={profile} email={email} />
+      <ProfileForm initialValues={profile} />
     </GlassPanel>
   );
 }

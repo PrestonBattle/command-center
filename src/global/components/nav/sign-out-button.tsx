@@ -1,5 +1,6 @@
 import { IconLogout } from "@tabler/icons-react";
 import { logout } from "@/app/auth/actions/logout";
+import { NAV_ACTION_CLASS } from "./nav-item-class";
 
 /**
  * A form, not a click handler: the server action works without JavaScript
@@ -11,11 +12,8 @@ export function SignOutButton({ compact = false }: { compact?: boolean }) {
       <button
         type="submit"
         aria-label={compact ? "Sign out" : undefined}
-        className={[
-          "group flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm",
-          "text-[var(--text-muted)] transition-colors hover:bg-[var(--accent)]/8 hover:text-[var(--bad)]",
-          "focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
-        ].join(" ")}
+        // Same look as Help, except the hover turns --bad: it ends the session. The shared class leaves hover colour to each link.
+        className={`${NAV_ACTION_CLASS} hover:text-[var(--bad)]`}
       >
         <IconLogout size={18} stroke={1.6} aria-hidden className="shrink-0" />
         {!compact && "Sign out"}

@@ -1,6 +1,7 @@
 import { matchesQuery } from "@/global/lib/search";
 import { isServiceActive, monthlyCents } from "@/global/lib/billing";
 import type { ClientRow, ClientServiceRow, ContactRow } from "@/global/types/supabase/types";
+import { hasTag, type TagChip } from "./client-tags";
 
 /** What a client card shows. */
 export type ClientSummary = {
@@ -11,6 +12,7 @@ export type ClientSummary = {
   email: string | null;
   phone: string | null;
   monthlyCents: number;
+  tags: TagChip[];
 };
 
 /** Joins clients with their primary contact and active-service total. */
@@ -19,6 +21,7 @@ export function summarizeClients(
   contacts: ContactRow[],
   services: ClientServiceRow[],
   today: string,
+  tags: Map<string, TagChip[]> = new Map(),
 ): ClientSummary[] {
   const primary = new Map(contacts.filter((c) => c.is_primary).map((c) => [c.client_id, c]));
   const monthly = new Map<string, number>();
@@ -35,11 +38,14 @@ export function summarizeClients(
       email: primary.get(c.id)?.email ?? null,
       phone: primary.get(c.id)?.phone ?? null,
       monthlyCents: monthly.get(c.id) ?? 0,
+      tags: tags.get(c.id) ?? [],
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** Keeps clients whose name or email contains the query and whose status matches. */
-export function filterClients(list: ClientSummary[], query: string, status: string): ClientSummary[] {
-  return list.filter((c) => (status === "all" || c.status === status) && matchesQuery(query, [c.name, c.email]));
+/** Keeps clients whose name or email contains the query, whose status matches and who have the ?tag= tag. */
+export function filterClients(list: ClientSummary[], query: string, status: string, tag = ""): ClientSummary[] {
+  return list.filter(
+    (c) => (status === "all" || c.status === status) && hasTag(c.tags, tag) && matchesQuery(query, [c.name, c.email]),
+  );
 }

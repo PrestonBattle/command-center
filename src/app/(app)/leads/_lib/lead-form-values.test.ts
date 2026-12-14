@@ -26,7 +26,15 @@ describe("toLeadFormValues", () => {
       email: "hi@acme.test",
       phone: "",
       estimated_monthly: 1250.5,
+      source_id: "",
+      new_source: "",
     });
+  });
+
+  it("asks for a name when the source is new", () => {
+    const result = leadSchema.safeParse({ ...toLeadFormValues(LEAD), source_id: "new" });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].path).toEqual(["new_source"]);
   });
 
   it("round-trips through the schema back to the same cents", () => {

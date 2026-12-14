@@ -1,8 +1,11 @@
+import { IconFileText } from "@tabler/icons-react";
+import { ButtonLink } from "@/global/components/button-link";
 import { PageHeader } from "@/global/components/layout";
+import { PageTabs } from "@/global/components/page-tabs";
+import { navIconFor } from "@/global/config/config";
 import { CostsTab } from "./_components/costs-tab";
 import { DashboardTab } from "./_components/dashboard-tab";
-import { LifeVestTabs } from "./_components/life-vest-tabs";
-import { toLifeVestTab } from "./_lib/tabs";
+import { LIFE_VEST_TABS, lifeVestTabHref, toLifeVestTab } from "./_lib/tabs";
 import { getLifeVestView } from "./_server/queries";
 
 type Props = { searchParams: Promise<{ tab?: string }> };
@@ -14,8 +17,17 @@ export default async function LifeVestPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageHeader title="Life vest" description="Your floor, and what would sink it." />
-      <LifeVestTabs current={tab} />
+      <PageHeader
+        title="Life vest"
+        icon={navIconFor("/life-vest")}
+        description="Your floor, and what would sink it."
+        actions={
+          <ButtonLink href="/reports/life-vest" leftSection={<IconFileText size={16} aria-hidden />}>
+            Download report
+          </ButtonLink>
+        }
+      />
+      <PageTabs label="Life vest sections" tabs={LIFE_VEST_TABS} current={tab} hrefFor={lifeVestTabHref} />
       {tab === "costs" ? <CostsTab viewPromise={viewPromise} /> : <DashboardTab viewPromise={viewPromise} />}
     </>
   );

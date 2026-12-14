@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, TextInput } from "@mantine/core";
+import { IconComponents } from "@tabler/icons-react";
 import { useState } from "react";
 import { BackButton } from "@/global/components/back-button";
 import { FloorForm } from "@/global/components/floor/floor-form";
@@ -9,10 +10,14 @@ import { InfoTip } from "@/global/components/info-tip";
 import { IntervalSelect, MoneyInput, PercentInput, SearchInput } from "@/global/components/inputs";
 import { Callout, EmptyState, FieldGrid, FormSection, PageHeader, Stat, StatusBadge } from "@/global/components/layout";
 import { Pager } from "@/global/components/pager";
+import { PageTabs } from "@/global/components/page-tabs";
 import { Stepper } from "@/global/components/stepper/stepper";
+import { TourButton } from "@/global/components/tour/tour-button";
+import { TourProvider } from "@/global/components/tour/tour-provider";
 import type { ActionResult } from "@/global/lib/action-result";
 import type { FloorFormValues } from "@/global/lib/schemas/floor";
 import { LoadingShowcase } from "./_components/loading-showcase";
+import { ReportShowcase } from "./_components/report-showcase";
 
 /* Sample data only: /dev never touches the database. */
 const SAMPLE_FLOOR: FloorFormValues = {
@@ -47,7 +52,7 @@ export default function ComponentsShowcase() {
   return (
     <div className="flex flex-col gap-8">
       <BackButton href="/dev" text="Dev" className="self-start" />
-      <PageHeader title="Components" description="Shared building blocks, with sample data." actions={<Button>Primary action</Button>} />
+      <PageHeader title="Components" icon={<IconComponents size={20} stroke={1.6} />} description="Shared building blocks, with sample data." actions={<Button>Primary action</Button>} />
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Stat label="Collected this month" value="$3,500" hint="of $5,250 expected" />
@@ -90,11 +95,23 @@ export default function ComponentsShowcase() {
             <p className="text-sm text-[var(--text-muted)]">Sections group fields and can show a running total.</p>
           </FormSection>
           <EmptyState title="No clients yet" description="Add the people who pay you, and what they pay." action={<Button>Add client</Button>} />
+          <PageTabs
+            label="Example sections"
+            tabs={[{ id: "one", label: "Business" }, { id: "two", label: "Account" }, { id: "three", label: "Appearance" }, { id: "four", label: "Data" }]}
+            current="two"
+            hrefFor={() => "/dev/components"}
+          />
+          {/* The tour opens from this button (in the app it also opens by itself on a first visit). */}
+          <TourProvider autoOpen={false} onSeen={async () => ({ ok: true })}>
+            <div className="w-56"><TourButton /></div>
+          </TourProvider>
           <Pager page={2} pageCount={9} summary="51–100 of 403 clients" prevHref="/dev/components" nextHref="/dev/components" />
         </GlassPanel>
       </div>
 
       <LoadingShowcase />
+
+      <ReportShowcase />
 
       <FloorForm
         header={<h2 className="font-display text-2xl font-bold">FloorForm (onboarding and Life vest)</h2>}

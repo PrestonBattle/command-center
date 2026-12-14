@@ -1,8 +1,12 @@
+import { IconFileText } from "@tabler/icons-react";
+import { ButtonLink } from "@/global/components/button-link";
 import { PageHeader } from "@/global/components/layout";
+import { navIconFor } from "@/global/config/config";
 import { SectionBoundary } from "@/global/components/section-boundary";
 import { AttentionSection } from "./_components/attention-section";
 import { AttentionSkeleton } from "./_components/attention-skeleton";
 import { DashboardStats } from "./_components/dashboard-stats";
+import { PaymentChecksSection } from "./_components/payment-checks-section";
 import { PaymentsSection } from "./_components/payments-section";
 import { PaymentsSkeleton } from "./_components/payments-skeleton";
 import { SnapshotSection } from "./_components/snapshot-section";
@@ -21,7 +25,21 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageHeader title={title} description="Here's where things stand this month." />
+      <PageHeader
+        title={title}
+        icon={navIconFor("/")}
+        description="Here's where things stand this month."
+        // Reports isn't in the nav (the phone tab bar is full), so it's linked here and in Settings.
+        actions={(
+          <ButtonLink href="/reports" data-tour="reports" leftSection={<IconFileText size={16} aria-hidden />}>
+            Reports
+          </ButtonLink>
+        )}
+      />
+      {/* No skeleton: it's usually empty, and a placeholder that vanishes would make the page jump. */}
+      <SectionBoundary skeleton={null} errorMessage="Couldn't load payments to check.">
+        <PaymentChecksSection businessPromise={businessPromise} />
+      </SectionBoundary>
       <SectionBoundary skeleton={<StatsSkeleton />} errorMessage="Couldn't load this month's numbers.">
         <DashboardStats businessPromise={businessPromise} pipelinePromise={pipelinePromise} />
       </SectionBoundary>

@@ -7,8 +7,8 @@ import { ClientCard } from "./client-card";
 
 type Props = {
   viewPromise: Promise<ClientsView>;
-  /** The current ?q= and ?status=, kept on the page links. */
-  params: { q: string; status: string };
+  /** The current ?q=, ?status= and ?tag=, kept on the page links. */
+  params: { q: string; status: string; tag: string };
 };
 
 /**
@@ -28,7 +28,7 @@ export async function ClientsSection({ viewPromise, params }: Props) {
   }
 
   // "all" is the default status, so it stays out of the links.
-  const linkParams = { q: params.q, status: params.status === "all" ? "" : params.status };
+  const linkParams = { q: params.q, status: params.status === "all" ? "" : params.status, tag: params.tag };
   const href = (page: number) => pageHref("/clients", linkParams, page);
   return (
     <>

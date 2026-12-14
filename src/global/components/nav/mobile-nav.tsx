@@ -14,7 +14,7 @@ export function MobileNav() {
 
   return (
     <Glass className="app-nav fixed inset-x-3 bottom-3 z-20 rounded-3xl sm:hidden">
-      <nav aria-label="Main">
+      <nav aria-label="Main" data-tour="mobile-nav">
         {/* One column per APPCONFIG.navbar item; update if the list changes. */}
         <ul className="grid grid-cols-6">
           {APPCONFIG.navbar.map((link) => {

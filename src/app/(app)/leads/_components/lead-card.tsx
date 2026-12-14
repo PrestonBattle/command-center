@@ -10,6 +10,7 @@ import { useActionButton } from "@/global/hooks/use-action-button";
 import { formatCents } from "@/global/lib/money";
 import type { LeadRow, LeadStage } from "@/global/types/supabase/types";
 import { convertLead, updateLead } from "../actions";
+import { useLeadSources } from "../_hooks/use-lead-sources";
 import { toLeadFormValues } from "../_lib/lead-form-values";
 import { DragHandle } from "./drag-handle";
 import { LeadFormDialog } from "./lead-form-dialog";
@@ -24,6 +25,8 @@ type Props = { lead: LeadRow; days: number; stale: boolean; onMove: (leadId: str
  */
 export function LeadCard({ lead, days, stale, onMove }: Props) {
   const convert = useActionButton(convertLead);
+  const sources = useLeadSources();
+  const source = sources.find((s) => s.id === lead.source_id);
   const [editing, { open: edit, close: stopEditing }] = useDisclosure(false);
   // A lead that became a client is history: it can't be dragged, moved or
   // deleted (the server refuses too). Ending the work happens on the client.
@@ -61,6 +64,7 @@ export function LeadCard({ lead, days, stale, onMove }: Props) {
             broken mid-word is harder to read than a shortened one. */}
         {lead.contact_name && <p className="truncate text-sm text-[var(--text-muted)]">{lead.contact_name}</p>}
         {lead.email && <p className="truncate text-sm text-[var(--text-muted)]" title={lead.email}>{lead.email}</p>}
+        {source && <p className="truncate text-sm text-[var(--text-muted)]">From {source.name}</p>}
         {/* Stale gets its own line: next to the name it collided with long
             names in narrow columns. Badge word + days, never color alone. */}
         {stale ? (
@@ -91,6 +95,7 @@ export function LeadCard({ lead, days, stale, onMove }: Props) {
         initialValues={toLeadFormValues(lead)}
         action={(values) => updateLead({ ...values, leadId: lead.id })}
         submitLabel="Save changes"
+        sources={sources}
       />
     </li>
   );

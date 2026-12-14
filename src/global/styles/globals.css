@@ -13,6 +13,10 @@
 @import "./themes.css";
 /* Studio: solid workspace surfaces instead of glass. */
 @import "./theme-studio.css";
+/* Ink and Paper: night-blue page, flat black or white cards. */
+@import "./theme-ink-paper.css";
+/* Print and Save as PDF: plain paper in every theme. Last, so it wins. */
+@import "./print.css";
 
 
 :root {
@@ -47,6 +51,10 @@
   /* Loading placeholders: visible on glass, quieter than any real text. */
   --skeleton: rgb(28 49 66 / 0.09);
   --pill-shadow: 0 1px 3px rgb(28 49 66 / 0.15);
+
+  /* Charts: bars and a reference line. 3:1+ against the card in each theme. */
+  --chart-bar: #4f7690;
+  --chart-floor: #1c2b36;
 
   /* Glass. Consumed by global/components/glass/style.css. */
   --glass-tint: #ffffff;

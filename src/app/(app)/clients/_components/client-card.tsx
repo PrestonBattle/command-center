@@ -4,6 +4,7 @@ import { StatusBadge } from "@/global/components/layout";
 import { clientStatusMeta } from "@/global/lib/client-status";
 import { formatCents } from "@/global/lib/money";
 import type { ClientSummary } from "../_lib/client-summaries";
+import { ClientTagLinks } from "./client-tag-links";
 
 /** First letters of the first two words: "Harbor Dental" → "HD". */
 const initials = (name: string) =>
@@ -34,6 +35,7 @@ export function ClientCard({ client }: { client: ClientSummary }) {
           {formatCents(client.monthlyCents)}
           <span className="font-sans text-sm font-medium text-[var(--text-muted)]"> /mo</span>
         </p>
+        <ClientTagLinks tags={client.tags} />
         {(client.email || client.phone) && (
           <div className="relative z-10 flex flex-col gap-0.5 text-sm">
             {client.email && <a href={`mailto:${client.email}`} className="truncate text-[var(--text-muted)] hover:underline">{client.email}</a>}

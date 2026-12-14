@@ -2,6 +2,7 @@
 
 import { use } from "react";
 import type { LeadsView } from "../_server/queries";
+import { LeadSourcesContext } from "../_hooks/use-lead-sources";
 import { LeadBoard } from "./lead-board";
 
 type Props = {
@@ -16,5 +17,9 @@ type Props = {
  */
 export function LeadsSection({ viewPromise, query }: Props) {
   const view = use(viewPromise);
-  return <LeadBoard key={query} columns={view.columns} today={view.today} searching={Boolean(query)} />;
+  return (
+    <LeadSourcesContext value={view.sources}>
+      <LeadBoard key={query} columns={view.columns} today={view.today} searching={Boolean(query)} />
+    </LeadSourcesContext>
+  );
 }

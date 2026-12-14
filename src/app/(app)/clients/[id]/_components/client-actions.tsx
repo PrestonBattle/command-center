@@ -1,7 +1,8 @@
 "use client";
 
 import { Select } from "@mantine/core";
-import { IconTrash } from "@tabler/icons-react";
+import { IconFileText, IconTrash } from "@tabler/icons-react";
+import { ButtonLink } from "@/global/components/button-link";
 import { ConfirmButton } from "@/global/components/confirm-button";
 import { useActionButton } from "@/global/hooks/use-action-button";
 import { CLIENT_STATUSES } from "@/global/lib/client-status";
@@ -11,7 +12,7 @@ import { EditClientButton } from "./edit-client-button";
 
 type Props = { client: Pick<ClientRow, "id" | "name" | "status" | "website" | "signed_on" | "notes"> };
 
-/** Status picker, Edit details and Delete, in the page header. */
+/** Status picker, Statement, Edit details and Delete, in the page header. */
 export function ClientActions({ client }: Props) {
   const { id: clientId, name: clientName, status } = client;
   const update = useActionButton(updateClientStatus);
@@ -28,6 +29,9 @@ export function ClientActions({ client }: Props) {
         onChange={(v) => v && update.run({ clientId, status: v })}
         className="w-40"
       />
+      <ButtonLink href={`/reports/client/${clientId}`} variant="light" color="ink" leftSection={<IconFileText size={16} aria-hidden />}>
+        Statement
+      </ButtonLink>
       <EditClientButton client={client} />
       <ConfirmButton
         danger

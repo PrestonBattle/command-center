@@ -4,6 +4,8 @@ import { DEFAULT_THEME, toThemeId } from "./themes";
 describe("toThemeId", () => {
   it("keeps a known theme", () => {
     expect(toThemeId("harbor-night")).toBe("harbor-night");
+    expect(toThemeId("ink")).toBe("ink");
+    expect(toThemeId("paper")).toBe("paper");
   });
 
   it("falls back to the default for anything else", () => {

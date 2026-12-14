@@ -47,6 +47,17 @@ export const optionalEmail = z.preprocess(
   z.email("Enter a valid email").trim().toLowerCase().optional(),
 );
 
+/** The day of the month a payment is due (1–31), or undefined when blank. */
+export const billingDay = z.preprocess(
+  blankToUndefined,
+  z.coerce
+    .number({ error: "Enter a day from 1 to 31" })
+    .int("Whole days only")
+    .min(1, "Pick a day from 1 to 31")
+    .max(31, "Pick a day from 1 to 31")
+    .optional(),
+);
+
 /** Months between payments: 1–24, defaulting to monthly. */
 export const intervalMonths = z.preprocess(
   blankToUndefined,
