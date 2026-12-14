@@ -37,7 +37,11 @@ export async function updateSession(request: NextRequest) {
   const isDevRoute =
   process.env.NODE_ENV === 'development' && pathname.startsWith('/dev');
 
-  if (!user && !isAuthRoute && !isDevRoute) {
+  // Legal pages must be readable before signing up. Exact matches only, so
+  // nothing nested under them becomes public by accident.
+  const isPublicRoute = pathname === '/terms' || pathname === '/privacy';
+
+  if (!user && !isAuthRoute && !isDevRoute && !isPublicRoute) {
     const url = request.nextUrl.clone();
     url.pathname = '/auth/login';
     return NextResponse.redirect(url);
