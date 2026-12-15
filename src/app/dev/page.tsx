@@ -24,6 +24,11 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
     title: "Glass panel",
     description: "GlassPanel variants with sample data",
   },
+  {
+    href: "/dev/emails",
+    title: "Emails",
+    description: "The weekly and monthly emails, HTML and plain text",
+  },
 ];
 
 /** Dev-only index of component showcases. 404s in production (see layout). */

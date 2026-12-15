@@ -25,3 +25,11 @@ export function daysInStage(lead: Pick<LeadRow, "stage_changed_at">, today: stri
 export function isStale(lead: Pick<LeadRow, "stage" | "stage_changed_at">, today: string): boolean {
   return OPEN_STAGES.includes(lead.stage) && daysInStage(lead, today) >= STALE_AFTER_DAYS;
 }
+
+/** Open leads that haven't moved in STALE_AFTER_DAYS, with how long. Dashboard and weekly email. */
+export function staleLeads(
+  leads: Pick<LeadRow, "name" | "stage" | "stage_changed_at">[],
+  today: string,
+): { name: string; days: number }[] {
+  return leads.filter((l) => isStale(l, today)).map((l) => ({ name: l.name, days: daysInStage(l, today) }));
+}

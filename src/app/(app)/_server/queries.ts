@@ -2,13 +2,13 @@ import "server-only";
 
 import { getCurrentOrg, getDataLayer } from "@/global/data";
 import { getCurrentMember } from "@/global/data/user";
-import { paymentsToCheck, revenueByClient, scheduleForMonth, scheduleTotals, type ScheduledPayment } from "@/global/lib/billing";
-import { addMonths, todayIso } from "@/global/lib/dates";
+import { revenueByClient, scheduleTotals, type ScheduledPayment } from "@/global/lib/billing";
+import { todayIso } from "@/global/lib/dates";
 import { sumExpenses } from "@/global/lib/floor";
-import { daysInStage, isStale, OPEN_STAGES } from "@/global/lib/lead-stages";
-import { earlierOverdue } from "../_lib/earlier-overdue";
+import { OPEN_STAGES, staleLeads } from "@/global/lib/lead-stages";
 import { greeting, hourIn } from "../_lib/greeting";
 import { loadBusiness } from "../_lib/load-business";
+import { monthMoney } from "../_lib/month-money";
 
 /** The money side of the dashboard: this month's schedule and the Snapshot's inputs. */
 export type BusinessView = {
@@ -53,20 +53,15 @@ export async function getGreetingTitle(): Promise<string> {
 /** This month's money and the Snapshot's inputs. Shared by three sections. */
 export async function getBusinessView(): Promise<BusinessView> {
   const data = await loadBusiness();
-  const scheduleInput = { today: data.today, clients: data.clients, services: data.services, payments: data.payments };
-  const rows = scheduleForMonth({ ...scheduleInput, month: data.thisMonth });
+  const money = monthMoney({ today: data.today, clients: data.clients, services: data.services, payments: data.payments });
   const { personalCents, businessCents } = sumExpenses(data.expenses);
   const topClient = revenueByClient(data.clients, data.services, data.today)[0];
 
   return {
-    totals: scheduleTotals(rows),
-    overdue: [...earlierOverdue(data.thisMonth, scheduleInput), ...rows.filter((r) => r.status === "overdue")],
-    upcoming: rows.filter((r) => r.status !== "paid"),
-    // The ask window can reach back into last month (14 days).
-    toCheck: paymentsToCheck(
-      [...scheduleForMonth({ ...scheduleInput, month: addMonths(data.thisMonth, -1) }), ...rows],
-      data.today,
-    ),
+    totals: money.totals,
+    overdue: money.overdue,
+    upcoming: money.rows.filter((r) => r.status !== "paid"),
+    toCheck: money.toCheck,
     floorCents: data.floorCents,
     clientCount: data.clients.length,
     snapshot: {
@@ -90,6 +85,6 @@ export async function getPipelineView(): Promise<PipelineView> {
   return {
     openCount: open.length,
     pipelineCents: open.reduce((t, l) => t + (l.estimated_monthly_cents ?? 0), 0),
-    staleLeads: open.filter((l) => isStale(l, today)).map((l) => ({ name: l.name, days: daysInStage(l, today) })),
+    staleLeads: staleLeads(open, today),
   };
 }

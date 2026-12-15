@@ -111,6 +111,17 @@ time, extract it instead. Known building blocks:
   `fetch`, needs `RESEND_API_KEY`), message built by `global/lib/feedback-email.ts`,
   form schema `global/lib/schemas/feedback.ts`, state in `use-feedback-form.ts`.
   Nothing is stored; the support inbox is the record.
+- `global/lib/emails/` — emails to the account owner. `renderEmail(content)`
+  turns one `EmailContent` (sections of lines, a button, a footer with
+  settings and unsubscribe links) into `{ subject, text, html }`, so the
+  plain-text and HTML versions always match. Colors are hex in
+  `email-html.ts` (`EMAIL_COLORS`: email clients ignore CSS variables) and
+  every typed value goes through `escapeHtml`. `buildWeeklyDigest` is the
+  Monday email; its input comes from `app/(app)/_lib/weekly-digest-input.ts`
+  (`weeklyDigestInput(rows, links)`), which reuses the dashboard's rules:
+  `monthMoney` (`app/(app)/_lib/month-money.ts`: schedule, totals, overdue,
+  to-check) and `attentionItems`. `sendEmail` takes an optional `html`.
+  See them at `/dev/emails`.
 - `global/hooks/use-is-active.ts` — which nav link is current.
 - `global/hooks/use-set-search-param.ts` — `setParam(key, value)` for
   filters that live in the URL. Changing a filter drops `?page=`.
@@ -129,7 +140,8 @@ time, extract it instead. Known building blocks:
   payments); use raw rows for service changes and CSV export. `loadBusiness`
   returns it as `received`.
 - `global/lib/payment-status.ts` — payment status labels and badge tones.
-- `global/lib/lead-stages.ts` — stages, open stages, `daysInStage`, `isStale`.
+- `global/lib/lead-stages.ts` — stages, open stages, `daysInStage`, `isStale`,
+  `staleLeads(leads, today)`.
 - `app/(app)/_lib/earlier-overdue.ts` — unpaid payments from recent months.
 - `global/lib/dates.ts` — "YYYY-MM-DD" helpers, month params, formatting.
 - `global/hooks/use-action-form.ts` — `useActionForm`: Mantine form + the

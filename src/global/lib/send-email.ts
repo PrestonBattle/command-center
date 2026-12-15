@@ -2,12 +2,13 @@ import "server-only";
 
 import { logWarn } from "./log/log";
 
-/** One plain-text email. */
+/** One email: plain text always, HTML too when there's a designed version. */
 export type OutgoingEmail = {
   from: string;
   to: string;
   subject: string;
   text: string;
+  html?: string;
   replyTo?: string;
 };
 
@@ -34,6 +35,7 @@ export async function sendEmail(email: OutgoingEmail): Promise<void> {
       to: [email.to],
       subject: email.subject,
       text: email.text,
+      html: email.html,
       reply_to: email.replyTo,
     }),
     // A stuck email service shouldn't leave the dialog spinning forever.
