@@ -65,7 +65,7 @@ Defaults, until Preston changes them:
 
 ### Preston's (scheduled job, cross-account access, schema)
 
-- [ ] **E3 · Sending job** · `preston` · after E1, E2
+- [x] **E3 · Sending job** · `preston` · after E1, E2
   - Columns on `org`: `weekly_digest` and `monthly_report` (boolean,
     default true) and `last_digest_on` / `last_monthly_on` (date) so a
     retry or overlapping run never sends twice. Schema change.
