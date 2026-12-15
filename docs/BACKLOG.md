@@ -49,7 +49,7 @@ Defaults, until Preston changes them:
   optional `html`. Tests for the builder, and a `/dev` page that renders the
   email with sample data.
 
-- [ ] **E2 · Monthly report email content** · `ready` · after E1
+- [x] **E2 · Monthly report email content** · `ready` · after E1
   `buildMonthlyEmail(report)` from the existing `buildMonthlyReport` output:
   collected vs expected, floor coverage, one-offs, unpaid, leads won, and a
   link to `/reports/monthly?month=…` for the full printable report. Same

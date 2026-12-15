@@ -1,3 +1,4 @@
+import type { MonthlyEmailInput } from "@/global/lib/emails/monthly-email";
 import type { WeeklyDigestInput } from "@/global/lib/emails/weekly-digest";
 
 /* Sample data only: /dev never touches the database or sends anything. */
@@ -32,4 +33,25 @@ export const SAMPLE_QUIET_WEEK: WeeklyDigestInput = {
   expectedCents: 700_000,
   toCheck: [],
   attention: [],
+};
+
+/** November, a bit above the floor, with a one-off, a missed payment and a won lead. */
+export const SAMPLE_MONTH: MonthlyEmailInput = {
+  businessName: "Nora Studio",
+  firstName: "Nora",
+  month: { year: 2026, month: 11 },
+  report: {
+    expectedCents: 1_150_000,
+    receivedCents: 1_060_000,
+    collectedPercent: 92,
+    floorCents: 980_000,
+    vsFloorCents: 80_000,
+    assumedCount: 3,
+    oneOffs: [{ paidOn: "2026-11-18", clientName: "Juniper Events", amountCents: 150_000 }],
+    leadsWon: [{ name: "Granite CPA", monthlyCents: 120_000 }],
+    leadsNew: 4,
+  },
+  unpaid: [{ clientName: "Cedar Yoga", serviceName: "Retainer", amountCents: 90_000, dueOn: "2026-11-28" }],
+  appUrl: APP_URL,
+  unsubscribeUrl: UNSUBSCRIBE_URL,
 };
