@@ -2,7 +2,10 @@
  * The color themes. Each id matches a `[data-theme]` block in
  * global/styles/themes.css, theme-studio.css or theme-ink-paper.css; Harbor is the plain `:root`
  * values in globals.css. Studio is the default (Dec 11: Preston wanted a
- * workspace feel over glass); the Harbor themes stay selectable.
+ * workspace feel over glass). For launch (Dec 14) the picker offers only
+ * Studio, Harbor and Ink. Harbor deep, Harbor night and Paper are off the
+ * list but their CSS blocks stay, so one line here brings any of them back;
+ * a device still set to one of them falls back to Studio.
  * Swatches are only for the picker's preview chips.
  */
 export const THEMES = [
@@ -19,28 +22,10 @@ export const THEMES = [
     swatches: ["#DCE6EC", "#F5E6E4", "#2C4D63"],
   },
   {
-    id: "harbor-deep",
-    label: "Harbor deep",
-    description: "Light mist page with deep harbor-blue cards.",
-    swatches: ["#EEF3F6", "#1A3348", "#CDB78E"],
-  },
-  {
-    id: "harbor-night",
-    label: "Harbor night",
-    description: "Deep ink and midnight, with champagne accents.",
-    swatches: ["#1C2B36", "#2C4D63", "#CDB78E"],
-  },
-  {
     id: "ink",
     label: "Ink",
     description: "Harbor night blue with clean black cards and white buttons.",
     swatches: ["#1C3142", "#0A0A0B", "#FFFFFF"],
-  },
-  {
-    id: "paper",
-    label: "Paper",
-    description: "Harbor night blue with clean white cards and black buttons.",
-    swatches: ["#1C3142", "#FFFFFF", "#18181B"],
   },
 ] as const;
 
