@@ -1,0 +1,67 @@
+/*
+ * Buttons and the segmented filter. Applied once through the theme in
+ * mantine-theme.ts. Unlayered, so it beats Mantine's layered defaults.
+ */
+
+/*
+ * Compact buttons keep tables and cards tidy with a mouse, but are ~26px
+ * tall -- too small for a thumb. On touch screens every button and icon
+ * button grows to the 44px minimum.
+ */
+@media (pointer: coarse) {
+  .touchTarget {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* The status filter on Clients: a glass track with a white pill, not
+   Mantine's grey. */
+.segmentedRoot {
+  background: var(--surface-inset);
+  border: 1px solid var(--divider);
+}
+
+.segmentedLabel {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.segmentedLabel[data-active] {
+  color: var(--text);
+}
+
+.segmentedIndicator {
+  background: var(--glass-tint);
+  box-shadow: var(--pill-shadow);
+}
+
+/* Choice cards (Radio.Card), e.g. the theme picker: a light inset tile that
+   gets an accent ring when chosen. The ring is 2px so "checked" doesn't rely
+   on a color change alone; the radio dot inside says it too. */
+.radioCard {
+  background: var(--surface-inset);
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.radioCard[data-checked] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.radioCard:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Notifications ("Saved", "Couldn't move …"): theme text colors instead of
+   Mantine's grey, which was 3.3:1 on white. */
+.notificationTitle {
+  color: var(--text);
+}
+
+.notificationDescription {
+  color: var(--text-muted);
+}

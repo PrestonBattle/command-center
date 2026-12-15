@@ -1,0 +1,35 @@
+@layer components {
+  /* Glass variables (--glass-*) live in global/styles/globals.css. */
+
+  .glass {
+    position: relative;
+    border-radius: var(--default-glass-radius);
+    isolation: isolate;
+    box-shadow: var(--glass-shadow, none);
+  }
+
+  .glass__background {
+    position: absolute;
+    inset: -1px;
+    z-index: -10;
+    pointer-events: none;
+    border-radius: inherit;
+    background: var(--glass-ring);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .glass__foreground {
+    position: absolute;
+    inset: 0;
+    z-index: -8;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+      linear-gradient(180deg, var(--glass-gloss) 0%, transparent 45%),
+      color-mix(in srgb, var(--glass-tint) var(--glass-tint-amount), transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(var(--glass-saturate, 100%));
+    backdrop-filter: blur(18px) saturate(var(--glass-saturate, 100%));
+    box-shadow: inset 0 1px 0 var(--glass-edge, transparent);
+  }
+}

@@ -1,26 +1,111 @@
+/*
+ * Layer order, declared before anything else so it can't be changed by
+ * import order: Mantine's styles sit below Tailwind's components and
+ * utilities, so a Tailwind class on a Mantine component always wins.
+ * Unlayered CSS (CSS modules) beats every layer.
+ */
+@layer theme, base, mantine, components, utilities;
+
 @import "tailwindcss";
+@import "@mantine/core/styles.layer.css";
+@import "@mantine/notifications/styles.layer.css";
+/* Harbor deep and Harbor night: overrides of the variables below. */
+@import "./themes.css";
+/* Studio: solid workspace surfaces instead of glass. */
+@import "./theme-studio.css";
+/* Ink and Paper: night-blue page, flat black or white cards. */
+@import "./theme-ink-paper.css";
+/* Print and Save as PDF: plain paper in every theme. Last, so it wins. */
+@import "./print.css";
+
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /*
+   * Harbor, the default theme. Every color in a component comes from one of
+   * these; themes.css overrides them for Harbor deep and Harbor night.
+   * Text shades are ink and harbor blue. Each holds 4.5:1 on the warmest
+   * spot behind light glass (the champagne blob, bottom right).
+   */
+  --text: #1c2b36; /* ink */
+  --text-muted: #2c4d63; /* harbor */
+  --text-faint: #3d5a6e;
+
+  /* Icons, active nav, focus, links. */
+  --accent: #2c4d63;
+  /* Text on a filled accent button. Themes with a light accent flip it. */
+  --on-accent: #ffffff;
+
+  /* Status colors carry meaning (paid / at risk / overdue). Not decoration. */
+  --ok: #1f6b45;
+  --warn: #7a5a1e;
+  --bad: #9b2c2c;
+
+  /* Inputs. The border is opaque so the field edge clears 3:1 on glass. */
+  --field-bg: rgb(255 255 255 / 0.6);
+  --field-bg-hover: rgb(255 255 255 / 0.8);
+  --field-border: #6b8396;
+
+  /* Surfaces inside cards: hairline dividers and inset tiles. */
+  --divider: rgb(28 49 66 / 0.12);
+  --surface-inset: rgb(255 255 255 / 0.5);
+  /* Loading placeholders: visible on glass, quieter than any real text. */
+  --skeleton: rgb(28 49 66 / 0.09);
+  --pill-shadow: 0 1px 3px rgb(28 49 66 / 0.15);
+
+  /* Charts: bars and a reference line. 3:1+ against the card in each theme. */
+  --chart-bar: #4f7690;
+  --chart-floor: #1c2b36;
+
+  /* Glass. Consumed by global/components/glass/style.css. */
+  --glass-tint: #ffffff;
+  --glass-tint-amount: 8%;
+  --glass-gloss: rgb(255 255 255 / 0.28);
+  --glass-saturate: 170%;
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --glass-shadow: 0 10px 40px -8px rgb(28 49 66 / 0.18), 0 2px 6px rgb(28 49 66 / 0.06);
+  --glass-ring: linear-gradient(160deg,
+      rgb(255 255 255 / 0.9),
+      rgb(255 255 255 / 0.25) 40%,
+      rgb(255 255 255 / 0.15) 70%,
+      rgb(255 255 255 / 0.6));
+
+  /* The blurred blobs behind everything (see Background), by position. */
+  --bg-base: #eef3f6; /* mist */
+  --bg-top-left: #dce6ec; /* powder */
+  --bg-top-right: #f5e6e4; /* blush */
+  --bg-center: #a9c0cf; /* powder, deepened toward harbor */
+  --bg-bottom-left: #f5e6e4; /* blush */
+  --bg-bottom-right: #cdb78e; /* champagne */
+  --bg-shine: rgb(255 255 255 / 0.5);
+  --bg-shine-soft: rgb(255 255 255 / 0.3);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* next/font sets --font-geist on <html>; Tailwind's font-sans and
+     font-display utilities read them. */
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  /* Same family as the body since the switch to Geist; kept as its own
+     token so headings can get their own face later without touching
+     every component. */
+  --font-display: var(--font-geist), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  width: 100%;
+  /* clip, not hidden: hidden turns html/body into scroll containers that
+     never scroll, which silently breaks position: sticky (the sidebar). */
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+  background: transparent !important;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  width: 100%;
+  overflow-x: clip;
+  position: relative;
+  /* Not var(--font-sans): with `@theme inline` that name only exists inside
+     Tailwind's utilities, and here it would be Tailwind's default stack. */
+  font-family: var(--font-geist), system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg-base);
 }
