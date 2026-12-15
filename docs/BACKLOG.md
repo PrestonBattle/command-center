@@ -38,7 +38,7 @@ Defaults, until Preston changes them:
 
 ### Bot can build
 
-- [ ] **E1 · Weekly digest email content** · `ready`
+- [x] **E1 · Weekly digest email content** · `ready`
   A pure `buildWeeklyDigest(data, today)` in `global/lib/emails/` that takes
   the business data the app already loads (`loadBusiness`' shape) and
   returns `{ subject, text, html }`. Sections: collected vs expected this
