@@ -182,9 +182,10 @@ time, extract it instead. Known building blocks:
   segmented filter, applied through the theme. Secondary buttons use
   `color="ink"` (warm brown), never Mantine's `"dark"`.
 - `global/lib/themes.ts` + `global/styles/themes.css` + `theme-studio.css`
-  + `theme-ink-paper.css` — color themes (Studio, the default; Harbor, Harbor
-  deep, Harbor night; Ink and Paper: the night-blue page with solid black or
-  white cards, Paper sharing Studio's white-card palette). A
+  + `theme-ink-paper.css` — color themes. The picker offers Studio (the
+  default), Harbor and Ink (the night-blue page with solid black cards).
+  Harbor deep, Harbor night and Paper are hidden for launch: their CSS stays,
+  and adding them back to `THEMES` restores them. A
   theme is one `[data-theme]` block of the same CSS variables; components
   never check which theme is on. New colors go in every theme block. Check
   contrast in each theme (on the glass, for the Harbor ones). Studio styles
@@ -253,9 +254,9 @@ time, extract it instead. Known building blocks:
 - Studio is the default: clean and quiet. White cards with a faint edge and
   a soft shadow on a cool grey page with one peach glow, a light grey
   sidebar whose current page is a white pill, near-black text and black
-  pill buttons. No blur. The Harbor themes (glass on a blurred mist /
-  powder / champagne background; Harbor deep has dark cards, Harbor night
-  is dark everywhere) are in Settings. `Glass` / `GlassPanel` are still
+  pill buttons. No blur. Settings also offers Harbor (glass on a
+  blurred mist / powder / champagne background) and Ink (night blue with
+  solid black cards). `Glass` / `GlassPanel` are still
   every card: the theme decides whether a card is glass or solid.
 - Colors come from CSS variables only (`var(--text)`, `--text-muted`,
   `--text-faint`, `--accent`, `--ok`, `--warn`, `--bad`, `--field-*`,
