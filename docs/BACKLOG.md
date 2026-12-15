@@ -186,7 +186,7 @@ Preston.
   it isn't a major bump. In the same PR, drop the unused `ioredis`, `pino`
   and `pino-pretty`, and run `npm audit fix` for the moderate advisories.
 
-- [ ] **R7 · Don't redirect server actions in the proxy** · `preston`
+- [x] **R7 · Don't redirect server actions in the proxy** · `preston`
   `updateSession` answers a signed-out server-action POST with a 307 to
   `/auth/login`. The client can't follow it, so the form crashes. Skip the
   redirect when the request has a `Next-Action` header and let

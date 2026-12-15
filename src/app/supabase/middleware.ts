@@ -41,7 +41,13 @@ export async function updateSession(request: NextRequest) {
   // nothing nested under them becomes public by accident.
   const isPublicRoute = pathname === '/terms' || pathname === '/privacy';
 
-  if (!user && !isAuthRoute && !isDevRoute && !isPublicRoute) {
+  // A server action is a POST from a page that's already open. A 307 to the
+  // login page can't be followed by the action client, so the form would
+  // crash. Let it through: getDataLayer() redirects to login from inside the
+  // action, which Next can follow, and no data is read without a user.
+  const isServerAction = request.method === 'POST' && request.headers.has('next-action');
+
+  if (!user && !isAuthRoute && !isDevRoute && !isPublicRoute && !isServerAction) {
     const url = request.nextUrl.clone();
     url.pathname = '/auth/login';
     return NextResponse.redirect(url);
