@@ -1,6 +1,6 @@
 import type { LegalDoc } from "./types";
 
-/** Privacy policy. DRAFT template wording, not reviewed by a lawyer. */
+/** Privacy policy. Template wording Preston approved on Dec 14; not yet reviewed by a lawyer. */
 export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
   description: "What Command Center collects, why, and what you can do about it.",

@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { IconBrain } from "@tabler/icons-react";
 import { GlassPanel } from "@/global/components/glass/glass-panel";
-import { Callout } from "@/global/components/layout";
 import { formatLongDate } from "@/global/lib/dates";
 import type { LegalDoc } from "../_content/types";
 
 /**
- * A terms or privacy page: brand, the one h1, a draft notice, then the
+ * A terms or privacy page: brand, the one h1, the last-updated date, then the
  * sections on one readable card. Static: no data, no client JavaScript.
  */
 export function LegalPage({ doc }: { doc: LegalDoc }) {
@@ -24,10 +23,6 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
         <p className="text-[var(--text-muted)]">{doc.description}</p>
         <p className="text-sm text-[var(--text-faint)]">Last updated {formatLongDate(doc.updated)}</p>
       </header>
-      {/* Template wording until reviewed: the page says so rather than implying legal sign-off. */}
-      <Callout tone="warn" title="Draft — not yet reviewed">
-        This page is a working draft. Its wording hasn&apos;t been reviewed by a lawyer yet.
-      </Callout>
       <GlassPanel padding="lg">
         <div className="flex flex-col gap-8">
           {doc.sections.map((s) => (

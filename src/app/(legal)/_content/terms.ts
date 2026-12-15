@@ -1,6 +1,6 @@
 import type { LegalDoc } from "./types";
 
-/** Terms of service. DRAFT template wording, not reviewed by a lawyer. */
+/** Terms of service. Template wording Preston approved on Dec 14; not yet reviewed by a lawyer. */
 export const TERMS: LegalDoc = {
   title: "Terms of Service",
   description: "The agreement between you and The Exceptional Business Co LLC for using Command Center.",
