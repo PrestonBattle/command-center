@@ -120,7 +120,10 @@ time, extract it instead. Known building blocks:
   Monday email; its input comes from `app/(app)/_lib/weekly-digest-input.ts`
   (`weeklyDigestInput(rows, links)`), which reuses the dashboard's rules:
   `monthMoney` (`app/(app)/_lib/month-money.ts`: schedule, totals, overdue,
-  to-check) and `attentionItems`. `sendEmail` takes an optional `html`.
+  to-check) and `attentionItems`. `buildMonthlyEmail` is the email on the
+  1st; `reports/monthly/_lib/monthly-email-input.ts` (`monthlyEmailInput`)
+  builds it with the printable report's own `buildMonthlyReport`, and it
+  links to that report. `sendEmail` takes an optional `html`.
   See them at `/dev/emails`.
 - `global/hooks/use-is-active.ts` — which nav link is current.
 - `global/hooks/use-set-search-param.ts` — `setParam(key, value)` for
