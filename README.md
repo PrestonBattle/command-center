@@ -32,6 +32,10 @@ Before first use, run [`supabase/schema.sql`](./supabase/schema.sql) in your Sup
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon (public) key |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role key. Server only; never expose it to the browser |
+| `RESEND_API_KEY` | Resend key for sending email (feedback form, weekly and monthly emails) |
+| `APP_URL` | The app's public address, e.g. `https://app.example.com`, for links in emails |
+| `CRON_SECRET` | Random string; Vercel Cron sends it to `/api/cron/emails`, which refuses calls without it |
+| `EMAIL_TOKEN_SECRET` | Random string that signs unsubscribe links. Changing it breaks links in emails already sent |
 
 ## Scripts
 
