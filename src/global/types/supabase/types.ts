@@ -28,6 +28,16 @@ export interface OrgRow {
   onboarding_step: number;
   /** Null until onboarding is finished. */
   onboarding_completed_at: string | null;
+  /** Monthly revenue they reported at onboarding, in cents. Used until real clients exist. */
+  estimated_revenue_cents: number | null;
+  /** The Monday summary email is on (supabase/migrations/20261214_email_settings.sql). */
+  weekly_digest: boolean;
+  /** The email on the 1st is on. */
+  monthly_report: boolean;
+  /** Local date the weekly email last went out, so a rerun never sends twice. */
+  last_digest_on: string | null;
+  /** Local date the monthly email last went out. */
+  last_monthly_on: string | null;
 }
 
 /** The person who logs in. `id` is their auth.users id. */
@@ -50,6 +60,8 @@ export interface ExpenseRow {
   org_id: string;
   created_at: string;
   scope: ExpenseScope;
+  /** Onboarding category key ("housing", "software", …). Null = custom expense. */
+  category: string | null;
   label: string;
   amount_cents: number;
 }

@@ -1,0 +1,191 @@
+/*
+ * Color themes. Harbor is the default `:root` values in globals.css; each
+ * block here overrides the same variables when <html data-theme="..."> is
+ * set (root layout, from the theme cookie). Components never change: they
+ * read var(--text), var(--accent) and friends, and the block decides.
+ *
+ * Selectors are deliberately heavy (html + :root + two attributes). Mantine
+ * injects its own variables on :root[data-mantine-color-scheme] at runtime,
+ * after this file loads, so a lighter selector would lose to it.
+ *
+ * Contrast was measured on the actual blurred glass, at the brightest spot
+ * behind the text (docs/REVIEW-NOTES.md §13–14), not just on a flat color.
+ */
+
+/* ---------- Every theme ---------- */
+html:root[data-mantine-color-scheme] {
+  /* Mantine's own greys follow ours, so slider marks, placeholders and
+     dimmed text match the theme instead of staying neutral grey. */
+  --mantine-color-dimmed: var(--text-faint);
+  --mantine-color-placeholder: var(--text-faint);
+  --mantine-color-text: var(--text);
+
+  /* Harbor's button colors, pinned so light variants (Mark paid, Open Money)
+     use harbor blue rather than whichever shade Mantine would pick. */
+  --mantine-primary-color-filled: #2c4d63;
+  --mantine-primary-color-filled-hover: #1c3142;
+  --mantine-primary-color-light: rgb(44 77 99 / 0.1);
+  --mantine-primary-color-light-hover: rgb(44 77 99 / 0.16);
+  --mantine-primary-color-light-color: #2c4d63;
+  --mantine-color-harbor-filled: #2c4d63;
+  --mantine-color-harbor-filled-hover: #1c3142;
+  --mantine-color-harbor-light: rgb(44 77 99 / 0.1);
+  --mantine-color-harbor-light-hover: rgb(44 77 99 / 0.16);
+  --mantine-color-harbor-light-color: #2c4d63;
+  --mantine-color-harbor-text: #2c4d63;
+  --mantine-color-ink-light-color: #1c3142;
+  --mantine-color-ink-light-hover: rgb(28 49 66 / 0.08);
+  --mantine-color-ink-text: #1c3142;
+
+  /* Red text (Delete in menus, danger buttons) is the theme's --bad, not
+     Mantine's bright red, which is 3.3:1 on white. */
+  --mantine-color-red-text: var(--bad);
+  --mantine-color-red-light-color: var(--bad);
+}
+
+/*
+ * The night palette: light text, champagne accent, dark fields. Harbor night
+ * uses it everywhere; Harbor deep uses it only inside cards, menus,
+ * dialogs and notifications. Written once here so the two can't drift apart.
+ */
+html[data-theme="harbor-night"]:root[data-mantine-color-scheme],
+html[data-theme="harbor-deep"] .glass,
+html[data-theme="harbor-deep"] .mantine-Modal-content,
+html[data-theme="harbor-deep"] .mantine-Notification-root,
+html[data-theme="harbor-deep"] .mantine-Menu-dropdown,
+html[data-theme="harbor-deep"] .mantine-Popover-dropdown,
+html[data-theme="harbor-deep"] .mantine-Combobox-dropdown {
+  --text: #eef3f6; /* mist */
+  --text-muted: #dce6ec; /* powder */
+  --text-faint: #b9c8d2;
+  /* Champagne, a shade lighter than the filled buttons so accent text keeps
+     4.5:1 where the glow is brightest (bottom-right of the Money table). */
+  --accent: #ddcaa5;
+  /* Dark text on champagne buttons: white on champagne is ~2:1. */
+  --on-accent: #1c2b36;
+
+  /* Status colors lifted so they read on dark glass. */
+  --ok: #94deb5;
+  --warn: #edd08f;
+  --bad: #f7bbbb;
+
+  --field-bg: rgb(28 43 54 / 0.45);
+  --field-bg-hover: rgb(28 43 54 / 0.6);
+  --field-border: #7e97a8;
+  --divider: rgb(238 243 246 / 0.14);
+  --surface-inset: rgb(255 255 255 / 0.06);
+  --skeleton: rgb(238 243 246 / 0.1);
+  --pill-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  --chart-bar: #94afc2;
+  --chart-floor: #ddcaa5;
+
+  --mantine-color-text: #eef3f6;
+  --mantine-color-dimmed: #b9c8d2;
+  --mantine-color-placeholder: #b9c8d2;
+  --mantine-primary-color-filled: #cdb78e;
+  --mantine-primary-color-filled-hover: #d9c7a3;
+  --mantine-primary-color-light: rgb(205 183 142 / 0.15);
+  --mantine-primary-color-light-hover: rgb(205 183 142 / 0.22);
+  --mantine-primary-color-light-color: #e3d3b3;
+  --mantine-color-harbor-filled: #cdb78e;
+  --mantine-color-harbor-filled-hover: #d9c7a3;
+  --mantine-color-harbor-light: rgb(205 183 142 / 0.15);
+  --mantine-color-harbor-light-hover: rgb(205 183 142 / 0.22);
+  --mantine-color-harbor-light-color: #e3d3b3;
+  --mantine-color-harbor-text: #e3d3b3;
+  /* Mantine's default ink-light background is pale; with light text on
+     it the label vanished (Settings → Your data). */
+  --mantine-color-ink-light: rgb(238 243 246 / 0.1);
+  --mantine-color-ink-light-color: #dce6ec;
+  --mantine-color-ink-light-hover: rgb(238 243 246 / 0.08);
+  --mantine-color-ink-text: #dce6ec;
+  --mantine-color-red-light-color: #f7bbbb;
+  --mantine-color-red-text: #f7bbbb;
+
+  color: var(--text);
+}
+
+/* Menus and dialogs are dark cards in both dark themes. Mantine paints menus
+   and dropdowns with its own white, not --mantine-color-body, so they're
+   named below (each kind has its own class). */
+html[data-theme="harbor-night"]:root[data-mantine-color-scheme],
+html[data-theme="harbor-deep"]:root[data-mantine-color-scheme] {
+  --mantine-color-body: #1c3142;
+  --mantine-color-default: #22394b;
+  --mantine-color-default-hover: #2a4458;
+  --mantine-color-default-color: #eef3f6;
+  --mantine-color-default-border: #4a6476;
+  --mantine-color-gray-0: rgb(255 255 255 / 0.06);
+  --mantine-color-gray-1: rgb(255 255 255 / 0.1);
+  --mantine-color-gray-2: rgb(255 255 255 / 0.16);
+}
+
+html[data-theme="harbor-night"] .mantine-Menu-dropdown,
+html[data-theme="harbor-night"] .mantine-Popover-dropdown,
+html[data-theme="harbor-night"] .mantine-Combobox-dropdown,
+html[data-theme="harbor-deep"] .mantine-Menu-dropdown,
+html[data-theme="harbor-deep"] .mantine-Popover-dropdown,
+html[data-theme="harbor-deep"] .mantine-Combobox-dropdown {
+  background: #1c3142;
+  border-color: #4a6476;
+}
+
+/* ---------- Harbor deep: mist page, midnight-blue cards ---------- */
+html[data-theme="harbor-deep"]:root[data-mantine-color-scheme] {
+  /* Page background a touch cooler than Harbor so the dark cards sit on it. */
+  --bg-center: #b9cbd8;
+  --bg-bottom-right: #e3d3b3; /* champagne, softened */
+
+  /* 92% solid: at 82% the pale page showed through and the cards read as
+     slate grey. The trade: less see-through than the other themes. */
+  --glass-tint: #1a3348;
+  --glass-tint-amount: 92%;
+  --glass-gloss: rgb(255 255 255 / 0.1);
+  --glass-edge: rgb(255 255 255 / 0.18);
+  --glass-shadow: 0 16px 40px -12px rgb(28 49 66 / 0.45), 0 2px 6px rgb(28 49 66 / 0.15);
+  --glass-ring: linear-gradient(160deg,
+      rgb(205 183 142 / 0.6),
+      rgb(255 255 255 / 0.1) 40%,
+      rgb(255 255 255 / 0.06) 70%,
+      rgb(220 230 236 / 0.35));
+}
+
+/* The night page: ink and midnight with a dimmed champagne glow. Harbor night
+   and the Ink and Paper themes (theme-ink-paper.css) share it. */
+html[data-theme="harbor-night"]:root[data-mantine-color-scheme],
+html[data-theme="ink"]:root[data-mantine-color-scheme],
+html[data-theme="paper"]:root[data-mantine-color-scheme] {
+  --bg-base: #1c2b36; /* ink */
+  --bg-top-left: #2c4d63; /* harbor */
+  --bg-top-right: #4a3f45; /* blush, dimmed for night */
+  --bg-center: #1c3142; /* midnight */
+  --bg-bottom-left: #2c4d63;
+  --bg-bottom-right: #7d6c4e; /* champagne, dimmed so the glow stays behind dark glass */
+  --bg-shine: rgb(255 255 255 / 0.04);
+  --bg-shine-soft: rgb(255 255 255 / 0.02);
+}
+
+/* ---------- Harbor night: ink and midnight, champagne accent ---------- */
+html[data-theme="harbor-night"]:root[data-mantine-color-scheme] {
+  --surface-inset: rgb(28 43 54 / 0.35);
+
+  /* Darker, more opaque glass than Harbor. With the 8% tint the champagne
+     glow lifted panels until faint text fell to ~2:1. */
+  --glass-tint: #1c3142;
+  --glass-tint-amount: 55%;
+  --glass-gloss: rgb(255 255 255 / 0.08);
+  --glass-edge: rgb(255 255 255 / 0.22);
+  --glass-shadow: 0 14px 44px -10px rgb(0 0 0 / 0.45);
+  --glass-ring: linear-gradient(160deg,
+      rgb(205 183 142 / 0.55),
+      rgb(255 255 255 / 0.08) 40%,
+      rgb(255 255 255 / 0.05) 70%,
+      rgb(220 230 236 / 0.3));
+}
+
+/* Menu items take their color from shade 6 (Delete: Mantine's bright red,
+   3.3:1 on white). Inside menus only, red means the theme's --bad, which
+   resolves on the menu itself, so dark menus get the dark-theme red. */
+html .mantine-Menu-dropdown {
+  --mantine-color-red-6: var(--bad);
+}

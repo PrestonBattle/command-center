@@ -13,9 +13,10 @@ import {
   TextInput,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { zodResolver } from "mantine-form-zod-resolver";
+import { zod4Resolver } from "mantine-form-zod-resolver";
 import { IconAlertCircle } from "@tabler/icons-react";
-import { Panel } from "@/global/components/panel/panel";
+import { GlassPanel } from "@/global/components/glass/glass-panel";
+import { AuthHeader } from "../_components/auth-header";
 import { loginSchema } from "./validation";
 import { LoginUser } from "./actions/login";
 
@@ -36,7 +37,7 @@ export default function LoginPage() {
   const form = useForm({
     mode: "uncontrolled",
     initialValues: { email: "", password: "" },
-    validate: zodResolver(loginSchema),
+    validate: zod4Resolver(loginSchema),
   });
 
   const handleSubmit = form.onSubmit((values) => {
@@ -60,13 +61,9 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-dvh items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        <header className="mb-8 text-center">
-          <Text size="sm" className="text-paper/70">
-            Welcome back. Sign in to your command center.
-          </Text>
-        </header>
+        <AuthHeader title="Welcome back" description="Sign in to your command center." />
 
-        <Panel plain>
+        <GlassPanel padding="lg">
           <form onSubmit={handleSubmit} noValidate>
             <Stack gap="md">
               {formError && (
@@ -92,9 +89,17 @@ export default function LoginPage() {
                 {...form.getInputProps("password")}
               />
 
+              <Anchor
+                component={Link}
+                href="/auth/forgot-password"
+                size="sm"
+                className="-mt-1 self-end text-[var(--text)] underline"
+              >
+                Forgot password?
+              </Anchor>
+
               <Button
                 type="submit"
-                color="purple.4"
                 size="lg"
                 fullWidth
                 mt="sm"
@@ -104,15 +109,15 @@ export default function LoginPage() {
               </Button>
             </Stack>
           </form>
-        </Panel>
+        </GlassPanel>
 
-        <Text className="mt-6 text-center text-paper/70" size="sm">
+        <Text className="mt-6 text-center text-[var(--text-muted)]" size="sm">
           Don&apos;t have an account?{" "}
           <Anchor
             component={Link}
             href="/auth/signup"
             size="sm"
-            className="text-paper underline"
+            className="text-[var(--text)] underline"
           >
             Sign up
           </Anchor>

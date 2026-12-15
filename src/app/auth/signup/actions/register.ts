@@ -7,6 +7,12 @@ import { registrationSchema } from "../validation";
 interface RegisterResult {
   success: boolean;
   error?: string;
+  /**
+   * True when Supabase's "Confirm email" is on: signUp returned no session,
+   * so the person enters the emailed code before going in. False when it's
+   * off and they're already signed in.
+   */
+  needsVerification?: boolean;
 }
 
 /**
@@ -18,9 +24,9 @@ interface RegisterResult {
  * would swallow it as a failure, and the rollback would delete a user who
  * just succeeded. The caller navigates on { success: true }.
  *
- * Assumes email confirmation is OFF, so signUp returns a session and the
- * RPC can run immediately. If you turn confirmation on later, signUp
- * returns no session, the RPC can't run, and you'll need a recovery path.
+ * Works with "Confirm email" on or off. The RPC runs with the service role
+ * and takes the user id from the payload, so it doesn't need the session
+ * that signUp only returns when confirmation is off.
  */
 export async function RegisterUserOrg(values: unknown): Promise<RegisterResult> {
   const genericError = "Oops! Something went wrong, try again.";
@@ -87,7 +93,7 @@ export async function RegisterUserOrg(values: unknown): Promise<RegisterResult> 
       return { success: false, error: genericError };
     }
 
-    return { success: true };
+    return { success: true, needsVerification: !authData.session };
   } catch (error) {
     console.error("[register_member_org] Unexpected error:", error);
 

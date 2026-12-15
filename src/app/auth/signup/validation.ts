@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { newPasswordField } from "../_lib/password";
 
 /**
  * Registration input for the combined member + org signup.
@@ -17,13 +18,7 @@ export const registrationSchema = z
       .max(254, "That email is too long.")
       .email("Enter a valid email address."),
 
-    password: z
-      .string()
-      .min(8, "Password must be at least 8 characters.")
-      // bcrypt truncates at 72 BYTES. Without this cap, anything typed
-      // past the limit is silently ignored -- so "hunter2...<73 chars>x"
-      // and "...<73 chars>y" would both log in.
-      .max(72, "Password must be 72 characters or fewer."),
+    password: newPasswordField,
 
     confirmPassword: z.string().min(1, "Confirm your password."),
 
