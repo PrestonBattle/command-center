@@ -6,7 +6,7 @@ import { getDataLayer } from "@/global/data";
 import { invalid, type ActionResult } from "@/global/lib/action-result";
 import { attempt } from "@/global/lib/attempt";
 import { THEME_COOKIE } from "@/global/lib/themes";
-import { businessSettingsSchema, profileSchema, themeSchema } from "./_lib/schemas";
+import { businessSettingsSchema, emailSettingSchema, profileSchema, themeSchema } from "./_lib/schemas";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
@@ -61,5 +61,21 @@ export async function saveProfile(input: unknown): Promise<ActionResult> {
   if (failed) return failed;
 
   revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** Turns the weekly summary or the monthly report email on or off. */
+export async function setEmailSetting(input: unknown): Promise<ActionResult> {
+  const parsed = emailSettingSchema.safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+
+  const { kind, on } = parsed.data;
+  const dl = await getDataLayer();
+  const failed = await attempt("settings:emails", async () => {
+    await dl.org.update(kind === "weekly" ? { weekly_digest: on } : { monthly_report: on });
+  });
+  if (failed) return failed;
+
+  revalidatePath("/settings");
   return { ok: true };
 }

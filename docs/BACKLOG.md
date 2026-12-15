@@ -56,7 +56,7 @@ Defaults, until Preston changes them:
   layout pieces as E1 (shared header, footer and unsubscribe line, no
   repeated markup). Tests and a `/dev` preview.
 
-- [ ] **E4 · Settings → Notifications** · `ready` · after E3
+- [x] **E4 · Settings → Notifications** · `ready` · after E3
   A Notifications tab on Settings (`PageTabs`): two switches (Weekly
   summary, Monthly report) with a one-line description each, saved by a
   server action. Plus the `/unsubscribe` page the email links to: reads the
@@ -65,7 +65,7 @@ Defaults, until Preston changes them:
 
 ### Preston's (scheduled job, cross-account access, schema)
 
-- [ ] **E3 · Sending job** · `preston` · after E1, E2
+- [x] **E3 · Sending job** · `preston` · after E1, E2
   - Columns on `org`: `weekly_digest` and `monthly_report` (boolean,
     default true) and `last_digest_on` / `last_monthly_on` (date) so a
     retry or overlapping run never sends twice. Schema change.

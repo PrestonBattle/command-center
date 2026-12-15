@@ -130,6 +130,9 @@ time, extract it instead. Known building blocks:
   `global/data/admin.ts` (service role: `listEmailRecipients`, `ownerEmail`,
   `adminDataLayer`, `unsubscribeOrg`; never from a signed-in page) loads,
   and `unsubscribe-token.ts` signs each email's unsubscribe link.
+  Switches live on Settings → Notifications (`setEmailSetting`); the link
+  lands on `/unsubscribe` (public), where a button, not the page load,
+  turns the email off, because mail scanners open every link.
   See them at `/dev/emails`.
 - `global/hooks/use-is-active.ts` — which nav link is current.
 - `global/hooks/use-set-search-param.ts` — `setParam(key, value)` for
