@@ -124,6 +124,12 @@ time, extract it instead. Known building blocks:
   1st; `reports/monthly/_lib/monthly-email-input.ts` (`monthlyEmailInput`)
   builds it with the printable report's own `buildMonthlyReport`, and it
   links to that report. `sendEmail` takes an optional `html`.
+  Sending: `app/api/cron/emails` (Vercel Cron, `vercel.json`, checks
+  `CRON_SECRET`) runs `runEmailJob`: `emailsDue` (`email-schedule.ts`:
+  Monday / the 1st, from 7am local, not already sent that day) decides,
+  `global/data/admin.ts` (service role: `listEmailRecipients`, `ownerEmail`,
+  `adminDataLayer`, `unsubscribeOrg`; never from a signed-in page) loads,
+  and `unsubscribe-token.ts` signs each email's unsubscribe link.
   See them at `/dev/emails`.
 - `global/hooks/use-is-active.ts` — which nav link is current.
 - `global/hooks/use-set-search-param.ts` — `setParam(key, value)` for

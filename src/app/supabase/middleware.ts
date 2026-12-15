@@ -39,7 +39,10 @@ export async function updateSession(request: NextRequest) {
 
   // Legal pages must be readable before signing up. Exact matches only, so
   // nothing nested under them becomes public by accident.
-  const isPublicRoute = pathname === '/terms' || pathname === '/privacy';
+  // Cron routes are called by the host with no user; each one checks its
+  // own CRON_SECRET and answers 401 without it.
+  const isPublicRoute =
+    pathname === '/terms' || pathname === '/privacy' || pathname.startsWith('/api/cron/');
 
   // A server action is a POST from a page that's already open. A 307 to the
   // login page can't be followed by the action client, so the form would
