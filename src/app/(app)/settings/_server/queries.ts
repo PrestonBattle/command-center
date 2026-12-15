@@ -11,6 +11,8 @@ export type SettingsView = {
   timezones: TimezoneGroup[];
   profile: { first_name: string; last_name: string; phone: string };
   email: string;
+  /** The two email switches (Notifications tab). */
+  notifications: { weekly: boolean; monthly: boolean };
 };
 
 /**
@@ -24,5 +26,6 @@ export async function getSettingsView(): Promise<SettingsView> {
     timezones: timezoneOptions(new Date(), org.timezone),
     profile: { first_name: member?.first_name ?? "", last_name: member?.last_name ?? "", phone: formatPhone(member?.phone ?? "") },
     email: member?.email ?? "",
+    notifications: { weekly: org.weekly_digest, monthly: org.monthly_report },
   };
 }

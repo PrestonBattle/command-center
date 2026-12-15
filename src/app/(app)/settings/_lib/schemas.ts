@@ -26,3 +26,11 @@ export const profileSchema = z.object({
 });
 
 export type ProfileInput = z.input<typeof profileSchema>;
+
+/** One email switch on the Notifications tab. */
+export const emailSettingSchema = z.object({
+  kind: z.enum(["weekly", "monthly"]),
+  on: z.boolean(),
+});
+
+export type EmailSettingInput = z.input<typeof emailSettingSchema>;

@@ -56,7 +56,7 @@ Defaults, until Preston changes them:
   layout pieces as E1 (shared header, footer and unsubscribe line, no
   repeated markup). Tests and a `/dev` preview.
 
-- [ ] **E4 · Settings → Notifications** · `ready` · after E3
+- [x] **E4 · Settings → Notifications** · `ready` · after E3
   A Notifications tab on Settings (`PageTabs`): two switches (Weekly
   summary, Monthly report) with a one-line description each, saved by a
   server action. Plus the `/unsubscribe` page the email links to: reads the
