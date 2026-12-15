@@ -17,6 +17,84 @@ Keep items small: one PR each, under ~400 changed lines.
 
 ---
 
+## Emails (Dec 14)
+
+Preston's call on Dec 14: start with a **weekly digest** and a **monthly
+report** email to the account owner. Payment-day alerts, reminders about
+clients and anything sent *to* clients (that's invoicing, G16) come later.
+
+Defaults, until Preston changes them:
+- Both emails on for every account, each with a one-click unsubscribe.
+- Weekly: Monday 7am in the business's timezone. Monthly: the 1st, 7am,
+  about the month that just ended.
+- Plain, readable email: a text version plus simple HTML with inline styles
+  (email clients ignore our CSS variables), no images, works in Outlook.
+  Every figure links into the app; nothing in the email changes data.
+- Payments count as paid on their due date, so the weekly email asks
+  "these were due: did they arrive?" rather than warning about overdue
+  ones nobody has marked.
+- Sent through Resend (`global/lib/send-email.ts`, already used by the
+  feedback form).
+
+### Bot can build
+
+- [ ] **E1 · Weekly digest email content** · `ready`
+  A pure `buildWeeklyDigest(data, today)` in `global/lib/emails/` that takes
+  the business data the app already loads (`loadBusiness`' shape) and
+  returns `{ subject, text, html }`. Sections: collected vs expected this
+  month and coverage of the floor; payments due in the last 7 days to
+  confirm (with a link to Money); anything marked "didn't arrive"; setup
+  gaps from Needs attention; stale leads as one line. Empty sections are
+  left out; a quiet week says so in one line. Extend `sendEmail` to take an
+  optional `html`. Tests for the builder, and a `/dev` page that renders the
+  email with sample data.
+
+- [ ] **E2 · Monthly report email content** · `ready` · after E1
+  `buildMonthlyEmail(report)` from the existing `buildMonthlyReport` output:
+  collected vs expected, floor coverage, one-offs, unpaid, leads won, and a
+  link to `/reports/monthly?month=…` for the full printable report. Same
+  layout pieces as E1 (shared header, footer and unsubscribe line, no
+  repeated markup). Tests and a `/dev` preview.
+
+- [ ] **E4 · Settings → Notifications** · `ready` · after E3
+  A Notifications tab on Settings (`PageTabs`): two switches (Weekly
+  summary, Monthly report) with a one-line description each, saved by a
+  server action. Plus the `/unsubscribe` page the email links to: reads the
+  signed token from E3, turns that email off, says so, and links to
+  Settings. Readable signed out (needs Preston's proxy line, like Terms).
+
+### Preston's (scheduled job, cross-account access, schema)
+
+- [ ] **E3 · Sending job** · `preston` · after E1, E2
+  - Columns on `org`: `weekly_digest` and `monthly_report` (boolean,
+    default true) and `last_digest_on` / `last_monthly_on` (date) so a
+    retry or overlapping run never sends twice. Schema change.
+  - A cron route (`/api/cron/emails`, checks `CRON_SECRET`) that finds the
+    orgs where it's now 7am local on a Monday (or the 1st), loads each
+    one's data with the service-role client, builds the email (E1, E2) and
+    sends it. One org failing is logged and skipped, not fatal.
+  - Decision: Vercel Hobby runs cron once a day, so "7am local" needs Pro
+    (hourly) or a compromise (one daily run, e.g. 12:00 UTC).
+  - Signed unsubscribe token (HMAC of org id + email type with a secret)
+    for E4's page.
+  - Owner's email address from `auth.users` via the service role.
+
+- [ ] **E5 · Turn it on** · `preston` · after E3, E4
+  `RESEND_API_KEY`, `CRON_SECRET` and the unsubscribe secret set in
+  production; the sending domain verified in Resend; one real week and
+  month received and checked on a phone and in Gmail and Outlook.
+
+### Later
+
+- [ ] **E6 · Payment-day alerts** · `later` · after E5
+  Opt-in: an email the morning a payment is due, "did it arrive?".
+
+- [ ] **E7 · Reminders about clients** · `later` · after E5
+  Owner-facing nudges (a paused client to follow up, a client with no
+  service), likely as a section of the weekly digest rather than new mail.
+
+---
+
 ## Full product (from the user stories, Dec 11)
 
 The gaps from the "Command Center user stories" doc, in build order. Preston
@@ -101,10 +179,10 @@ rows in that doc.
   attention when due. Needs `leads.notes` and `leads.follow_up_on`
   columns (schema). Stories l8, l9.
 
-- [ ] **G12 · Payment reminders and weekly summary email** · `decision`
-  Email the owner when a payment is due or overdue, and a weekly summary.
-  Needs a scheduled job (Vercel Cron), an email-sending key (Resend API)
-  and an opt-out setting. Stories m9, d7.
+- [ ] **G12 · Payment reminders and weekly summary email** · `later`
+  Split on Dec 14: the weekly and monthly emails are E1–E5 under "Emails"
+  above. Payment-day alerts and reminders about clients wait until those
+  are live. Stories m9, d7.
 
 - [ ] **G13 · Merge and deploy** · `preston`
   `bot/dev` → `dev` → `main`, then deploy. Story t2.
