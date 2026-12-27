@@ -9,11 +9,13 @@ type NavbarLinkProps = {
   count?: number;
   /** Indented, no icon — for sub-items under a section header. */
   nested?: boolean;
+  /** Runs when a click starts a navigation here (not for new-tab clicks). */
+  onNavigate?: () => void;
 };
 
 /**
- * No "use client" — this is a Link with no hooks or handlers, so it can
- * render on the server. Only the parent Navbar needs usePathname.
+ * No "use client" of its own: it has no hooks, and `onNavigate` comes from
+ * the Navbar, which is already a client component.
  *
  * The hover icon/label swap is gone: labels are always visible in this
  * layout, so there's nothing to reveal.
@@ -25,10 +27,12 @@ export function NavbarLink({
   leftSection,
   count,
   nested = false,
+  onNavigate,
 }: NavbarLinkProps) {
   return (
     <Link
       href={href}
+      onNavigate={onNavigate}
       aria-current={active ? "page" : undefined}
       data-active={active || undefined}
       className={[

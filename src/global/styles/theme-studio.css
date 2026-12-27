@@ -12,6 +12,7 @@
  * border 3.4:1 on white.
  */
 html[data-theme="studio"]:root[data-mantine-color-scheme],
+html[data-theme="prairie"]:root[data-mantine-color-scheme],
 html[data-theme="paper"] .glass,
 html[data-theme="paper"] .mantine-Modal-content,
 html[data-theme="paper"] .mantine-Notification-root,
@@ -96,7 +97,9 @@ html[data-theme="studio"] .glass__foreground,
 html[data-theme="ink"] .glass__background,
 html[data-theme="ink"] .glass__foreground,
 html[data-theme="paper"] .glass__background,
-html[data-theme="paper"] .glass__foreground {
+html[data-theme="paper"] .glass__foreground,
+html[data-theme^="prairie"] .glass__background,
+html[data-theme^="prairie"] .glass__foreground {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -104,7 +107,8 @@ html[data-theme="paper"] .glass__foreground {
 /* Pill buttons. Unlayered, so it beats Mantine's radius. */
 html[data-theme="studio"] .mantine-Button-root,
 html[data-theme="ink"] .mantine-Button-root,
-html[data-theme="paper"] .mantine-Button-root {
+html[data-theme="paper"] .mantine-Button-root,
+html[data-theme^="prairie"] .mantine-Button-root {
   border-radius: 9999px;
 }
 

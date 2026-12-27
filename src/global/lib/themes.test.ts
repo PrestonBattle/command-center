@@ -5,6 +5,7 @@ describe("toThemeId", () => {
   it("keeps a known theme", () => {
     expect(toThemeId("harbor")).toBe("harbor");
     expect(toThemeId("ink")).toBe("ink");
+    expect(toThemeId("prairie-night")).toBe("prairie-night");
   });
 
   it("falls back to the default for anything else", () => {

@@ -21,10 +21,10 @@ const ICON = { size: 20, stroke: 1.6 } as const;
 export const APPCONFIG = {
   navbar: [
     { href: "/", label: "Dashboard", icon: <IconLayoutDashboard {...ICON} /> },
+    { href: "/life-vest", label: "Life vest", icon: <IconLifebuoy {...ICON} /> },
     { href: "/clients", label: "Clients", icon: <IconUsers {...ICON} /> },
     { href: "/leads", label: "Leads", icon: <IconUserPlus {...ICON} /> },
     { href: "/money", label: "Money", icon: <IconCash {...ICON} /> },
-    { href: "/life-vest", label: "Life vest", icon: <IconLifebuoy {...ICON} /> },
     { href: "/settings", label: "Settings", icon: <IconSettings {...ICON} /> },
   ] satisfies NavbarItem[],
   /**

@@ -3,7 +3,7 @@ import { Notifications } from "@mantine/notifications";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { Background } from "@/global/components/background";
-import { geist } from "@/global/styles/fonts";
+import { appFont } from "@/global/styles/fonts";
 import "@/global/styles/globals.css";
 import { THEME_COOKIE, toThemeId } from "@/global/lib/themes";
 import { theme } from "@/global/styles/mantine-theme";
@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     // The font variable goes on <html>, not <body>: Mantine and Tailwind
     // define their font variables on :root, and a variable set lower down
     // isn't visible there, which left body text in the system font.
-    <html lang="en" data-theme={colorTheme} className={geist.variable} {...mantineHtmlProps}>
+    <html lang="en" data-theme={colorTheme} className={appFont.variable} {...mantineHtmlProps}>
       <body>
         <MantineProvider theme={theme} forceColorScheme="light">
           <Notifications position="top-right" />

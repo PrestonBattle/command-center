@@ -134,7 +134,7 @@ time, extract it instead. Known building blocks:
   lands on `/unsubscribe` (public), where a button, not the page load,
   turns the email off, because mail scanners open every link.
   See them at `/dev/emails`.
-- `global/hooks/use-is-active.ts` — which nav link is current.
+- `global/hooks/use-is-active.ts` — whether a nav href matches the URL.
 - `global/hooks/use-set-search-param.ts` — `setParam(key, value)` for
   filters that live in the URL. Changing a filter drops `?page=`.
 - `global/lib/paging.ts` — `parsePage`, `paginate(items, page, perPage)`,
@@ -206,15 +206,25 @@ time, extract it instead. Known building blocks:
   segmented filter, applied through the theme. Secondary buttons use
   `color="ink"` (warm brown), never Mantine's `"dark"`.
 - `global/lib/themes.ts` + `global/styles/themes.css` + `theme-studio.css`
-  + `theme-ink-paper.css` — color themes. The picker offers Studio (the
-  default), Harbor and Ink (the night-blue page with solid black cards).
+  + `theme-ink-paper.css` + `theme-prairie.css` — color themes. The picker
+  offers Prairie (the default), Prairie night, Studio, Harbor and Ink (the
+  night-blue page with solid black cards). Prairie shares Studio's palette
+  and Prairie night shares Ink's; `theme-prairie.css` holds the differences.
   Harbor deep, Harbor night and Paper are hidden for launch: their CSS stays,
   and adding them back to `THEMES` restores them. A
   theme is one `[data-theme]` block of the same CSS variables; components
   never check which theme is on. New colors go in every theme block. Check
   contrast in each theme (on the glass, for the Harbor ones). Studio styles
   the sidebar and tab bar through their `app-nav` class and hides all
-  but one background blob through `app-background`.
+  but one background blob through `app-background`. Prairie also styles
+  `app-header` (every `PageHeader`), `app-sidebar`, and `nav-orb`.
+- `global/hooks/use-nav-target.ts` + `global/components/nav/nav-orb.tsx` — which
+  nav item is current (follows the click, before the page loads) and the glass
+  orb that slides to it. The orb shows only in the Prairie themes. Not in
+  `/dev`: it is part of the nav.
+- `global/lib/prairie-field.ts` + `global/components/prairie-field.tsx` — the
+  curves behind the Prairie themes. Seeded, so server and client match; tune
+  them in `PRAIRIE_FIELD`. Not in `/dev`: it is the page behind everything.
 - `global/components/report/` — `ReportLayout` (title, businessName,
   period, generatedOn, csvHref?, controls?: the toolbar never prints),
   `ReportSection` (title, description?), `ReportTable` (caption, columns
@@ -275,12 +285,15 @@ time, extract it instead. Known building blocks:
 
 ## Styling
 
-- Studio is the default: clean and quiet. White cards with a faint edge and
-  a soft shadow on a cool grey page with one peach glow, a light grey
-  sidebar whose current page is a white pill, near-black text and black
-  pill buttons. No blur. Settings also offers Harbor (glass on a
-  blurred mist / powder / champagne background) and Ink (night blue with
-  solid black cards). `Glass` / `GlassPanel` are still
+- Prairie is the default: Harbor's mist / blush / champagne page (read
+  from `:root`, so changing Harbor's changes both) under faint blurred curves,
+  solid white cards with no outline, near-black text and black pill buttons.
+  **Glass is only for what floats** (sidebar, phone tab bar, page header),
+  never for content cards. The current page is a glass orb over its nav
+  icon, which slides to the next one. Prairie night is near-black with those colors barely showing. Settings also offers Studio
+  (white and grey, no glass), Harbor (glass on a blurred mist / powder /
+  champagne background) and Ink (night blue with solid black cards).
+- The typeface is Plus Jakarta Sans (`global/styles/fonts.ts`, `--font-app`). `Glass` / `GlassPanel` are still
   every card: the theme decides whether a card is glass or solid.
 - Colors come from CSS variables only (`var(--text)`, `--text-muted`,
   `--text-faint`, `--accent`, `--ok`, `--warn`, `--bad`, `--field-*`,

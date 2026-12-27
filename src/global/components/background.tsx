@@ -1,3 +1,6 @@
+import { PrairieField } from "./prairie-field";
+
+/** Everything behind the page. The blobs carry each theme's colors; the curves on top show only in the Prairie themes. */
 export function Background() {
   return (
     <div
@@ -12,6 +15,8 @@ export function Background() {
 
       {/* soft diagonal shine */}
       <div className="absolute inset-0 bg-[linear-gradient(125deg,var(--bg-shine)_0%,transparent_35%,transparent_65%,var(--bg-shine-soft)_100%)]" />
+
+      <PrairieField />
     </div>
   );
 }
