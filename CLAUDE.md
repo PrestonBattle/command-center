@@ -134,7 +134,7 @@ time, extract it instead. Known building blocks:
   lands on `/unsubscribe` (public), where a button, not the page load,
   turns the email off, because mail scanners open every link.
   See them at `/dev/emails`.
-- `global/hooks/use-is-active.ts` — which nav link is current.
+- `global/hooks/use-is-active.ts` — whether a nav href matches the URL.
 - `global/hooks/use-set-search-param.ts` — `setParam(key, value)` for
   filters that live in the URL. Changing a filter drops `?page=`.
 - `global/lib/paging.ts` — `parsePage`, `paginate(items, page, perPage)`,
@@ -217,8 +217,11 @@ time, extract it instead. Known building blocks:
   contrast in each theme (on the glass, for the Harbor ones). Studio styles
   the sidebar and tab bar through their `app-nav` class and hides all
   but one background blob through `app-background`. Prairie also styles
-  `app-header` (every `PageHeader`), `app-sidebar`, and `nav-bubble` (the
-  current page's icon, drawn as a glass bubble).
+  `app-header` (every `PageHeader`), `app-sidebar`, and `nav-orb`.
+- `global/hooks/use-nav-target.ts` + `global/components/nav/nav-orb.tsx` — which
+  nav item is current (follows the click, before the page loads) and the glass
+  orb that slides to it. The orb shows only in the Prairie themes. Not in
+  `/dev`: it is part of the nav.
 - `global/lib/prairie-field.ts` + `global/components/prairie-field.tsx` — the
   curves behind the Prairie themes. Seeded, so server and client match; tune
   them in `PRAIRIE_FIELD`. Not in `/dev`: it is the page behind everything.
@@ -286,8 +289,8 @@ time, extract it instead. Known building blocks:
   from `:root`, so changing Harbor's changes both) under faint blurred curves,
   solid white cards with no outline, near-black text and black pill buttons.
   **Glass is only for what floats** (sidebar, phone tab bar, page header),
-  never for content cards. The current page is a glass bubble around its nav
-  icon. Prairie night is near-black with those colors barely showing. Settings also offers Studio
+  never for content cards. The current page is a glass orb over its nav
+  icon, which slides to the next one. Prairie night is near-black with those colors barely showing. Settings also offers Studio
   (white and grey, no glass), Harbor (glass on a blurred mist / powder /
   champagne background) and Ink (night blue with solid black cards).
 - The typeface is Plus Jakarta Sans (`global/styles/fonts.ts`, `--font-app`). `Glass` / `GlassPanel` are still

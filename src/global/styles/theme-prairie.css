@@ -185,30 +185,53 @@ html[data-theme^="prairie"] .app-header {
   box-shadow: inset 0 1px 0 var(--float-edge), var(--float-shadow);
 }
 
-/* ---------- The current page: a glass bubble around its icon ---------- */
+/* ---------- The current page: a glass orb that slides between icons ---------- */
+.nav-orb {
+  display: none;
+}
+
+html[data-theme^="prairie"] .nav-orb {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--lens-fill);
+  box-shadow: var(--lens-shadow);
+  /* Leaves quickly, drifts a hair past, settles. */
+  transition: transform 420ms cubic-bezier(0.3, 1.15, 0.4, 1), opacity 200ms ease;
+}
+
+html[data-theme^="prairie"] .nav-orb[data-hidden] {
+  opacity: 0;
+}
+
+/* Sidebar: a 48px circle centred on the 20px icon of a 44px row. Rows are
+   44px + a 4px gap, so each step is 3rem. */
+html[data-theme^="prairie"] .app-sidebar .nav-orb {
+  top: -0.125rem;
+  left: -0.125rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  transform: translateY(calc(var(--nav-index) * 3rem));
+}
+
+/* Phones: one column wide, around the icon and its label. The columns match
+   MobileNav's grid-cols-6. */
+html[data-theme^="prairie"] .app-nav:not(.app-sidebar) .nav-orb {
+  inset: 2px auto 2px 0;
+  width: calc(100% / 6);
+  border-radius: 20px;
+  transform: translateX(calc(var(--nav-index) * 100%));
+}
+
 html[data-theme^="prairie"] .app-sidebar :is(a, button) {
-  gap: 1.25rem; /* clears the bubble, on every row so the labels line up */
+  gap: 1.25rem; /* clears the orb, on every row so the labels line up */
 }
 
 html[data-theme^="prairie"] .app-sidebar a[data-active] {
   background: transparent;
   font-weight: 700;
-}
-
-html[data-theme^="prairie"] .nav-bubble {
-  position: relative;
-  isolation: isolate;
-  color: var(--text);
-}
-
-html[data-theme^="prairie"] .nav-bubble::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -14px; /* 20px icon + 14 either side = a 48px circle */
-  border-radius: 9999px;
-  background: var(--lens-fill);
-  box-shadow: var(--lens-shadow);
 }
 
 /* Hovering any other row lays the same glass over the whole row. It is drawn,
@@ -239,13 +262,8 @@ html[data-theme^="prairie"] .nav-bubble::before {
   }
 }
 
-/* On phones the bubble holds the icon and its label. */
-html[data-theme^="prairie"] a.nav-bubble::before {
-  inset: 2px 0;
-  border-radius: 20px;
-}
-
 @media (prefers-reduced-motion: reduce) {
+  html[data-theme^="prairie"] .nav-orb,
   html[data-theme^="prairie"] .app-sidebar :is(a, button)::before {
     transition: none !important;
   }
