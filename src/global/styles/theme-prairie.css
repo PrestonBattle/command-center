@@ -46,6 +46,7 @@ html[data-theme="prairie"]:root[data-mantine-color-scheme] {
   --float-shadow: 0 10px 32px -16px rgb(28 34 44 / 0.2);
   --float-solid: #ffffff;
   --float-saturate: 180%;
+  --nav-hover: rgb(23 24 26 / 0.05); /* a darker white */
 
   /* Clear glass: the middle lets the page colors through, the light sits on
      the edges and in one diagonal streak. White highlights need something
@@ -101,6 +102,7 @@ html[data-theme="prairie-night"]:root[data-mantine-color-scheme] {
   --float-solid: #202126;
   /* No boost at night: it turned the faint blue into a bright one. */
   --float-saturate: 100%;
+  --nav-hover: rgb(255 255 255 / 0.07); /* a lighter grey */
 
   --lens-fill:
     linear-gradient(115deg, transparent 22%, rgb(255 255 255 / 0.17) 36%, rgb(255 255 255 / 0.03) 47%, transparent 60%),
@@ -234,38 +236,21 @@ html[data-theme^="prairie"] .app-sidebar a[data-active] {
   font-weight: 700;
 }
 
-/* Hovering any other row lays the same glass over the whole row. It is drawn,
-   not a backdrop-filter: inside the sidebar's own glass there is nothing left
-   for a second filter to blur. */
+/* Hovering another row only shifts its shade. The orb is the one piece of
+   glass in the nav, so it stays the thing you notice. */
+html[data-theme^="prairie"] .app-sidebar :is(a, button) {
+  border-radius: 9999px;
+}
+
 @media (hover: hover) {
-  html[data-theme^="prairie"] .app-sidebar :is(a, button):not([data-active]) {
-    position: relative;
-    isolation: isolate;
-    border-radius: 9999px;
-    background: transparent;
-  }
-
-  html[data-theme^="prairie"] .app-sidebar :is(a, button):not([data-active])::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--lens-fill);
-    box-shadow: var(--lens-shadow);
-    opacity: 0;
-    transition: opacity 160ms ease;
-  }
-
-  html[data-theme^="prairie"] .app-sidebar :is(a, button):not([data-active]):hover::before {
-    opacity: 1;
+  html[data-theme^="prairie"] .app-sidebar :is(a, button):not([data-active]):hover {
+    background: var(--nav-hover);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme^="prairie"] .nav-orb,
-  html[data-theme^="prairie"] .app-sidebar :is(a, button)::before {
-    transition: none !important;
+  html[data-theme^="prairie"] .nav-orb {
+    transition: none;
   }
 }
 
