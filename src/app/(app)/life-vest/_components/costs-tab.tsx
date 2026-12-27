@@ -9,7 +9,8 @@ export function CostsTab({ viewPromise }: { viewPromise: Promise<LifeVestView> }
     <SectionBoundary
       errorMessage="Couldn't load your costs."
       skeleton={
-        <SkeletonPanel title="Monthly costs" label="your costs">
+        <SkeletonPanel label="your costs">
+          <SkeletonLine width="w-52" height="h-11" className="rounded-full" />
           {Array.from({ length: 6 }, (_, i) => <SkeletonLine key={i} height="h-12" className="rounded-lg" />)}
         </SkeletonPanel>
       }

@@ -55,7 +55,7 @@ export function FloorForm({ initialValues, action, submitLabel, back, secondary,
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <GlassPanel padding="lg">
+      <GlassPanel padding={quick ? "lg" : "md"}>
         {header}
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
           {quick ? (

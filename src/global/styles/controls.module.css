@@ -43,6 +43,13 @@
   box-shadow: var(--pill-shadow);
 }
 
+/* The pill slides between options; skip the slide when motion is unwelcome. */
+@media (prefers-reduced-motion: reduce) {
+  .segmentedIndicator {
+    transition: none;
+  }
+}
+
 /* Choice cards (Radio.Card), e.g. the theme picker: a light inset tile that
    gets an accent ring when chosen. The ring is 2px so "checked" doesn't rely
    on a color change alone; the radio dot inside says it too. */
