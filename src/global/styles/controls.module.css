@@ -13,6 +13,13 @@
     min-height: 44px;
     min-width: 44px;
   }
+
+  .segmentedLabel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
 }
 
 /* The status filter on Clients: a glass track with a white pill, not

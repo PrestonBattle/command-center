@@ -172,7 +172,9 @@ time, extract it instead. Known building blocks:
 - `global/components/floor/` — `FloorForm` (expenses + live floor summary),
   used by onboarding and Life vest. `quick` (onboarding) asks one rough
   total per section with "Break it down"; `global/lib/quick-floor.ts` says
-  where that total is stored. The full form lists costs as rows and has
+  where that total is stored. The full form shows Personal or Business at a
+  time (`useCostScope`; a failed save moves to the side with the error,
+  `global/lib/cost-scope.ts`), lists costs as rows and has
   custom costs ("Add a cost"): expense rows with no category, synced on
   save by `global/lib/custom-costs.ts` (`planCustomCostSync`).
 - `global/lib/save-floor.ts`, `create-clients.ts` — server-only writes

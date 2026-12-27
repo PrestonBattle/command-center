@@ -9,9 +9,10 @@ import type { ActionResult } from "@/global/lib/action-result";
 import { BUSINESS_CATEGORIES, PERSONAL_CATEGORIES } from "@/global/lib/expense-categories";
 import { previewFloor } from "@/global/lib/floor-form";
 import { floorSchema, type FloorFormValues } from "@/global/lib/schemas/floor";
-import { ExpenseFields } from "./expense-fields";
 import { QuickExpenseFields } from "./quick-expense-fields";
 import { FloorSummary } from "./floor-summary";
+import { ScopedExpenseFields } from "./scoped-expense-fields";
+import { useCostScope } from "./use-cost-scope";
 
 type FloorFormProps = {
   initialValues: FloorFormValues;
@@ -25,7 +26,8 @@ type FloorFormProps = {
   header?: ReactNode;
   /**
    * Onboarding: one rough total per section with an optional breakdown,
-   * instead of all fifteen categories. Life vest keeps the full form.
+   * instead of all fifteen categories. Life vest keeps the full form,
+   * Personal and Business one at a time.
    */
   quick?: boolean;
 };
@@ -36,6 +38,7 @@ type FloorFormProps = {
  * to re-render on every keystroke.
  */
 export function FloorForm({ initialValues, action, submitLabel, back, secondary, onSuccess, header, quick = false }: FloorFormProps) {
+  const { scope, setScope, showErrors } = useCostScope();
   const { form, onSubmit, pending, formError } = useActionForm<FloorFormValues>({
     schema: floorSchema,
     action,
@@ -44,6 +47,7 @@ export function FloorForm({ initialValues, action, submitLabel, back, secondary,
     initialValues: quick ? initialValues : { ...initialValues, custom: initialValues.custom ?? [] },
     mode: "controlled",
     onSuccess,
+    onInvalid: showErrors,
   });
   const values = form.getValues();
   const breakdown = previewFloor(values);
@@ -76,10 +80,7 @@ export function FloorForm({ initialValues, action, submitLabel, back, secondary,
               />
             </>
           ) : (
-            <>
-              <ExpenseFields title="Personal" scope="personal" categories={PERSONAL_CATEGORIES} totalCents={breakdown.personalCents} form={form} />
-              <ExpenseFields title="Business" scope="business" categories={BUSINESS_CATEGORIES} totalCents={breakdown.businessCents} form={form} />
-            </>
+            <ScopedExpenseFields scope={scope} onScopeChange={setScope} breakdown={breakdown} form={form} />
           )}
           <FieldGrid cols={2}>
             <PercentInput

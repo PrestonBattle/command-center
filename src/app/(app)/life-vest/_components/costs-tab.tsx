@@ -3,7 +3,7 @@ import { SkeletonLine, SkeletonPanel } from "@/global/components/skeleton";
 import type { LifeVestView } from "../_server/queries";
 import { FloorSection } from "./floor-section";
 
-/** The Monthly costs tab: every cost, custom ones included, with the floor beside them. */
+/** The Monthly costs tab: personal or business costs, custom ones included, with the floor beside them. */
 export function CostsTab({ viewPromise }: { viewPromise: Promise<LifeVestView> }) {
   return (
     <SectionBoundary

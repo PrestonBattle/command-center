@@ -2,14 +2,15 @@ import { describe, expect, it } from "vitest";
 import { lifeVestTabHref, toLifeVestTab } from "./tabs";
 
 describe("Life vest tabs", () => {
-  it("reads ?tab=, defaulting to the dashboard", () => {
+  it("reads ?tab=, defaulting to the monthly costs", () => {
+    expect(toLifeVestTab("what-if")).toBe("what-if");
     expect(toLifeVestTab("costs")).toBe("costs");
-    expect(toLifeVestTab(undefined)).toBe("dashboard");
-    expect(toLifeVestTab("nope")).toBe("dashboard");
+    expect(toLifeVestTab(undefined)).toBe("costs");
+    expect(toLifeVestTab("dashboard")).toBe("costs");
   });
 
-  it("links the dashboard to the bare page", () => {
-    expect(lifeVestTabHref("dashboard")).toBe("/life-vest");
-    expect(lifeVestTabHref("costs")).toBe("/life-vest?tab=costs");
+  it("links the monthly costs to the bare page", () => {
+    expect(lifeVestTabHref("costs")).toBe("/life-vest");
+    expect(lifeVestTabHref("what-if")).toBe("/life-vest?tab=what-if");
   });
 });
