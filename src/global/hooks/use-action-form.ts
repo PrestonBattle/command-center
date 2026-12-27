@@ -17,6 +17,8 @@ type Options<V> = {
   mode?: "controlled" | "uncontrolled";
   /** Runs after `{ ok: true }`, e.g. to close a modal or reset the form. */
   onSuccess?: () => void;
+  /** Runs when fields were rejected, by the browser or the server, e.g. to reveal a hidden one. */
+  onInvalid?: (errors: Record<string, unknown>, values: V) => void;
 };
 
 /**
@@ -33,6 +35,7 @@ export function useActionForm<V extends Record<string, unknown>>({
   initialValues,
   mode = "uncontrolled",
   onSuccess,
+  onInvalid,
 }: Options<V>): {
   form: UseFormReturnType<V>;
   onSubmit: (event?: React.FormEvent<HTMLFormElement>) => void;
@@ -65,11 +68,17 @@ export function useActionForm<V extends Record<string, unknown>>({
           onSuccess?.();
           return;
         }
-        if (result.fieldErrors) form.setErrors(result.fieldErrors);
+        if (result.fieldErrors) {
+          form.setErrors(result.fieldErrors);
+          onInvalid?.(result.fieldErrors, values);
+        }
         setFormError(result.formError ?? null);
       });
     },
-    () => setFormError("Please check the highlighted fields."),
+    (errors, values) => {
+      setFormError("Please check the highlighted fields.");
+      onInvalid?.(errors, values);
+    },
   );
 
   return { form, onSubmit, pending, formError };

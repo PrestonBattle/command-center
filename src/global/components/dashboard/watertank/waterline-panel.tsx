@@ -15,6 +15,8 @@ type WaterLinePanelProps = {
   taxRate: number;
   /** Monthly recurring revenue, normalized. */
   revenue: number;
+  /** How much of the floor is this month's one-time purchases, so a jump explains itself. */
+  oneTime?: number;
   topClientName?: string;
   topClientMrr?: number;
   className?: string;
@@ -26,7 +28,7 @@ type WaterLinePanelProps = {
  * With no floor set there's nothing to measure against, so it shows how to
  * set one instead of a misleading "0% of what you need".
  */
-export function WaterLinePanel({ personal, business, taxRate, revenue, topClientName, topClientMrr, className = "" }: WaterLinePanelProps) {
+export function WaterLinePanel({ personal, business, taxRate, revenue, oneTime, topClientName, topClientMrr, className = "" }: WaterLinePanelProps) {
   // The floor formula lives in one place (global/lib/floor.ts); this panel
   // works in dollars, so convert in and out.
   const floor =
@@ -57,6 +59,7 @@ export function WaterLinePanel({ personal, business, taxRate, revenue, topClient
         {hasFloor ? (
           <SnapshotFigures
             floor={floor}
+            oneTime={oneTime}
             revenue={revenue}
             coverage={coverage}
             taxUncovered={taxUncovered}

@@ -12,9 +12,9 @@ export type StepperProps = {
 };
 
 const DOT = {
-  done: "bg-[var(--accent)] text-white border-[var(--accent)]",
-  active: "bg-white/70 text-[var(--accent)] border-[var(--accent)]",
-  todo: "bg-white/30 text-[var(--text-faint)] border-[var(--divider)]",
+  done: "bg-[var(--accent)] text-[var(--on-accent)] border-[var(--accent)]",
+  active: "bg-[var(--field-bg)] text-[var(--accent)] border-[var(--accent)]",
+  todo: "bg-[var(--surface-inset)] text-[var(--text-faint)] border-[var(--divider)]",
 } as const;
 
 /**

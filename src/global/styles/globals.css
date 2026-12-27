@@ -15,6 +15,9 @@
 @import "./theme-studio.css";
 /* Ink and Paper: night-blue page, flat black or white cards. */
 @import "./theme-ink-paper.css";
+/* Prairie: faint curves, solid cards, glass on what floats. After the two
+   above, whose palettes it shares. */
+@import "./theme-prairie.css";
 /* Print and Save as PDF: plain paper in every theme. Last, so it wins. */
 @import "./print.css";
 
@@ -81,13 +84,13 @@
 }
 
 @theme inline {
-  /* next/font sets --font-geist on <html>; Tailwind's font-sans and
-     font-display utilities read them. */
-  --font-sans: var(--font-geist), system-ui, sans-serif;
-  /* Same family as the body since the switch to Geist; kept as its own
+  /* next/font sets --font-app on <html> (fonts.ts); Tailwind's font-sans and
+     font-display utilities read it. */
+  --font-sans: var(--font-app), system-ui, sans-serif;
+  /* Same family as the body; kept as its own
      token so headings can get their own face later without touching
      every component. */
-  --font-display: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-app), system-ui, sans-serif;
 }
 
 html {
@@ -105,7 +108,16 @@ body {
   position: relative;
   /* Not var(--font-sans): with `@theme inline` that name only exists inside
      Tailwind's utilities, and here it would be Tailwind's default stack. */
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-app), system-ui, sans-serif;
   color: var(--text);
   background: var(--bg-base);
+}
+
+/* Headings and big figures sit tighter than body text: Plus Jakarta Sans is
+   wide, and at 24px+ its default spacing looks loose. In a layer, so a
+   Tailwind tracking utility still wins. */
+@layer components {
+  .font-display {
+    letter-spacing: -0.025em;
+  }
 }

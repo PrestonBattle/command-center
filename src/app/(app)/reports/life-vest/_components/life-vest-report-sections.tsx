@@ -46,7 +46,7 @@ export async function LifeVestReportSections({ reportPromise }: { reportPromise:
         />
       </ReportSection>
 
-      <ReportSection title="Monthly costs" description="Every cost behind the floor, including ones you added yourself.">
+      <ReportSection title="This month's costs" description="Every cost behind the floor, including ones you added yourself and any purchases that count this month.">
         <ReportTable
           caption="Personal costs"
           columns={[{ label: "Personal" }, { label: "Per month", ...money }]}

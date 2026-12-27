@@ -2,7 +2,7 @@ import { scheduleForMonth } from "@/global/lib/billing";
 import { addMonths, monthOf } from "@/global/lib/dates";
 import { effectivePayments } from "@/global/lib/effective-payments";
 import type { MonthlyEmailInput } from "@/global/lib/emails/monthly-email";
-import { floorFromSaved } from "@/global/lib/floor-form";
+import { floorInMonth } from "@/global/lib/purchases";
 import type { DigestData } from "../../../_lib/weekly-digest-input";
 import { buildMonthlyReport } from "./monthly-report";
 
@@ -24,7 +24,7 @@ export function monthlyEmailInput(
     payments: effectivePayments({ today, clients, services, payments }),
     clients,
     leads: data.leads,
-    floorCents: floorFromSaved(data.expenses, data.org.tax_reserve_rate),
+    floorCents: floorInMonth(data.expenses, data.purchases, month, data.org.tax_reserve_rate),
   });
 
   return {

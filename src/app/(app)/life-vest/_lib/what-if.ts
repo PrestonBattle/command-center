@@ -24,8 +24,3 @@ export function applyWhatIf(i: WhatIfInputs) {
   });
   return { revenueCents, floorCents, gapCents: revenueCents - floorCents };
 }
-
-/** Floor coverage as a whole percent: 114 means revenue is 114% of the floor. */
-export function coveragePercent(revenueCents: number, floorCents: number): number {
-  return floorCents > 0 ? Math.round((revenueCents / floorCents) * 100) : 0;
-}

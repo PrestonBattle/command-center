@@ -8,7 +8,7 @@ import { buildLifeVestReport, type LifeVestReport } from "../_lib/life-vest-repo
 export async function getLifeVestReport(): Promise<LifeVestReport> {
   const data = await loadBusiness();
   return buildLifeVestReport({
-    expenses: data.expenses,
+    expenses: data.costs,
     taxRate: data.org.tax_reserve_rate,
     revenueCents: data.revenueCents,
     revenueIsEstimate: data.revenueIsEstimate,

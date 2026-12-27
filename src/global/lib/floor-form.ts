@@ -43,10 +43,15 @@ function asDollars(value: number | string): number {
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
-/** The floor for what's typed so far, recalculated on every keystroke. */
-export function previewFloor(values: FloorFormValues): FloorBreakdown {
-  let personalCents = 0;
-  let businessCents = 0;
+/** What this month's one-time and financed purchases add, per side. */
+export type OneTimeCosts = { personalCents: number; businessCents: number };
+
+/**
+ * The floor for what's typed so far, recalculated on every keystroke. Pass
+ * `oneTime` to include this month's purchases on top of the monthly costs.
+ */
+export function previewFloor(values: FloorFormValues, oneTime: OneTimeCosts = { personalCents: 0, businessCents: 0 }): FloorBreakdown {
+  let { personalCents, businessCents } = oneTime;
   for (const c of EXPENSE_CATEGORIES) {
     const cents = dollarsToCents(asDollars(values.expenses[c.key]));
     if (c.scope === "personal") personalCents += cents;

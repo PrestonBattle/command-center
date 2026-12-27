@@ -13,6 +13,13 @@
     min-height: 44px;
     min-width: 44px;
   }
+
+  .segmentedLabel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
 }
 
 /* The status filter on Clients: a glass track with a white pill, not
@@ -36,6 +43,13 @@
   box-shadow: var(--pill-shadow);
 }
 
+/* The pill slides between options; skip the slide when motion is unwelcome. */
+@media (prefers-reduced-motion: reduce) {
+  .segmentedIndicator {
+    transition: none;
+  }
+}
+
 /* Choice cards (Radio.Card), e.g. the theme picker: a light inset tile that
    gets an accent ring when chosen. The ring is 2px so "checked" doesn't rely
    on a color change alone; the radio dot inside says it too. */
@@ -54,6 +68,33 @@
 .radioCard:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* One-tap choices (Chip): an inset pill. The chosen one gets an accent ring
+   and a check, so it never relies on color alone. */
+.chipLabel {
+  min-height: 40px;
+  background: var(--surface-inset);
+  border: 1px solid var(--divider);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.chipLabel[data-checked] {
+  background: var(--field-bg);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--text);
+}
+
+.chipCheck {
+  color: var(--accent);
+}
+
+@media (pointer: coarse) {
+  .chipLabel {
+    min-height: 44px;
+  }
 }
 
 /* Notifications ("Saved", "Couldn't move …"): theme text colors instead of

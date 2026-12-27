@@ -51,19 +51,20 @@ async function sendDue({ org, owner }: EmailRecipient, now: Date, config: Config
 
   try {
     const dl = adminDataLayer(org.id, owner.id);
-    const [to, clients, services, payments, expenses, leads] = await Promise.all([
+    const [to, clients, services, payments, expenses, purchases, leads] = await Promise.all([
       ownerEmail(owner.id),
       dl.clients.list(),
       dl.clientServices.list(),
       dl.payments.list(),
       dl.expenses.list(),
+      dl.purchases.list(),
       dl.leads.list(),
     ]);
     if (!to) {
       logWarn("emails:job", "owner has no email address", { orgId: org.id });
       return outcome;
     }
-    const data: DigestData = { org, firstName: owner.first_name, today: localDate, clients, services, payments, expenses, leads };
+    const data: DigestData = { org, firstName: owner.first_name, today: localDate, clients, services, payments, expenses, purchases, leads };
 
     for (const kind of kinds) {
       try {

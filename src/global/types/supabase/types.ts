@@ -6,6 +6,8 @@
 
 export type MemberRole = "owner";
 export type ExpenseScope = "personal" | "business";
+/** How a financed purchase is paid. */
+export type PaymentFrequency = "monthly" | "biweekly";
 export type ClientStatus = "active" | "onboarding" | "paused" | "ended";
 export type LeadStage = "new" | "contacted" | "proposal" | "won" | "lost";
 export type SourceChannel = "referral" | "ppc" | "email" | "event" | "social" | "other";
@@ -64,6 +66,32 @@ export interface ExpenseRow {
   category: string | null;
   label: string;
   amount_cents: number;
+}
+
+/**
+ * Something bought once, paid in full or financed. Counts toward the floor
+ * only in the months it covers: see global/lib/purchases.ts.
+ */
+export interface PurchaseRow {
+  id: string;
+  org_id: string;
+  created_at: string;
+  scope: ExpenseScope;
+  label: string;
+  /** The whole price. */
+  amount_cents: number;
+  /** The day it was bought, or the first payment if financed. */
+  starts_on: string;
+  /** Paid in full: 1 = that month only, 2 = split with the next month. */
+  spread_months: 1 | 2;
+  /** Null when paid in full. */
+  payment_frequency: PaymentFrequency | null;
+  /** One financed payment; null when paid in full. */
+  payment_cents: number | null;
+  /** Financed only: how many months it runs, the first payment's included. Null = until it's paid off. */
+  term_months: number | null;
+  /** Financed only: stops counting from this month. */
+  paid_off_on: string | null;
 }
 
 /* ---------- clients ---------- */

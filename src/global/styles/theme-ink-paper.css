@@ -14,6 +14,7 @@
  * 9:1+ on black; field border 3.8:1 on black.
  */
 html[data-theme="ink"]:root[data-mantine-color-scheme],
+html[data-theme="prairie-night"]:root[data-mantine-color-scheme],
 html[data-theme="paper"]:root[data-mantine-color-scheme] {
   --text: #f4f4f5;
   --text-muted: #d4dbe0;
@@ -63,7 +64,8 @@ html[data-theme="paper"]:root[data-mantine-color-scheme] {
 }
 
 /* ---------- Ink: black cards ---------- */
-html[data-theme="ink"]:root[data-mantine-color-scheme] {
+html[data-theme="ink"]:root[data-mantine-color-scheme],
+html[data-theme="prairie-night"]:root[data-mantine-color-scheme] {
   --glass-tint: #0a0a0b;
   --glass-tint-amount: 100%;
   --glass-gloss: transparent;
@@ -86,8 +88,11 @@ html[data-theme="ink"]:root[data-mantine-color-scheme] {
 
 html[data-theme="ink"] .mantine-Menu-dropdown,
 html[data-theme="ink"] .mantine-Popover-dropdown,
-html[data-theme="ink"] .mantine-Combobox-dropdown {
-  background: #0a0a0b;
+html[data-theme="ink"] .mantine-Combobox-dropdown,
+html[data-theme="prairie-night"] .mantine-Menu-dropdown,
+html[data-theme="prairie-night"] .mantine-Popover-dropdown,
+html[data-theme="prairie-night"] .mantine-Combobox-dropdown {
+  background: var(--mantine-color-body);
   border-color: #2a2a30;
 }
 

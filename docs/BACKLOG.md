@@ -630,6 +630,20 @@ schema changes.
   Personal and Business adds a named custom cost (an expense row with no
   category); remove with the bin. No schema change.
 
+- [x] **LV2 · Costs first, coverage in a bar** · `ready` (Preston asked Dec 27) · after LV1
+  The Dashboard tab repeated the dashboard's Snapshot, so it goes. Tabs are
+  Monthly costs (first) and What if. Coverage, revenue, cushion and biggest
+  client sit in a slim bar beside the tabs. Personal and Business costs show
+  one at a time.
+
+- [x] **LV3 · One-time and financed purchases** · `ready` (Preston asked Dec 27; he reviews the table and floor change) · after LV2
+  A One-time tab. A purchase counts in full in its month, or split with the
+  next month (the default after the 15th, changeable per purchase). Financed
+  ones add their payment (monthly, or every 2 weeks averaged) for a set
+  number of months (6, 12, 36 or typed) or until marked paid off, whichever
+  comes first. Included in the floor everywhere it's shown for a month; the
+  12-month chart keeps the monthly-costs floor. New `purchases` table.
+
 ## Dashboard
 
 - [x] **D1 · Explain numbers with "?" tips** · `ready`

@@ -4,6 +4,7 @@ import { cache } from "react";
 import { getCurrentOrg } from "@/global/data";
 import { scheduleForMonth, scheduleTotals, type ScheduledPayment } from "@/global/lib/billing";
 import { formatMonth, monthOf, monthParam, parseMonthParam, todayIso, type YearMonth } from "@/global/lib/dates";
+import { floorInMonth } from "@/global/lib/purchases";
 import { earlierOverdue } from "../../_lib/earlier-overdue";
 import { loadBusiness } from "../../_lib/load-business";
 import { collectedByMonth, monthsAtFloor } from "../_lib/revenue-history";
@@ -53,7 +54,7 @@ export async function getMoneyView({ month, isCurrent }: MoneyMonth): Promise<Mo
 
   return {
     totals: scheduleTotals(rows),
-    floorCents: data.floorCents,
+    floorCents: floorInMonth(data.expenses, data.purchases, month, data.org.tax_reserve_rate),
     rows,
     earlier: isCurrent ? earlierOverdue(month, scheduleInput) : [],
     oneOffs: oneOffsForMonth(data.payments, data.clients, month),
@@ -62,7 +63,7 @@ export async function getMoneyView({ month, isCurrent }: MoneyMonth): Promise<Mo
   };
 }
 
-/** The last 12 months of money actually received, against today's floor. */
+/** The last 12 months of money actually received, against today's floor from monthly costs (a one-time purchase shouldn't raise the line for every month). */
 export type RevenueHistoryView = {
   months: { label: string; shortLabel: string; cents: number }[];
   floorCents: number;
@@ -80,7 +81,7 @@ export async function getRevenueHistory(): Promise<RevenueHistoryView> {
       shortLabel: formatMonth(m.month).slice(0, 3),
       cents: m.cents,
     })),
-    floorCents: data.floorCents,
-    atFloor: monthsAtFloor(months, data.floorCents),
+    floorCents: data.baseFloorCents,
+    atFloor: monthsAtFloor(months, data.baseFloorCents),
   };
 }
