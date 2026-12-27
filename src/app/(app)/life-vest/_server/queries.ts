@@ -30,7 +30,7 @@ export type LifeVestView = {
   floorValues: FloorFormValues;
 };
 
-/** Revenue, the floor and the saved costs, shaped for the three Life vest sections. */
+/** Revenue, the floor and the saved costs, shaped for the coverage bar, the costs form and What if. */
 export async function getLifeVestView(): Promise<LifeVestView> {
   const data = await loadBusiness();
   const clients = revenueByClient(data.clients, data.services, data.today);

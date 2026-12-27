@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { sendClientError } from "@/global/lib/log/send-client-error";
-import { geist } from "@/global/styles/fonts";
+import { appFont } from "@/global/styles/fonts";
 import "@/global/styles/globals.css";
 import "@/global/components/glass/style.css";
 
@@ -18,7 +18,7 @@ export default function GlobalError({ error }: Props) {
   useEffect(() => sendClientError("client:root", error), [error]);
   return (
     // data-mantine-color-scheme is what the theme's color variables key on.
-    <html lang="en" data-theme="harbor" data-mantine-color-scheme="light" className={geist.variable}>
+    <html lang="en" data-theme="harbor" data-mantine-color-scheme="light" className={appFont.variable}>
       <body>
         <main className="flex min-h-dvh items-center justify-center px-4">
           <div className="glass flex max-w-md flex-col items-center gap-3 rounded-3xl p-10 text-center">

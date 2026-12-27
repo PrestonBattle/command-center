@@ -19,6 +19,8 @@ html:root[data-mantine-color-scheme] {
   --mantine-color-dimmed: var(--text-faint);
   --mantine-color-placeholder: var(--text-faint);
   --mantine-color-text: var(--text);
+  /* The show-password eye: Mantine's own is near-black, lost on dark fields. */
+  --mantine-color-gray-light-color: var(--text-muted);
 
   /* Harbor's button colors, pinned so light variants (Mark paid, Open Money)
      use harbor blue rather than whichever shade Mantine would pick. */

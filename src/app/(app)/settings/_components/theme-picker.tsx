@@ -6,7 +6,7 @@ import { useThemeChoice } from "../_hooks/use-theme-choice";
 
 /**
  * One card per theme, as a radio group: arrow keys move between themes and
- * screen readers announce "radio, 2 of 3, checked". Picking one switches
+ * screen readers announce "radio, 2 of 5, checked". Picking one switches
  * the whole app at once.
  */
 export function ThemePicker({ initial }: { initial: ThemeId }) {

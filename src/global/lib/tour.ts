@@ -27,7 +27,7 @@ export const TOUR_STEPS: TourStep[] = [
     href: "/",
     targets: ["nav", "mobile-nav"],
     title: "Everything is one tap away",
-    body: "Dashboard, Clients, Leads, Money, Life vest and Settings. This menu is always here.",
+    body: "Dashboard, Life vest, Clients, Leads, Money and Settings. This menu is always here.",
   },
   {
     id: "dashboard",

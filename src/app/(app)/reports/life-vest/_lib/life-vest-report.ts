@@ -1,7 +1,8 @@
 import { EXPENSE_CATEGORIES } from "@/global/lib/expense-categories";
 import { floorBreakdown, sumExpenses, type FloorBreakdown } from "@/global/lib/floor";
 import type { ExpenseRow } from "@/global/types/supabase/types";
-import { applyWhatIf, coveragePercent } from "../../../life-vest/_lib/what-if";
+import { coveragePercent } from "../../../life-vest/_lib/coverage";
+import { applyWhatIf } from "../../../life-vest/_lib/what-if";
 
 /** Average days in a month, the same figure the floor summary uses for "a day". */
 const DAYS_PER_MONTH = 30.4;

@@ -58,6 +58,13 @@
     display: none !important;
   }
 
+  /* The page header is a glass bar in the Prairie themes. */
+  .app-header {
+    padding: 0 0 12px !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
   /* Keep things whole across pages. */
   .report-section,
   tr {

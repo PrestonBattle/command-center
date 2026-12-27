@@ -13,6 +13,13 @@
     min-height: 44px;
     min-width: 44px;
   }
+
+  .segmentedLabel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
 }
 
 /* The status filter on Clients: a glass track with a white pill, not
@@ -34,6 +41,13 @@
 .segmentedIndicator {
   background: var(--glass-tint);
   box-shadow: var(--pill-shadow);
+}
+
+/* The pill slides between options; skip the slide when motion is unwelcome. */
+@media (prefers-reduced-motion: reduce) {
+  .segmentedIndicator {
+    transition: none;
+  }
 }
 
 /* Choice cards (Radio.Card), e.g. the theme picker: a light inset tile that

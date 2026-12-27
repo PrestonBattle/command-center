@@ -4,13 +4,14 @@ import { PageHeader } from "@/global/components/layout";
 import { PageTabs } from "@/global/components/page-tabs";
 import { navIconFor } from "@/global/config/config";
 import { CostsTab } from "./_components/costs-tab";
-import { DashboardTab } from "./_components/dashboard-tab";
+import { CoverageSection } from "./_components/coverage-section";
+import { WhatIfTab } from "./_components/what-if-tab";
 import { LIFE_VEST_TABS, lifeVestTabHref, toLifeVestTab } from "./_lib/tabs";
 import { getLifeVestView } from "./_server/queries";
 
 type Props = { searchParams: Promise<{ tab?: string }> };
 
-/** The floor, in two tabs: the dashboard (coverage, What if) and the monthly costs behind it. */
+/** The costs behind the floor, and What if, with where you stand beside the tabs. */
 export default async function LifeVestPage({ searchParams }: Props) {
   const tab = toLifeVestTab((await searchParams).tab);
   const viewPromise = getLifeVestView();
@@ -27,8 +28,15 @@ export default async function LifeVestPage({ searchParams }: Props) {
           </ButtonLink>
         }
       />
-      <PageTabs label="Life vest sections" tabs={LIFE_VEST_TABS} current={tab} hrefFor={lifeVestTabHref} />
-      {tab === "costs" ? <CostsTab viewPromise={viewPromise} /> : <DashboardTab viewPromise={viewPromise} />}
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
+        <div className="max-w-full xl:shrink-0">
+          <PageTabs label="Life vest sections" tabs={LIFE_VEST_TABS} current={tab} hrefFor={lifeVestTabHref} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <CoverageSection viewPromise={viewPromise} />
+        </div>
+      </div>
+      {tab === "costs" ? <CostsTab viewPromise={viewPromise} /> : <WhatIfTab viewPromise={viewPromise} />}
     </>
   );
 }

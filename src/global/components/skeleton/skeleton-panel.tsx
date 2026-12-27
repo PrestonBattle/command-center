@@ -4,8 +4,8 @@ import { SkeletonLine } from "./skeleton-line";
 import { SkeletonRegion } from "./skeleton-region";
 
 type Props = {
-  /** The panel's real title, shown while its content loads. */
-  title: string;
+  /** The panel's real title, shown while its content loads. Leave out if the panel has none. */
+  title?: string;
   /** Read as "Loading services…". */
   label: string;
   lines?: number;

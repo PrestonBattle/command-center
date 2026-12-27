@@ -630,6 +630,12 @@ schema changes.
   Personal and Business adds a named custom cost (an expense row with no
   category); remove with the bin. No schema change.
 
+- [x] **LV2 · Costs first, coverage in a bar** · `ready` (Preston asked Dec 27) · after LV1
+  The Dashboard tab repeated the dashboard's Snapshot, so it goes. Tabs are
+  Monthly costs (first) and What if. Coverage, revenue, cushion and biggest
+  client sit in a slim bar beside the tabs. Personal and Business costs show
+  one at a time.
+
 ## Dashboard
 
 - [x] **D1 · Explain numbers with "?" tips** · `ready`
