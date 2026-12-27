@@ -12,8 +12,8 @@ export const THEMES = [
   {
     id: "prairie",
     label: "Prairie",
-    description: "Soft white curves, white cards and a glass sidebar.",
-    swatches: ["#FFFFFF", "#EEEEEE", "#17181A"],
+    description: "Mist, blush and champagne, with white cards and a glass sidebar.",
+    swatches: ["#DCE6EC", "#F5E6E4", "#17181A"],
   },
   {
     id: "prairie-night",

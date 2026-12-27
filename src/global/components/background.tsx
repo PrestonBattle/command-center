@@ -1,6 +1,6 @@
 import { PrairieField } from "./prairie-field";
 
-/** Everything behind the page. The blobs belong to the Harbor family and Studio, the curves to Prairie; CSS shows one or the other. */
+/** Everything behind the page. The blobs carry each theme's colors; the curves on top show only in the Prairie themes. */
 export function Background() {
   return (
     <div

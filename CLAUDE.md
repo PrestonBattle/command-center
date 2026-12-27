@@ -282,11 +282,12 @@ time, extract it instead. Known building blocks:
 
 ## Styling
 
-- Prairie is the default: a near-white page crossed by faint blurred curves,
+- Prairie is the default: Harbor's mist / blush / champagne page (read
+  from `:root`, so changing Harbor's changes both) under faint blurred curves,
   solid white cards with no outline, near-black text and black pill buttons.
   **Glass is only for what floats** (sidebar, phone tab bar, page header),
   never for content cards. The current page is a glass bubble around its nav
-  icon. Prairie night is the same in near-black. Settings also offers Studio
+  icon. Prairie night is near-black with those colors barely showing. Settings also offers Studio
   (white and grey, no glass), Harbor (glass on a blurred mist / powder /
   champagne background) and Ink (night blue with solid black cards).
 - The typeface is Plus Jakarta Sans (`global/styles/fonts.ts`, `--font-app`). `Glass` / `GlassPanel` are still
