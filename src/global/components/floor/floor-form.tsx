@@ -7,7 +7,7 @@ import { MoneyInput, PercentInput } from "@/global/components/inputs";
 import { useActionForm } from "@/global/hooks/use-action-form";
 import type { ActionResult } from "@/global/lib/action-result";
 import { BUSINESS_CATEGORIES, PERSONAL_CATEGORIES } from "@/global/lib/expense-categories";
-import { previewFloor } from "@/global/lib/floor-form";
+import { previewFloor, type OneTimeCosts } from "@/global/lib/floor-form";
 import { floorSchema, type FloorFormValues } from "@/global/lib/schemas/floor";
 import { QuickExpenseFields } from "./quick-expense-fields";
 import { FloorSummary } from "./floor-summary";
@@ -30,6 +30,8 @@ type FloorFormProps = {
    * Personal and Business one at a time.
    */
   quick?: boolean;
+  /** Life vest: this month's purchases, shown as their own line in the floor summary. */
+  oneTime?: OneTimeCosts;
 };
 
 /**
@@ -37,7 +39,7 @@ type FloorFormProps = {
  * recalculated live beside them. Controlled mode, because the summary has
  * to re-render on every keystroke.
  */
-export function FloorForm({ initialValues, action, submitLabel, back, secondary, onSuccess, header, quick = false }: FloorFormProps) {
+export function FloorForm({ initialValues, action, submitLabel, back, secondary, onSuccess, header, quick = false, oneTime }: FloorFormProps) {
   const { scope, setScope, showErrors } = useCostScope();
   const { form, onSubmit, pending, formError } = useActionForm<FloorFormValues>({
     schema: floorSchema,
@@ -51,6 +53,8 @@ export function FloorForm({ initialValues, action, submitLabel, back, secondary,
   });
   const values = form.getValues();
   const breakdown = previewFloor(values);
+  // The gap between the two floors, so a personal purchase's share of tax is in it.
+  const oneTimeCents = previewFloor(values, oneTime).floorCents - breakdown.floorCents;
   const taxPercent = values.tax_rate === "" ? 25 : Number(values.tax_rate);
 
   return (
@@ -102,7 +106,7 @@ export function FloorForm({ initialValues, action, submitLabel, back, secondary,
       </GlassPanel>
       {/* Sticky on wide screens: the total stays in view while you scroll the costs. */}
       <div className="lg:sticky lg:top-4">
-        <FloorSummary breakdown={breakdown} taxPercent={Number.isFinite(taxPercent) ? taxPercent : 25} />
+        <FloorSummary breakdown={breakdown} oneTimeCents={oneTimeCents} taxPercent={Number.isFinite(taxPercent) ? taxPercent : 25} />
       </div>
     </div>
   );

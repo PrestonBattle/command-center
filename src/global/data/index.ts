@@ -13,6 +13,7 @@ import type {
   FileRow,
   LeadRow,
   PaymentRow,
+  PurchaseRow,
   SourceRow,
   TagRow,
 } from "../types/supabase/types";
@@ -45,6 +46,7 @@ export function createDataLayer(supabase: SupabaseClient, orgId: string, memberI
     files: createCrud<FileRow>(TABLES.files, orgId, supabase),
     leads: createCrud<LeadRow>(TABLES.leads, orgId, supabase),
     payments: createCrud<PaymentRow>(TABLES.payments, orgId, supabase),
+    purchases: createCrud<PurchaseRow>(TABLES.purchases, orgId, supabase),
     sources: createCrud<SourceRow>(TABLES.sources, orgId, supabase),
     tags: createCrud<TagRow>(TABLES.tags, orgId, supabase),
   };

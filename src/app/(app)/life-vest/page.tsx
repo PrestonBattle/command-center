@@ -5,13 +5,14 @@ import { PageTabs } from "@/global/components/page-tabs";
 import { navIconFor } from "@/global/config/config";
 import { CostsTab } from "./_components/costs-tab";
 import { CoverageSection } from "./_components/coverage-section";
+import { PurchasesTab } from "./_components/purchases-tab";
 import { WhatIfTab } from "./_components/what-if-tab";
 import { LIFE_VEST_TABS, lifeVestTabHref, toLifeVestTab } from "./_lib/tabs";
 import { getLifeVestView } from "./_server/queries";
 
 type Props = { searchParams: Promise<{ tab?: string }> };
 
-/** The costs behind the floor, and What if, with where you stand beside the tabs. */
+/** The costs behind the floor, one-time purchases, and What if, with where you stand beside the tabs. */
 export default async function LifeVestPage({ searchParams }: Props) {
   const tab = toLifeVestTab((await searchParams).tab);
   const viewPromise = getLifeVestView();
@@ -36,7 +37,9 @@ export default async function LifeVestPage({ searchParams }: Props) {
           <CoverageSection viewPromise={viewPromise} />
         </div>
       </div>
-      {tab === "costs" ? <CostsTab viewPromise={viewPromise} /> : <WhatIfTab viewPromise={viewPromise} />}
+      {tab === "costs" && <CostsTab viewPromise={viewPromise} />}
+      {tab === "one-time" && <PurchasesTab viewPromise={viewPromise} />}
+      {tab === "what-if" && <WhatIfTab viewPromise={viewPromise} />}
     </>
   );
 }

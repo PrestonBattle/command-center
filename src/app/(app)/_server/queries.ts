@@ -27,6 +27,7 @@ export type BusinessView = {
     business: number;
     taxRate: number;
     revenue: number;
+    oneTime: number;
     topClientName?: string;
     topClientMrr?: number;
   };
@@ -54,7 +55,7 @@ export async function getGreetingTitle(): Promise<string> {
 export async function getBusinessView(): Promise<BusinessView> {
   const data = await loadBusiness();
   const money = monthMoney({ today: data.today, clients: data.clients, services: data.services, payments: data.payments });
-  const { personalCents, businessCents } = sumExpenses(data.expenses);
+  const { personalCents, businessCents } = sumExpenses(data.costs);
   const topClient = revenueByClient(data.clients, data.services, data.today)[0];
 
   return {
@@ -69,6 +70,7 @@ export async function getBusinessView(): Promise<BusinessView> {
       business: businessCents / 100,
       taxRate: data.org.tax_reserve_rate * 100,
       revenue: data.revenueCents / 100,
+      oneTime: (data.floorCents - data.baseFloorCents) / 100,
       topClientName: topClient?.name,
       topClientMrr: topClient ? topClient.monthlyCents / 100 : undefined,
     },

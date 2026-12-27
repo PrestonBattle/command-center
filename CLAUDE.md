@@ -144,6 +144,11 @@ time, extract it instead. Known building blocks:
   rule (case-insensitive, phone numbers match on digits).
 - `global/lib/intervals.ts` — billing interval options and labels.
 - `global/lib/floor.ts` — `calculateFloorCents`, `floorBreakdown`, `sumExpenses`.
+- `global/lib/purchases.ts` — one-time and financed purchases (`purchases`
+  table): what each comes to in a month (`purchaseCentsInMonth`,
+  `purchaseCosts`) and `floorInMonth(expenses, purchases, month, rate)`. Any
+  floor for a real month uses this or `loadBusiness` (`floorCents`, `costs`);
+  `baseFloorCents` is monthly costs alone, for comparing months.
 - `global/lib/billing.ts` — `monthlyCents`, `dueDateInMonth`,
   `monthlyRevenueCents`, `revenueByClient`, `scheduleForMonth`, `scheduleTotals`.
 - `global/lib/effective-payments.ts` — `effectivePayments(...)`: real payment

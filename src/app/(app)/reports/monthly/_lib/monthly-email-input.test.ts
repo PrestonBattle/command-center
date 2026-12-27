@@ -15,6 +15,7 @@ const DATA: DigestData = {
   services: [service],
   payments: [],
   expenses: [],
+  purchases: [],
   leads: [],
 };
 

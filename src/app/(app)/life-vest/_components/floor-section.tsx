@@ -6,6 +6,6 @@ import { FloorEditor } from "./floor-editor";
 
 /** The costs form, once the saved costs have loaded. A client section: it's a form. */
 export function FloorSection({ viewPromise }: { viewPromise: Promise<LifeVestView> }) {
-  const { floorValues } = use(viewPromise);
-  return <FloorEditor initialValues={floorValues} />;
+  const { floorValues, oneTime } = use(viewPromise);
+  return <FloorEditor initialValues={floorValues} oneTime={oneTime} />;
 }

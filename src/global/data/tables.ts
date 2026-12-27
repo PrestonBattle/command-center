@@ -11,6 +11,7 @@ export const TABLES = {
   members: "members",
   orgs: "orgs",
   payments: "payments",
+  purchases: "purchases",
   sources: "sources",
   tags: "tags"
 } as const

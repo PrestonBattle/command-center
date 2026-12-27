@@ -45,7 +45,7 @@ export function createOrg(orgId: string, supabase: SupabaseClient) {
       return data as OrgRow;
     },
 
-    /** Monthly floor in cents. The math lives in SQL: org_floor_cents(). */
+    /** Floor from monthly costs only, in cents, from SQL (org_floor_cents). Purchases aren't in it: use loadBusiness(). */
     async floorCents(): Promise<number> {
       const { data, error } = await supabase.rpc("org_floor_cents", { p_org: orgId });
       if (error) throw toDbError(error, "org floor");

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { scheduleForMonth } from "@/global/lib/billing";
+import { floorInMonth } from "@/global/lib/purchases";
 import { earlierOverdue } from "../../../_lib/earlier-overdue";
 import { loadBusiness } from "../../../_lib/load-business";
 import type { MoneyMonth } from "../../../money/_server/queries";
@@ -20,7 +21,7 @@ export async function getMonthlyReport({ month, isCurrent }: MoneyMonth): Promis
   const rows = scheduleForMonth({ ...scheduleInput, month });
 
   return {
-    report: buildMonthlyReport({ month, rows, payments: data.received, clients: data.clients, leads, floorCents: data.floorCents }),
+    report: buildMonthlyReport({ month, rows, payments: data.received, clients: data.clients, leads, floorCents: floorInMonth(data.expenses, data.purchases, month, data.org.tax_reserve_rate) }),
     // Only "now" has a meaningful backlog, the same rule as the Money page.
     earlier: isCurrent
       ? earlierOverdue(month, scheduleInput).map((r) => ({

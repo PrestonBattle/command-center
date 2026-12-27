@@ -1,5 +1,6 @@
-import { floorFromSaved } from "@/global/lib/floor-form";
 import { OPEN_STAGES, staleLeads } from "@/global/lib/lead-stages";
+import { monthOf } from "@/global/lib/dates";
+import { floorInMonth } from "@/global/lib/purchases";
 import type { WeeklyDigestInput } from "@/global/lib/emails/weekly-digest";
 import type {
   ClientRow,
@@ -8,6 +9,7 @@ import type {
   LeadRow,
   OrgRow,
   PaymentRow,
+  PurchaseRow,
 } from "@/global/types/supabase/types";
 import { attentionItems } from "./attention";
 import { monthMoney } from "./month-money";
@@ -21,6 +23,7 @@ export type DigestData = {
   services: ClientServiceRow[];
   payments: PaymentRow[];
   expenses: ExpenseRow[];
+  purchases: PurchaseRow[];
   leads: LeadRow[];
 };
 
@@ -35,7 +38,7 @@ export function weeklyDigestInput(
 ): WeeklyDigestInput {
   const { today, clients, services, payments } = data;
   const money = monthMoney({ today, clients, services, payments });
-  const floorCents = floorFromSaved(data.expenses, data.org.tax_reserve_rate);
+  const floorCents = floorInMonth(data.expenses, data.purchases, monthOf(today), data.org.tax_reserve_rate);
   const open = data.leads.filter((l) => OPEN_STAGES.includes(l.stage));
 
   return {

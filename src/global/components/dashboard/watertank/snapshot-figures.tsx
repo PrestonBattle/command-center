@@ -5,6 +5,8 @@ import { WATERLINE_TIPS } from "./waterline-tips";
 
 type Props = {
   floor: number;
+  /** The part of the floor that's this month's one-time purchases. */
+  oneTime?: number;
   revenue: number;
   /** revenue / floor. */
   coverage: number;
@@ -15,7 +17,7 @@ type Props = {
 };
 
 /** The Snapshot's numbers once a floor is set: the gap, the floor, and three plain-language figures. */
-export function SnapshotFigures({ floor, revenue, coverage, taxUncovered, topShare, topClientName }: Props) {
+export function SnapshotFigures({ floor, oneTime = 0, revenue, coverage, taxUncovered, topShare, topClientName }: Props) {
   const gap = floor - revenue;
   const state = WATERLINE_STATES[waterlineState(coverage)];
 
@@ -24,7 +26,7 @@ export function SnapshotFigures({ floor, revenue, coverage, taxUncovered, topSha
       <p className={`font-display text-4xl font-bold leading-none tabular-nums ${state.figure}`}>
         {money(Math.abs(gap))} <span className="text-3xl">{gap > 0 ? "short" : "clear"}</span>
       </p>
-      <span className="text-xs text-[var(--text-faint)]">Floor · {money(floor)}</span>
+      <span className="text-xs text-[var(--text-faint)]">Floor · {money(floor)}{oneTime > 0 && `, with ${money(oneTime)} for one-time purchases`}</span>
       <p className="mt-2 text-sm text-[var(--text-muted)]">
         Revenue is {money(revenue)} — {Math.round(coverage * 100)}% of what you need.
       </p>

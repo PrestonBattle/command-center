@@ -6,7 +6,8 @@
  *
  * Personal spending is grossed up for tax (you pay personal costs from
  * after-tax money); business costs aren't. Matches the SQL function
- * org_floor_cents() so the dashboard and the database always agree.
+ * org_floor_cents() so the dashboard and the database always agree on the
+ * monthly costs. One-time purchases are added per month in purchases.ts.
  */
 
 /** Inputs to the floor, all in cents except the rate. */
