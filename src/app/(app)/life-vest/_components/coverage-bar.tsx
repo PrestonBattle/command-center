@@ -23,7 +23,7 @@ export function CoverageBar({ revenueCents, floorCents, revenueIsEstimate, bigge
   }
 
   return (
-    <Glass className="grid grid-cols-2 items-center gap-x-5 gap-y-4 rounded-3xl px-5 py-3 lg:grid-cols-[minmax(8.5rem,1.2fr)_auto_auto_minmax(0,1.2fr)]">
+    <Glass className="grid grid-cols-2 items-center gap-x-5 gap-y-4 rounded-3xl px-5 py-3 lg:grid-cols-[minmax(8.5rem,1.2fr)_auto_auto_minmax(6.5rem,1.2fr)]">
       <div className="flex flex-col gap-2">
         <p className="whitespace-nowrap font-display text-lg font-bold leading-tight tabular-nums">{coverageLabel(revenueCents, floorCents)}</p>
         <div
