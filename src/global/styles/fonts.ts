@@ -1,14 +1,15 @@
-import { Geist } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 
 /**
- * The app's one typeface, for body text and headings alike. Geist is a
- * variable font, so every weight comes from a single file (the old
- * Bricolage + Reddit Sans pair loaded 23). Its figures are clean at small
- * sizes, which matters in a money app; columns of amounts use
- * `tabular-nums` so the digits line up.
+ * The app's one typeface, for body text and headings alike. A geometric sans
+ * with a tall x-height, picked over Geist (Dec 27) because Geist read as a
+ * generic AI app. A variable font, so every weight comes from a single file.
+ * It has real tabular figures, so amounts using `tabular-nums` still line up.
+ * The variable is named for its job, not the font: trying another typeface
+ * is a change to this file only.
  */
-export const geist = Geist({
+export const appFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-app",
   display: "swap",
 });

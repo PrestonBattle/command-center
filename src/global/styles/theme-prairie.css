@@ -1,0 +1,211 @@
+/*
+ * Prairie and Prairie night: a near-white or near-black page crossed by
+ * faint, blurred curves. Cards are solid with no outline (the step in tone
+ * and a soft shadow separate them); only what floats is glass: the sidebar,
+ * the phone tab bar and the page header.
+ *
+ * The text, button and Mantine palettes are shared: Prairie reads Studio's
+ * (theme-studio.css), Prairie night reads Ink's (theme-ink-paper.css). Only
+ * the differences are here.
+ */
+
+/* ---------- Light ---------- */
+html[data-theme="prairie"]:root[data-mantine-color-scheme] {
+  --text: #17181a;
+  /* The design's coral is #ef5338, but that is 3.5:1 on white; darkened until
+     small text passes 4.5:1 on cards, on the page and on its own tint. */
+  --bad: #b8361d;
+
+  --bg-base: #f6f6f6;
+  /* The strongest curve. Weaker ones are mixed back toward --bg-base. */
+  --field-tone: #eeeeee;
+  --field-glow: rgb(255 255 255 / 0.32);
+  --field-vignette: rgb(26 30 42 / 0.05);
+
+  --glass-tint: #ffffff;
+  --glass-tint-amount: 100%;
+  --glass-gloss: transparent;
+  --glass-edge: transparent;
+  --glass-ring: transparent;
+  --glass-shadow: 0 1px 2px rgb(28 34 44 / 0.035), 0 20px 48px -24px rgb(28 34 44 / 0.16);
+
+  --float-fill: rgb(255 255 255 / 0.3);
+  --float-edge: rgb(255 255 255 / 0.6);
+  --float-ring: linear-gradient(160deg,
+      rgb(255 255 255 / 0.9),
+      rgb(255 255 255 / 0.25) 40%,
+      rgb(255 255 255 / 0.15) 70%,
+      rgb(255 255 255 / 0.6));
+  --float-shadow: 0 10px 32px -16px rgb(28 34 44 / 0.2);
+  --float-solid: #ffffff;
+
+  /* White highlights vanish on a white sidebar, so here the bubble is a
+     shade cooler and carries a hairline. */
+  --bubble-fill: linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(223 229 239 / 0.78));
+  --bubble-shadow:
+    inset 4px 0 8px -4px rgb(255 255 255 / 0.95),
+    inset -4px 0 8px -4px rgb(255 255 255 / 0.95),
+    0 0 0 1px rgb(26 32 46 / 0.1),
+    0 10px 22px -10px rgb(28 34 44 / 0.3);
+  --bubble-brightness: 1.02;
+}
+
+/* ---------- Night ---------- */
+html[data-theme="prairie-night"]:root[data-mantine-color-scheme] {
+  --text-muted: #d0d1d6;
+  --text-faint: #a9abb3;
+  --mantine-color-dimmed: #a9abb3;
+  --mantine-color-placeholder: #a9abb3;
+  --bad: #ffb4b0;
+
+  --bg-base: #141414;
+  --field-tone: #1c1c1c;
+  /* Depth at night comes from lifting the middle; the edges are already dark. */
+  --field-glow: rgb(255 255 255 / 0.037);
+  --field-vignette: rgb(0 0 0 / 0.24);
+
+  --glass-tint: #202126;
+  --glass-tint-amount: 86%;
+  --glass-gloss: transparent;
+  --glass-edge: rgb(255 255 255 / 0.055);
+  --glass-ring: transparent;
+  --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 20px 48px -24px rgb(0 0 0 / 0.45);
+
+  --float-fill: rgb(255 255 255 / 0.08);
+  --float-edge: rgb(255 255 255 / 0.18);
+  --float-ring: linear-gradient(160deg,
+      rgb(255 255 255 / 0.3),
+      rgb(255 255 255 / 0.05) 40%,
+      rgb(255 255 255 / 0.03) 70%,
+      rgb(255 255 255 / 0.16));
+  --float-shadow: 0 10px 32px -16px rgb(0 0 0 / 0.45);
+  --float-solid: #202126;
+
+  --bubble-fill: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07));
+  --bubble-shadow:
+    inset 4px 0 8px -4px rgb(255 255 255 / 0.5),
+    inset -4px 0 8px -4px rgb(255 255 255 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 10px 22px -10px rgb(0 0 0 / 0.6);
+  --bubble-brightness: 1.5;
+
+  /* Menus and dialogs match the cards. */
+  --mantine-color-body: #202126;
+  --mantine-color-default: #2a2b31;
+  --mantine-color-default-hover: #33343b;
+}
+
+/* A tile inside a card: a quiet inset, not a second floating card. */
+html[data-theme^="prairie"] .glass .glass {
+  --glass-tint: var(--surface-inset);
+  --glass-tint-amount: 100%;
+  --glass-shadow: none;
+  --glass-edge: transparent;
+}
+
+/* ---------- The page ---------- */
+.prairie-field {
+  display: none;
+}
+
+html[data-theme^="prairie"] .app-background > *:not(.prairie-field) {
+  display: none;
+}
+
+html[data-theme^="prairie"] .prairie-field {
+  display: block;
+}
+
+.prairie-field > svg {
+  filter: blur(14px);
+}
+
+.prairie-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(105% 72% at 50% 26%, var(--field-glow), transparent 56%),
+    radial-gradient(132% 98% at 50% 38%, transparent 40%, var(--field-vignette));
+}
+
+/* ---------- What floats ---------- */
+html[data-theme^="prairie"] .app-nav {
+  box-shadow: var(--float-shadow);
+}
+
+/* Only the 1px rim, brightest at two corners. Unmasked, the highlight shows
+   through the glass and turns the whole sidebar grey at night. */
+html[data-theme^="prairie"] .app-nav > .glass__background {
+  padding: 1px;
+  background: var(--float-ring);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+html[data-theme^="prairie"] .app-nav > .glass__foreground,
+html[data-theme^="prairie"] .app-header {
+  background: var(--float-fill);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+}
+
+html[data-theme^="prairie"] .app-nav > .glass__foreground {
+  box-shadow: inset 0 1px 0 var(--float-edge);
+}
+
+/* The phone tab bar has page content scrolling under it, so its glass is
+   mostly solid: the labels have to stay readable over anything. */
+html[data-theme^="prairie"] .app-nav:not(.app-sidebar) > .glass__foreground {
+  background: color-mix(in srgb, var(--float-solid) 88%, transparent);
+}
+
+html[data-theme^="prairie"] .app-header {
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 var(--float-edge), var(--float-shadow);
+}
+
+/* ---------- The current page: a glass bubble around its icon ---------- */
+html[data-theme^="prairie"] .app-sidebar :is(a, button) {
+  gap: 1.25rem; /* clears the bubble, on every row so the labels line up */
+}
+
+html[data-theme^="prairie"] .app-sidebar a[data-active] {
+  background: transparent;
+  font-weight: 700;
+}
+
+html[data-theme^="prairie"] .nav-bubble {
+  position: relative;
+  isolation: isolate;
+  color: var(--text);
+}
+
+html[data-theme^="prairie"] .nav-bubble::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -14px; /* 20px icon + 14 either side = a 48px circle */
+  border-radius: 9999px;
+  background: var(--bubble-fill);
+  box-shadow: var(--bubble-shadow);
+  -webkit-backdrop-filter: blur(7px) saturate(200%) brightness(var(--bubble-brightness));
+  backdrop-filter: blur(7px) saturate(200%) brightness(var(--bubble-brightness));
+}
+
+/* On phones the bubble holds the icon and its label. */
+html[data-theme^="prairie"] a.nav-bubble::before {
+  inset: 2px 0;
+  border-radius: 20px;
+}
+
+/* ---------- Less transparency, if the device asks for it ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme^="prairie"] .app-nav > .glass__foreground,
+  html[data-theme^="prairie"] .app-header {
+    background: var(--float-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

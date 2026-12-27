@@ -46,7 +46,8 @@ export function NavbarLink({
           aria-hidden
           className={[
             "shrink-0 transition-colors",
-            active ? "text-[var(--accent)]" : "text-[var(--text-faint)] group-hover:text-[var(--text)]",
+            // nav-bubble: the Prairie themes draw a glass bubble here.
+            active ? "nav-bubble text-[var(--accent)]" : "text-[var(--text-faint)] group-hover:text-[var(--text)]",
           ].join(" ")}
         >
           {leftSection}

@@ -25,9 +25,9 @@ export function MobileNav() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={[
-                    "flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-semibold",
+                    "flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-semibold tracking-tight",
                     "focus-visible:outline-2 focus-visible:outline-[var(--accent)]",
-                    active ? "text-[var(--accent)]" : "text-[var(--text-muted)]",
+                    active ? "nav-bubble text-[var(--accent)]" : "text-[var(--text-muted)]",
                   ].join(" ")}
                 >
                   <span aria-hidden>{link.icon}</span>

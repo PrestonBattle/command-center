@@ -1,14 +1,26 @@
 /**
  * The color themes. Each id matches a `[data-theme]` block in
- * global/styles/themes.css, theme-studio.css or theme-ink-paper.css; Harbor is the plain `:root`
- * values in globals.css. Studio is the default (Dec 11: Preston wanted a
- * workspace feel over glass). For launch (Dec 14) the picker offers only
- * Studio, Harbor and Ink. Harbor deep, Harbor night and Paper are off the
+ * global/styles/themes.css, theme-studio.css, theme-ink-paper.css or
+ * theme-prairie.css; Harbor is the plain `:root` values in globals.css.
+ * Prairie is the default (Dec 27; before that, Studio), with Prairie night as
+ * its dark version. Studio, Harbor and Ink stay in the picker. Harbor deep, Harbor night and Paper are off the
  * list but their CSS blocks stay, so one line here brings any of them back;
- * a device still set to one of them falls back to Studio.
+ * a device still set to one of them falls back to the default.
  * Swatches are only for the picker's preview chips.
  */
 export const THEMES = [
+  {
+    id: "prairie",
+    label: "Prairie",
+    description: "Soft white curves, white cards and a glass sidebar.",
+    swatches: ["#FFFFFF", "#EEEEEE", "#17181A"],
+  },
+  {
+    id: "prairie-night",
+    label: "Prairie night",
+    description: "The same in near-black, with white buttons.",
+    swatches: ["#141414", "#202126", "#FFFFFF"],
+  },
   {
     id: "studio",
     label: "Studio",
@@ -33,7 +45,7 @@ export type ThemeId = (typeof THEMES)[number]["id"];
 
 export const THEME_IDS = THEMES.map((t) => t.id) as [ThemeId, ...ThemeId[]];
 
-export const DEFAULT_THEME: ThemeId = "studio";
+export const DEFAULT_THEME: ThemeId = "prairie";
 
 /** Name of the cookie that remembers the choice, per device. */
 export const THEME_COOKIE = "cc-theme";

@@ -1,3 +1,6 @@
+import { PrairieField } from "./prairie-field";
+
+/** Everything behind the page. The blobs belong to the Harbor family and Studio, the curves to Prairie; CSS shows one or the other. */
 export function Background() {
   return (
     <div
@@ -12,6 +15,8 @@ export function Background() {
 
       {/* soft diagonal shine */}
       <div className="absolute inset-0 bg-[linear-gradient(125deg,var(--bg-shine)_0%,transparent_35%,transparent_65%,var(--bg-shine-soft)_100%)]" />
+
+      <PrairieField />
     </div>
   );
 }
