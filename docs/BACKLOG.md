@@ -639,8 +639,9 @@ schema changes.
 - [x] **LV3 · One-time and financed purchases** · `ready` (Preston asked Dec 27; he reviews the table and floor change) · after LV2
   A One-time tab. A purchase counts in full in its month, or split with the
   next month (the default after the 15th, changeable per purchase). Financed
-  ones add their payment (monthly, or every 2 weeks averaged) until marked
-  paid off. Included in the floor everywhere it's shown for a month; the
+  ones add their payment (monthly, or every 2 weeks averaged) for a set
+  number of months (6, 12, 36 or typed) or until marked paid off, whichever
+  comes first. Included in the floor everywhere it's shown for a month; the
   12-month chart keeps the monthly-costs floor. New `purchases` table.
 
 ## Dashboard

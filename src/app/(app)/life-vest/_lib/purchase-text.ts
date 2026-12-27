@@ -23,7 +23,10 @@ export function describePurchase(p: PurchaseTerms): string {
     const payment = formatCents(p.payment_cents ?? 0);
     const every =
       p.payment_frequency === "monthly" ? `${payment} a month` : `${payment} every 2 weeks, about ${formatCents(financedMonthlyCents(p))} a month`;
-    return p.paid_off_on ? `${every}. Paid off ${formatShortDate(p.paid_off_on)}` : `${every} until it's paid off`;
+    if (p.paid_off_on) return `${every}. Paid off ${formatShortDate(p.paid_off_on)}`;
+    if (p.term_months === null) return `${every} until you mark it paid off`;
+    // The year matters here: 36 months ends in a December too.
+    return `${every} through ${formatMonth(addMonths(start, p.term_months - 1))}`;
   }
   if (p.spread_months === 1) return `All in ${monthName(start)}`;
   const each = formatCents(purchaseCentsInMonth(p, start));

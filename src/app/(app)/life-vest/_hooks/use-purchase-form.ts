@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useActionForm } from "@/global/hooks/use-action-form";
 import type { ActionResult } from "@/global/lib/action-result";
-import { defaultSpreadMonths } from "@/global/lib/purchases";
+import { defaultSpreadMonths, monthsToPayOff } from "@/global/lib/purchases";
 import { purchaseSchema, toPurchaseColumns, type PurchaseFormValues } from "../_lib/purchase-schema";
 import { describePurchase } from "../_lib/purchase-text";
 
@@ -24,13 +24,18 @@ export function usePurchaseForm(
   const values = form.getValues();
   const parsed = purchaseSchema.safeParse({ ...values, label: values.label || "Purchase" });
 
+  const columns = parsed.success ? toPurchaseColumns(parsed.data) : null;
+  const financing = purchaseSchema.safeParse({ ...values, label: "Purchase", term: "open" });
+
   return {
     form,
     ...rest,
     values,
     hasDate: ISO_DATE.test(values.starts_on),
     /** What saving would do, in words; null until there's enough to say. */
-    summary: parsed.success ? describePurchase({ ...toPurchaseColumns(parsed.data), paid_off_on: null }) : null,
+    summary: columns ? describePurchase({ ...columns, paid_off_on: null }) : null,
+    /** Months of payments the price takes, to help pick a term; 0 until it can be worked out. */
+    payoffMonths: financing.success ? monthsToPayOff(toPurchaseColumns(financing.data)) : 0,
     setDate: (startsOn: string) => {
       form.setFieldValue("starts_on", startsOn);
       if (!picked && ISO_DATE.test(startsOn)) form.setFieldValue("spread", `${defaultSpreadMonths(startsOn)}`);

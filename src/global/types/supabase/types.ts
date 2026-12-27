@@ -88,6 +88,8 @@ export interface PurchaseRow {
   payment_frequency: PaymentFrequency | null;
   /** One financed payment; null when paid in full. */
   payment_cents: number | null;
+  /** Financed only: how many months it runs, the first payment's included. Null = until it's paid off. */
+  term_months: number | null;
   /** Financed only: stops counting from this month. */
   paid_off_on: string | null;
 }

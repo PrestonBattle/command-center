@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PurchaseRow } from "@/global/types/supabase/types";
-import { defaultSpreadMonths, floorInMonth, purchaseCentsInMonth, purchaseCosts, purchaseState } from "./purchases";
+import { defaultSpreadMonths, floorInMonth, monthsToPayOff, purchaseCentsInMonth, purchaseCosts, purchaseState } from "./purchases";
 
 const NOV = { year: 2026, month: 11 };
 const DEC = { year: 2026, month: 12 };
@@ -18,6 +18,7 @@ const laptop: PurchaseRow = {
   spread_months: 2,
   payment_frequency: null,
   payment_cents: null,
+  term_months: null,
   paid_off_on: null,
 };
 const financed: PurchaseRow = { ...laptop, payment_frequency: "monthly", payment_cents: 10_000, spread_months: 1 };
@@ -49,8 +50,22 @@ describe("purchaseCentsInMonth", () => {
     expect(inMonths({ ...financed, paid_off_on: "2027-02-10" })).toEqual([0, 10_000, 10_000, 0]);
   });
 
+  it("ends a financed purchase when its term runs out, or sooner if paid off", () => {
+    expect(inMonths({ ...financed, term_months: 2 })).toEqual([0, 10_000, 10_000, 0]);
+    expect(inMonths({ ...financed, term_months: 2, paid_off_on: "2027-01-05" })).toEqual([0, 10_000, 0, 0]);
+    expect(purchaseState({ ...financed, term_months: 2 }, FEB)).toBe("past");
+  });
+
   it("averages payments every two weeks", () => {
     expect(purchaseCentsInMonth({ ...financed, payment_frequency: "biweekly" }, JAN)).toBe(21_667);
+  });
+});
+
+describe("monthsToPayOff", () => {
+  it("rounds up to whole months", () => {
+    expect(monthsToPayOff(financed)).toBe(9);
+    expect(monthsToPayOff({ ...financed, payment_cents: 8_000 })).toBe(12);
+    expect(monthsToPayOff(laptop)).toBe(0);
   });
 });
 

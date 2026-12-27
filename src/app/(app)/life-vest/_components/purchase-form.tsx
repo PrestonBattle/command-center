@@ -19,7 +19,7 @@ type PurchaseFormProps = {
 
 /** Add or edit a purchase: what, how much, when, and either which months it counts in or how it's financed. */
 export function PurchaseForm({ initialValues, action, submitLabel, onDone }: PurchaseFormProps) {
-  const { form, onSubmit, pending, formError, values, hasDate, summary, setDate, setSpread } = usePurchaseForm(initialValues, action, onDone);
+  const { form, onSubmit, pending, formError, values, hasDate, summary, payoffMonths, setDate, setSpread } = usePurchaseForm(initialValues, action, onDone);
   const financed = values.plan === "financed";
 
   return (
@@ -56,7 +56,7 @@ export function PurchaseForm({ initialValues, action, submitLabel, onDone }: Pur
           { value: "financed", label: "Financed" },
         ]}
       />
-      {financed && <FinanceFields form={form} />}
+      {financed && <FinanceFields form={form} payoffMonths={payoffMonths} />}
       {!financed && hasDate && (
         <ChoiceField label="Count it toward" value={values.spread} onChange={setSpread} options={spreadOptions(values.starts_on)} />
       )}

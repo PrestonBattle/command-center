@@ -3,6 +3,7 @@
 import {
   ActionIcon,
   Button,
+  Chip,
   createTheme,
   defaultVariantColorsResolver,
   Input,
@@ -83,6 +84,7 @@ export const theme = createTheme({
       defaultProps: { closeButtonProps: { "aria-label": "Dismiss" } },
       classNames: { title: controls.notificationTitle, description: controls.notificationDescription },
     }),
+    Chip: Chip.extend({ defaultProps: { radius: "xl", size: "md" }, classNames: { label: controls.chipLabel, checkIcon: controls.chipCheck } }),
     RadioCard: RadioCard.extend({ classNames: { card: controls.radioCard } }),
     SegmentedControl: SegmentedControl.extend({
       classNames: {

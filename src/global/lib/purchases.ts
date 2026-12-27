@@ -17,7 +17,7 @@ const BIWEEKLY_PER_MONTH = 26 / 12;
 /** The parts of a purchase that decide when and how much it counts. */
 export type PurchaseTerms = Pick<
   PurchaseRow,
-  "amount_cents" | "starts_on" | "spread_months" | "payment_frequency" | "payment_cents" | "paid_off_on"
+  "amount_cents" | "starts_on" | "spread_months" | "payment_frequency" | "payment_cents" | "term_months" | "paid_off_on"
 >;
 
 /** A cost that applies in one month: a monthly expense, or a purchase's share of it. */
@@ -34,12 +34,19 @@ export function financedMonthlyCents(p: Pick<PurchaseRow, "payment_frequency" | 
   return p.payment_frequency === "biweekly" ? Math.round(payment * BIWEEKLY_PER_MONTH) : payment;
 }
 
+/** Months of payments to cover the price, before any interest. A check on the term someone picks. */
+export function monthsToPayOff(p: Pick<PurchaseRow, "amount_cents" | "payment_frequency" | "payment_cents">): number {
+  const monthly = financedMonthlyCents(p);
+  return monthly > 0 ? Math.ceil(p.amount_cents / monthly) : 0;
+}
+
 /**
  * What a purchase adds to a month's costs, in cents.
  * - Paid in full: the price, or half in each of two months (an odd cent goes
  *   in the first, so the halves always add up to the price).
- * - Financed: its monthly cost from the first payment on. It stops with the
- *   month it's marked paid off; earlier months keep it, so history is right.
+ * - Financed: its monthly cost from the first payment on. It stops when its
+ *   term runs out or with the month it's marked paid off, whichever is first;
+ *   earlier months keep it, so history is right.
  */
 export function purchaseCentsInMonth(p: PurchaseTerms, month: YearMonth): number {
   const since = monthsBetween(monthOf(p.starts_on), month);
@@ -47,7 +54,8 @@ export function purchaseCentsInMonth(p: PurchaseTerms, month: YearMonth): number
 
   if (p.payment_frequency) {
     const paidOff = p.paid_off_on !== null && monthsBetween(monthOf(p.paid_off_on), month) >= 0;
-    return paidOff ? 0 : financedMonthlyCents(p);
+    const ended = p.term_months !== null && since >= p.term_months;
+    return paidOff || ended ? 0 : financedMonthlyCents(p);
   }
   if (since >= p.spread_months) return 0;
   const half = Math.floor(p.amount_cents / 2);

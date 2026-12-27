@@ -27,7 +27,7 @@ export function PurchaseList({ purchases }: { purchases: PurchaseView[] }) {
             <span className="block font-display text-lg font-bold tabular-nums">{formatCents(state === "active" ? thisMonthCents : row.amount_cents)}</span>
             <span className="text-xs text-[var(--text-muted)]">{AMOUNT_NOTE[state]}</span>
           </p>
-          <PurchaseMenu purchase={row} />
+          <PurchaseMenu purchase={row} ended={state === "past" && row.paid_off_on === null} />
         </li>
       ))}
     </ul>

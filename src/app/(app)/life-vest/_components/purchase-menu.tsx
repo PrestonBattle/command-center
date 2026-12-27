@@ -9,8 +9,14 @@ import { toPurchaseValues } from "../_lib/purchase-schema";
 import { editPurchase, removePurchase, setPaidOff } from "../actions";
 import { PurchaseDialog } from "./purchase-dialog";
 
+type PurchaseMenuProps = {
+  purchase: PurchaseRow;
+  /** Its term ran out by itself, so there's nothing left to mark paid off. */
+  ended: boolean;
+};
+
 /** The "⋯" menu on a purchase: edit it, mark financing paid off (or undo that), remove it. */
-export function PurchaseMenu({ purchase }: { purchase: PurchaseRow }) {
+export function PurchaseMenu({ purchase, ended }: PurchaseMenuProps) {
   const [editing, edit] = useDisclosure(false);
   const [settling, settle] = useDisclosure(false);
   const [removing, remove] = useDisclosure(false);
@@ -25,7 +31,7 @@ export function PurchaseMenu({ purchase }: { purchase: PurchaseRow }) {
           </ActionIcon>
         </Menu.Target>
         <Menu.Dropdown>
-          {purchase.payment_frequency && (
+          {purchase.payment_frequency && !ended && (
             <Menu.Item leftSection={paidOff ? <IconArrowBackUp size={16} aria-hidden /> : <IconCheck size={16} aria-hidden />} onClick={settle.open}>
               {paidOff ? "Not paid off yet" : "Mark as paid off"}
             </Menu.Item>

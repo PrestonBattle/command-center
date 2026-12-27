@@ -480,7 +480,7 @@ commit;
 -- ---------- one-time and financed purchases (LV3) ----------
 begin;
 
-create table public.purchases (
+create table if not exists public.purchases (
   id                uuid primary key default gen_random_uuid(),
   org_id            uuid not null references public.orgs(id) on delete cascade,
   created_at        timestamptz not null default now(),
@@ -495,10 +495,16 @@ create table public.purchases (
   check ((payment_frequency is null) = (payment_cents is null)),
   check (paid_off_on is null or payment_frequency is not null)
 );
-create index purchases_org_id_idx on public.purchases (org_id);
+create index if not exists purchases_org_id_idx on public.purchases (org_id);
+
+-- How long financing runs, counting the first payment's month. Null = no set end.
+alter table public.purchases
+  add column if not exists term_months smallint
+    check (term_months is null or (term_months between 1 and 120 and payment_frequency is not null));
 
 -- Same rule as every other org-owned table: full access to your own org's rows only.
 alter table public.purchases enable row level security;
+drop policy if exists "org members manage purchases" on public.purchases;
 create policy "org members manage purchases" on public.purchases
   for all to authenticated
   using (org_id = (select public.current_org_id()))
